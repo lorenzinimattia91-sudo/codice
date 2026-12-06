@@ -7,6 +7,7 @@
 | video-use, manim-video | https://github.com/browser-use/video-use | 43cfc56 |
 | reanimate | https://github.com/NiazMorshed2007/reanimate | 3f7a55a |
 | promo-video | https://github.com/AKCodez/promo-video-skill | e0f8d78 |
-| reel-editor | skill personale (scritta per questo repo) | - |
+| tts | skill-tts (zip caricato dall'utente, autore captjt) | 0.1.0 |
+| reel-editor, voice-clone, ai-avatar | skill personali (scritte per questo repo) | - |
 
 Per aggiornarle chiedi a Claude: "aggiorna le skill video".
