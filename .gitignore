@@ -9,3 +9,8 @@ node_modules/
 .env
 skill-reel-backup.zip
 reels/input/
+
+# pesi modelli avatar locale (scaricati da script, troppo grandi per git)
+.claude/skills/avatar-local/vendor/SadTalker/checkpoints/
+.claude/skills/avatar-local/vendor/SadTalker/gfpgan/weights/
+.claude/skills/avatar-local/vendor/SadTalker/results/
