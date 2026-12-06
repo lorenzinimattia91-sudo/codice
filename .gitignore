@@ -14,3 +14,4 @@ reels/input/
 .claude/skills/avatar-local/vendor/SadTalker/checkpoints/
 .claude/skills/avatar-local/vendor/SadTalker/gfpgan/weights/
 .claude/skills/avatar-local/vendor/SadTalker/results/
+.claude/skills/voice-clone/models/DeepFilterNet3/enhance.log
