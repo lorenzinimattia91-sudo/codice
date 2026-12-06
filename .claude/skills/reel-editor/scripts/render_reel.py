@@ -182,6 +182,12 @@ def render_segment(seg, idx, tmp, plan):
 def join_segments(files, plan, tmp):
     tr = plan.get("transition", {"type": "cut"})
     out = os.path.join(tmp, "joined.mp4")
+    durs = [duration(p) for p in files]
+    td0 = 0.0 if tr.get("type", "cut") == "cut" else float(tr.get("duration", 0.3))
+    starts, acc = [], 0.0
+    for d in durs:
+        starts.append(acc); acc += d - td0
+    plan["_seg_starts"] = starts
     if tr.get("type", "cut") == "cut" or len(files) == 1:
         lst = os.path.join(tmp, "list.txt")
         with open(lst, "w") as f:
@@ -192,7 +198,6 @@ def join_segments(files, plan, tmp):
         return out
     td = float(tr.get("duration", 0.3))
     name = tr["type"]  # any ffmpeg xfade name: fade, slideleft, slideup, circleopen, zoomin...
-    durs = [duration(p) for p in files]
     cmd = ["ffmpeg", "-y", "-hide_banner"]
     for p in files:
         cmd += ["-i", p]
@@ -239,7 +244,10 @@ def build_ass(plan, total):
           fnt=cap.get("font", font))
     events = []
 
+    presets = plan.get("text_presets", {})
     for i, t in enumerate(plan.get("texts", [])):
+        if t.get("preset"):
+            t = {**presets.get(t["preset"], {}), **t}
         align, mv = POS.get(t.get("pos", "center"), (5, 0))
         name = f"T{i}"
         style(name, t.get("size", 90), t.get("color", "#FFFFFF"), t.get("outline_color", "#000000"),
@@ -248,7 +256,19 @@ def build_ass(plan, total):
               fnt=t.get("font"))
         s, e = float(t["start"]), float(t.get("end", total))
         anim = t.get("anim", "pop")
-        txt = ass_escape(t["text"])
+        if t.get("lines"):  # rich multi-line title: each line its own font/size/colour
+            parts = []
+            for ln in t["lines"]:
+                tx = ln["text"].upper() if ln.get("upper") else ln["text"]
+                o = r"{\fn%s\fs%d\c%s\i%d\shad3\4c&H000000&\4a&H70&%s}" % (ln.get("font", font), ln.get("size", t.get("size", 90)),
+                                              hex_to_ass(ln.get("color", t.get("color", "#FFFFFF"))),
+                                              1 if ln.get("italic") else 0,
+                                              r"\bord%s" % ln["outline"] if "outline" in ln else "")
+                parts.append(o + ass_escape(tx))
+            txt = "\\N".join(parts)
+            t = {**t, "text": "".join(l["text"] for l in t["lines"])}
+        else:
+            txt = ass_escape(t["text"])
         tag = ""
         if anim == "pop":
             tag = r"{\fscx30\fscy30\t(0,140,\fscx112\fscy112)\t(140,240,\fscx100\fscy100)\fad(0,150)}"
@@ -268,7 +288,12 @@ def build_ass(plan, total):
             continue
         events.append((s, e, name, tag + txt))
 
-    events += caption_events(plan, cap, total)
+    cevs = caption_events(plan, cap, total)
+    if cap.get("hide_during_titles", True):
+        spans = [(float(t["start"]), float(t.get("end", total))) for t in plan.get("texts", [])
+                 if not t.get("keep_captions")]
+        cevs = [c for c in cevs if not any(c[0] < b and c[1] > a for a, b in spans)]
+    events += cevs
     lines += ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     for s, e, name, txt in events:
         lines.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},{name},,0,0,0,,{txt}")
@@ -319,18 +344,23 @@ def caption_events(plan, cap, total):
     upper = cap.get("uppercase", True)
     hl = hex_to_ass(cap.get("highlight", "#FFE600"))
     mode = cap.get("mode", "highlight")  # highlight | plain | word
+    kws = {k.lower().strip(".,!?") for k in cap.get("keywords", [])}
+    kwc = hex_to_ass(cap.get("keyword_color", cap.get("highlight", "#FFD400")))
+
+    def kw(d):
+        return (r"{\c%s}%s{\r}" % (kwc, ass_escape(d))) if d.lower().strip(".,!?") in kws else ass_escape(d)
     ev = []
     for i in range(0, len(words), n):
         chunk = words[i:i + n]
         disp = [(w["w"].upper() if upper else w["w"]) for w in chunk]
         if mode == "plain":
             ev.append((chunk[0]["s"], chunk[-1]["e"], "Cap",
-                       r"{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}" + ass_escape(" ".join(disp))))
+                       r"{\fscx80\fscy80\t(0,90,\fscx100\fscy100)}" + " ".join(kw(d) for d in disp)))
             continue
         for j, w in enumerate(chunk):
             end = chunk[j + 1]["s"] if j + 1 < len(chunk) else w["e"]
             if mode == "word":
-                txt = r"{\fscx70\fscy70\t(0,80,\fscx105\fscy105)\t(80,140,\fscx100\fscy100)}" + ass_escape(disp[j])
+                txt = r"{\fscx70\fscy70\t(0,80,\fscx105\fscy105)\t(80,140,\fscx100\fscy100)}" + kw(disp[j])
             else:
                 parts = []
                 for k, d in enumerate(disp):
@@ -341,6 +371,28 @@ def caption_events(plan, cap, total):
                 txt = " ".join(parts)
             ev.append((w["s"], end, "Cap", txt))
     return ev
+
+
+# --------------------------------------------------------------------- effects
+def make_light_leak(tmp, color):
+    """Warm radial light-leak frame (RGBA) used for flash transitions."""
+    from PIL import Image, ImageDraw, ImageFilter
+    c = color.lstrip("#"); rgb = tuple(int(c[i:i+2], 16) for i in (0, 2, 4))
+    im = Image.new("RGBA", (W, H), rgb + (150,))
+    d = ImageDraw.Draw(im)
+    d.ellipse((W*0.05, H*0.15, W*1.05, H*0.75), fill=(255, 250, 235, 255))
+    d.ellipse((-W*0.4, H*0.5, W*0.5, H*1.1), fill=(255, 120, 30, 200))
+    im = im.filter(ImageFilter.GaussianBlur(160))
+    p = os.path.join(tmp, "leak.png"); im.save(p)
+    return p
+
+
+def make_whoosh(tmp):
+    p = os.path.join(tmp, "whoosh.wav")
+    run(["ffmpeg", "-y", "-hide_banner", "-f", "lavfi", "-i", "anoisesrc=d=0.6:c=pink:a=0.6",
+         "-af", "bandpass=f=1200:width_type=o:w=1.5,afade=t=in:d=0.35:curve=exp,"
+         "afade=t=out:st=0.35:d=0.25,aecho=0.6:0.3:40:0.3", "-ar", "48000", "-ac", "2", p])
+    return p
 
 
 # --------------------------------------------------------------------- final pass
@@ -354,7 +406,8 @@ def finalize(joined, plan, tmp):
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-i", joined]
     idx = 1
-    vchain = f"[0:v]ass='{ass_path}'"
+    fdir = plan.get("fonts_dir", "reels/assets/fonts")
+    vchain = f"[0:v]ass='{ass_path}'" + (f":fontsdir='{os.path.abspath(fdir)}'" if os.path.isdir(fdir) else "")
     if plan.get("vignette"):
         vchain += ",vignette=PI/5"
     if plan.get("progress_bar"):
@@ -364,6 +417,21 @@ def finalize(joined, plan, tmp):
     vchain += "[vt]"
     fc = [vchain]
     vlast = "vt"
+    flashes = list(plan.get("flashes", []))
+    starts = plan.get("_seg_starts", [])
+    for k, sg in enumerate(plan.get("segments", [])):
+        if sg.get("flash_in") and k < len(starts) and starts[k] > 0:
+            flashes.append(starts[k])
+    flashes = sorted(set(round(f, 3) for f in flashes))
+    if flashes:
+        leak = make_light_leak(tmp, plan.get("flash_color", "#FFB13B"))
+        for k, ft in enumerate(flashes):
+            cmd += ["-loop", "1", "-t", f"{total:.3f}", "-i", leak]
+            a0 = max(ft - 0.14, 0)
+            fc.append(f"[{idx}:v]format=rgba,fade=t=in:st={a0:.3f}:d=0.14:alpha=1,"
+                      f"fade=t=out:st={ft+0.06:.3f}:d=0.32:alpha=1[lk{k}]")
+            fc.append(f"[{vlast}][lk{k}]overlay=0:0:enable='between(t,{a0:.3f},{ft+0.4:.3f})'[vf{k}]")
+            vlast = f"vf{k}"; idx += 1
     logo = plan.get("logo")
     if logo:
         cmd += ["-i", logo["src"]]
@@ -378,6 +446,14 @@ def finalize(joined, plan, tmp):
     # audio
     amix = [f"[0:a]volume={plan.get('clip_audio_volume', 1.0)}[a0]"]
     labels = ["a0"]
+    if flashes and plan.get("sfx_on_flash", True):
+        wh = make_whoosh(tmp)
+        for k, ft in enumerate(flashes):
+            cmd += ["-i", wh]
+            d = int(max(ft - 0.25, 0) * 1000)
+            amix.append(f"[{idx}:a]adelay={d}|{d},volume={plan.get('sfx_volume', 0.35)},"
+                        f"aformat=sample_rates=48000:channel_layouts=stereo[sx{k}]")
+            labels.append(f"sx{k}"); idx += 1
     vo = plan.get("voiceover")
     if vo:
         cmd += ["-i", vo["src"]]

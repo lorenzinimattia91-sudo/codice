@@ -1,0 +1,43 @@
+{
+  "_preset": "grezzi-parlati: talking head esperto + b-roll cinematografici + titoli a due righe + flash di luce. Leggi STILE.md prima di usarlo.",
+  "output": "reels/output/REEL.mp4",
+  "fit": "fill",
+  "transition": {"type": "cut"},
+  "flash_color": "#FFB13B",
+  "sfx_on_flash": true,
+  "sfx_volume": 0.3,
+  "text_presets": {
+    "titolo": {"pos": "center", "anim": "pop", "outline": 0, "lines": [
+      {"text": "PAROLA CHIAVE", "font": "Inter Black", "italic": true, "upper": true, "size": 118, "color": "#FFFFFF"},
+      {"text": "frase di supporto", "font": "Playfair Display", "italic": true, "size": 70, "color": "#FFD21F"}]},
+    "titolo_hook": {"pos": "top", "margin_v": 520, "anim": "pop", "outline": 0, "lines": [
+      {"text": "⚠ ARGOMENTO", "font": "Inter Black", "italic": true, "upper": true, "size": 84, "color": "#FFFFFF"},
+      {"text": "IL RISCHIO NASCOSTO", "font": "Inter Black", "italic": true, "upper": true, "size": 84, "color": "#FFD21F"}]},
+    "titolo_storia": {"pos": "center", "anim": "fade", "outline": 0, "lines": [
+      {"text": "una frase", "font": "Inter Medium", "size": 58, "color": "#FFFFFF"},
+      {"text": "parola emotiva", "font": "Playfair Display", "italic": true, "size": 112, "color": "#E8453C"}]},
+    "numero": {"pos": "center", "anim": "pop", "outline": 0, "lines": [
+      {"text": "etichetta", "font": "Inter SemiBold", "size": 52, "color": "#FFFFFF"},
+      {"text": "150.000 €", "font": "Inter Black", "size": 140, "color": "#FFFFFF"}]}
+  },
+  "segments": [
+    {"type": "clip", "src": "reels/input/GREZZO.mp4", "start": 0.0, "end": 2.2, "zoom": 1.0},
+    {"type": "clip", "src": "reels/input/GREZZO.mp4", "start": 2.2, "end": 4.5, "flash_in": true,
+     "cover": {"src": "reels/input/BROLL_cinematico.mp4", "start": 0}},
+    {"type": "clip", "src": "reels/input/GREZZO.mp4", "start": 4.5, "end": 9.0, "zoom": 1.18},
+    {"type": "clip", "src": "reels/input/GREZZO.mp4", "start": 9.0, "end": 11.5,
+     "cover": {"src": "reels/input/GRAFICA_hyperframes.mp4", "start": 0}},
+    {"type": "clip", "src": "reels/input/GREZZO.mp4", "start": 11.5, "end": 16.0, "zoom": 1.0, "flash_in": true}
+  ],
+  "texts": [
+    {"preset": "titolo_hook", "start": 0.0, "end": 2.2},
+    {"preset": "titolo", "start": 5.0, "end": 7.0, "lines": [
+      {"text": "PRIMA", "font": "Inter Black", "italic": true, "upper": true, "size": 130, "color": "#FFFFFF"},
+      {"text": "vai alla tua banca", "font": "Playfair Display", "italic": true, "size": 70, "color": "#FFD21F"}]}
+  ],
+  "captions": {"words": "reels/input/GREZZO.words.json", "mode": "plain", "words_per_line": 2,
+               "uppercase": false, "font": "Inter SemiBold", "size": 60, "outline": 3,
+               "margin_v": 760, "keywords": ["mutuo", "banca", "casa", "soldi"], "keyword_color": "#FFD21F"},
+  "music": {"src": "reels/assets/musica.mp3", "volume": 0.12, "duck": true},
+  "logo": {"src": "reels/assets/logo.png", "pos": "top-right", "width": 230, "opacity": 0.95}
+}

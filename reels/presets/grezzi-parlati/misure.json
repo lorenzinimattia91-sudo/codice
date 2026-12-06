@@ -1,0 +1,120 @@
+{
+ "ref1_analysis": {
+  "duration_s": 51.59,
+  "shots": 12,
+  "shot_lengths_s": [
+   5.538,
+   4.301,
+   9.831,
+   2.315,
+   2.773,
+   6.534,
+   6.196,
+   3.794,
+   2.479,
+   4.424,
+   2.903,
+   0.507
+  ],
+  "avg_shot_s": 4.3,
+  "median_shot_s": 4.05,
+  "cuts_per_second": 0.21,
+  "audio": {
+   "integrated_lufs": -11.2,
+   "silence_total_s": 0
+  }
+ },
+ "ref2_analysis": {
+  "duration_s": 61.24,
+  "shots": 12,
+  "shot_lengths_s": [
+   0.494,
+   1.325,
+   3.225,
+   0.123,
+   1.781,
+   26.894,
+   2.572,
+   6.331,
+   1.993,
+   3.56,
+   0.289,
+   12.654
+  ],
+  "avg_shot_s": 5.1,
+  "median_shot_s": 2.28,
+  "cuts_per_second": 0.18,
+  "audio": {
+   "integrated_lufs": -11.4,
+   "silence_total_s": 0
+  }
+ },
+ "ref3_analysis": {
+  "duration_s": 56.95,
+  "shots": 22,
+  "shot_lengths_s": [
+   2.44,
+   0.123,
+   0.123,
+   0.123,
+   0.083,
+   0.123,
+   0.082,
+   3.104,
+   3.271,
+   1.655,
+   0.164,
+   1.617,
+   6.077,
+   0.29,
+   2.151,
+   0.124,
+   7.599,
+   8.924,
+   7.189,
+   5.875,
+   3.852,
+   1.957
+  ],
+  "avg_shot_s": 2.59,
+  "median_shot_s": 1.81,
+  "cuts_per_second": 0.37,
+  "audio": {
+   "integrated_lufs": -10.7,
+   "silence_total_s": 0
+  }
+ },
+ "ref4_analysis": {
+  "duration_s": 105.5,
+  "shots": 20,
+  "shot_lengths_s": [
+   8.955,
+   0.953,
+   6.858,
+   0.414,
+   2.023,
+   0.124,
+   2.107,
+   2.074,
+   14.142,
+   0.413,
+   0.082,
+   5.089,
+   0.123,
+   33.476,
+   7.805,
+   0.126,
+   6.773,
+   11.045,
+   2.152,
+   0.723
+  ],
+  "avg_shot_s": 5.27,
+  "median_shot_s": 2.09,
+  "cuts_per_second": 0.19,
+  "audio": {
+   "integrated_lufs": -13.1,
+   "silence_total_s": 0
+  }
+ }
+}

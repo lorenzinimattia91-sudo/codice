@@ -8,6 +8,16 @@ description: Montaggio di Reel / TikTok / Shorts verticali 9:16 per l'utente. Us
 Parla con l'utente in **italiano**. L'utente lavora da **telefono Android**: risposte brevi, niente gergo,
 consegna sempre il video finito con `SendUserFile` (status `normal`, display `render`).
 
+## Preset di stile dell'utente (LEGGILI SEMPRE PRIMA DI MONTARE)
+| Tipologia | Quando | File |
+|---|---|---|
+| Grezzi parlati | l'utente manda video in cui parla (talking head) | `reels/presets/grezzi-parlati/STILE.md` + `template.json` |
+| Faceless AI | video senza faccia, tutto generato (voce + grafiche) | `reels/presets/faceless-ai/STILE.md` |
+| Clone AI | avatar dell'utente che parla | ancora da definire: chiedi i reference; intanto usa grezzi-parlati |
+Se l'utente manda nuovi reference per una tipologia: analizzali (analyze_reference.py + fotogrammi +
+transcribe.py) e AGGIORNA lo STILE.md di quella tipologia, poi committa e pusha su main.
+I video di reference non vanno nel repo (gitignored): salva solo STILE.md, template e misure.
+
 ## Cartelle
 - `reels/input/` video grezzi, voce, avatar AI caricati dall'utente (o allegati in chat: copiali qui)
 - `reels/reference/` video di riferimento da imitare
@@ -87,8 +97,11 @@ dell'avatar: tagli, zoom alternati, b-roll con `cover`, sottotitoli, musica.
   stimati); `mode` (`highlight`|`word`|`plain`), `words_per_line`, `highlight`, `size`, `font`, `uppercase`, `margin_v`
 - `voiceover`: `src`, `start`, `volume` - `music`: `src`, `volume`, `offset`, `duck`, `fade_in`, `fade_out`
 - `logo`: `src`, `pos`, `width`, `opacity`
-- Font disponibili: Inter / Inter Display (Black, ExtraBold, SemiBold...), DejaVu, JetBrains Mono. Per un font
-  dell'utente: mettilo in `reels/assets/fonts/` e installalo con `cp ... ~/.fonts/ && fc-cache -f`.
+- Font: Inter (tutti i pesi, anche Italic) di sistema + quelli in `reels/assets/fonts/` (Playfair Display Italic,
+  DM Serif Display Italic, Montserrat) caricati in automatico dal renderer. Nuovi font: mettili in quella cartella.
+- Nuove opzioni: `text_presets` + `"preset"` nei testi; testi a più righe con `lines` [{text, font, size, color,
+  italic, upper}]; `flash_in: true` su un segmento o `flashes: [t]` (flash di luce calda + whoosh, `flash_color`,
+  `sfx_on_flash`, `sfx_volume`); captions `keywords` + `keyword_color`, `hide_during_titles` (default true).
 
 ## Trascrizione (sottotitoli e tagli)
 `python3 .claude/skills/reel-editor/scripts/transcribe.py reels/input/clip.mp4 --lang it` crea

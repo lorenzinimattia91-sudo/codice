@@ -3,8 +3,7 @@ reels/output/*
 !reels/output/.gitkeep
 reels/input/*.mp4
 reels/input/*.mov
-reels/reference/*.mp4
-reels/reference/*_analysis/
+reels/reference/
 __pycache__/
 node_modules/
 .env
