@@ -17,7 +17,11 @@ try:
 except ImportError:
     sys.exit("pip install faster-whisper")
 model = WhisperModel(a.model, device="cpu", compute_type="int8")
-segs, _ = model.transcribe(a.src, language=a.lang, word_timestamps=True, vad_filter=True)
+import subprocess, numpy as np
+pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", a.src, "-vn", "-ac", "1", "-ar", "16000",
+                      "-f", "f32le", "-"], stdout=subprocess.PIPE, check=True).stdout
+audio = np.frombuffer(pcm, dtype=np.float32)
+segs, _ = model.transcribe(audio, language=a.lang, word_timestamps=True, vad_filter=True)
 words, srt = [], []
 for i, s in enumerate(segs, 1):
     for w in s.words:
