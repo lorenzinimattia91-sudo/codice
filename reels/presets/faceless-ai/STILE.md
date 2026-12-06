@@ -1,7 +1,7 @@
 # Preset "faceless-ai" — Reel senza faccia, tipografia cinetica e grafiche AI
 
 Ricavato da 3 reference (dicembre 2026, Reel/ads in stile "explainer" con voce fuori campo). Durata 40-85 s.
-Si produce con **HyperFrames** (scene HTML/GSAP → mp4) + voce (skill `voice-clone`) + montaggio finale con
+Si produce con **HyperFrames** (scene HTML/GSAP → mp4) + voce (skill `voice-clone` (voce ufficiale `voce_reel`)) + montaggio finale con
 `render_reel.py` (musica, flash, loudness).
 
 ## Numeri chiave (misurati)

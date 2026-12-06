@@ -48,7 +48,7 @@ L'utente manda suoi video veri in cui parla. Da questi:
    `avatar.py edit reels/assets/avatar/base.png "giacca di jeans su t-shirt bianca, sfondo studio podcast con luci calde sfocate" -o reels/assets/avatar/look_podcast.png --n 2`
    `--ref vestito.jpg` per copiare un capo preciso. Mostra il risultato all'utente e verifica che il viso sia identico
    prima di animare (rigenera se no). Salva i look approvati in `reels/assets/avatar/` per riusarli.
-3. **Voce**: voice-over da `voice-clone` (`reels/input/voce.wav`) o registrato dall'utente.
+3. **Voce**: voice-over da `voice-clone` (voce ufficiale `voce_reel`) (`reels/input/voce.wav`) o registrato dall'utente.
 4. **Anima + lip-sync**:
    `avatar.py talk reels/assets/avatar/look_podcast.png reels/input/voce.wav -o reels/input/avatar.mp4 --prompt "parla alla camera in modo naturale ed energico, gesti leggeri delle mani, piccoli movimenti della testa"`
    L'audio lungo viene diviso nelle pause (`--max-chunk`, default 28 s) e riunito sull'audio originale: il labiale

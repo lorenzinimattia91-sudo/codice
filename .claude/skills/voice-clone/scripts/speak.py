@@ -21,6 +21,7 @@ so long scripts stay stable and keep the user's rhythm.
 """
 import argparse
 import json
+import sys
 import os
 import re
 import subprocess
@@ -122,7 +123,7 @@ def dur(f):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--voice", required=True, help="cartella creata da extract_voice.py")
+    ap.add_argument("--voice", default="reels/assets/voice/voce_reel", help="cartella voce (default: voce ufficiale voce_reel)")
     ap.add_argument("--text"); ap.add_argument("--file")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--engine", default="chatterbox", choices=["chatterbox", "elevenlabs"])
@@ -134,7 +135,17 @@ def main():
     ap.add_argument("--t3", default="v3", help="Chatterbox multilingual: v3 (default, migliore) o v2")
     ap.add_argument("--ref", help="campione di riferimento alternativo (wav 8-15 s di parlato pulito)")
     ap.add_argument("--temperature", type=float)
+    ap.add_argument("--no-clean", action="store_true")
     a = ap.parse_args()
+    sp = os.path.join(a.voice, "settings.json")
+    st = json.load(open(sp)) if os.path.exists(sp) else {}
+    for k_arg, k_set in [("exaggeration", "exaggeration"), ("cfg", "cfg"), ("temperature", "temperature")]:
+        if getattr(a, k_arg) is None and k_set in st:
+            setattr(a, k_arg, st[k_set])
+    if a.t3 == "v3" and st.get("t3"):
+        a.t3 = st["t3"]
+    if a.engine == "chatterbox" and st.get("engine") and "--engine" not in os.sys.argv:
+        a.engine = st["engine"]
     text = a.text if a.text else open(a.file, encoding="utf-8").read()
     chunks = sentences(text)
     prof = load_profile(a.voice)
@@ -178,6 +189,16 @@ def main():
         af = f"atempo={a.speed}," + af
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst,
                     "-af", af, "-ar", "44100", a.out], check=True)
+    if st.get("post_clean") and not a.no_clean:
+        here = os.path.dirname(os.path.abspath(__file__))
+        tmpc = a.out + ".clean.wav"
+        subprocess.run([sys.executable, os.path.join(here, "clean_voice.py"), a.out, tmpc,
+                        "--atten", str(st.get("post_clean_atten", 20))], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if a.out.lower().endswith(".wav"):
+            os.replace(tmpc, a.out)
+        else:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmpc, a.out], check=True); os.remove(tmpc)
     base = os.path.splitext(a.out)[0]
     if a.speed and a.engine == "chatterbox":
         words = [{"w": w["w"], "s": round(w["s"] / a.speed, 3), "e": round(w["e"] / a.speed, 3)}

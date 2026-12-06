@@ -1,0 +1,11 @@
+{
+  "_nota": "Voce UFFICIALE approvata dall'utente (6/12/2026) per TUTTI i voice-over: faceless e avatar. Non cambiare questi valori senza chiedere.",
+  "engine": "chatterbox",
+  "t3": "v3",
+  "lang": "it",
+  "exaggeration": 0.55,
+  "cfg": 0.5,
+  "temperature": 0.8,
+  "post_clean": true,
+  "post_clean_atten": 20
+}

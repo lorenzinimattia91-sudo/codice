@@ -5,6 +5,13 @@ description: Clona la voce dell'utente (timbro, cadenza, tono, pause) partendo d
 
 # Voice Clone
 
+## VOCE UFFICIALE (scelta dall'utente) — usala SEMPRE per ogni voice-over
+`reels/assets/voice/voce_reel/` (campione + `settings.json`: Chatterbox V3, exaggeration 0.55, cfg 0.5, pulizia
+DeepFilterNet in uscita). L'utente l'ha approvata ("bellissima") anche se non è identica alla sua: va usata per
+Reel faceless e avatar finché lui non dice diversamente. È il default di `speak.py` (basta non passare `--voice`):
+`python3 .claude/skills/voice-clone/scripts/speak.py --file copione.txt -o reels/input/voce.wav`
+Riferimento d'ascolto: `voce_reel/esempio_approvato.wav`.
+
 Parla italiano, risposte brevi (l'utente è su Android). **Solo la voce dell'utente** o di persone che hanno dato
 consenso esplicito: mai clonare voci di terzi, VIP o creator.
 

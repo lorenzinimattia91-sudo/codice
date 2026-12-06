@@ -1,7 +1,7 @@
 # Preset "clone-ai" — Reel con l'avatar AI dell'utente
 
 Ricavato da 4 reference (dicembre 2026): avatar che parla in ufficio + scene AI surreali con la sua faccia +
-titoli giganti 3D. Durata **14-42 s** (più corti delle altre linee). Pipeline: `voice-clone` → `ai-avatar talk`
+titoli giganti 3D. Durata **14-42 s** (più corti delle altre linee). Pipeline: `voice-clone` (voce ufficiale `voce_reel`) → `ai-avatar talk`
 → scene AI (`ai-avatar edit` + `animate`) → titoli `make_title.py` → montaggio `render_reel.py` con `template.json`.
 
 ## Numeri chiave (misurati)
