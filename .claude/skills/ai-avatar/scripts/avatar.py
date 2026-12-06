@@ -9,6 +9,8 @@ Commands
   talk     python3 avatar.py talk look1.png voce.wav -o reels/input/avatar.mp4 [--prompt "..."] [--max-chunk 28]
            -> photo moves + speaks, lips synced to the audio (fal: OmniHuman v1.5).
               Long audio is split at pauses into chunks, rendered, and re-joined on the original audio.
+  animate  python3 avatar.py animate scena.png "slow push-in, he tears the paper" -o broll.mp4 [--duration 5|10]
+           -> image-to-video for b-roll, visual hooks and surreal scenes of the avatar (fal: Kling)
   lipsync  python3 avatar.py lipsync video.mp4 voce.wav -o out.mp4
            -> re-sync the lips of an existing real video to a new voice-over (fal: sync lipsync)
 
@@ -31,6 +33,7 @@ MODELS = {
     "edit": "fal-ai/nano-banana/edit",
     "talk": "fal-ai/bytedance/omnihuman/v1.5",
     "lipsync": "fal-ai/sync-lipsync/v2",
+    "animate": "fal-ai/kling-video/v2.1/standard/image-to-video",
 }
 
 IDENTITY = ("Keep the person's face, identity, facial features, skin tone, hairstyle, body shape "
@@ -183,6 +186,16 @@ def cmd_talk(a):
     print(f"OK -> {a.out} ({dur(a.out):.1f}s, {len(parts)} parti)")
 
 
+def cmd_animate(a):
+    """Image -> short video clip (b-roll / visual hook / surreal scene of the avatar)."""
+    args = {"prompt": a.prompt, "image_url": upload(a.image), "duration": str(a.duration)}
+    if a.negative:
+        args["negative_prompt"] = a.negative
+    res = run_model(a.model or MODELS["animate"], args)
+    download(first_url(res, "video"), a.out)
+    print("OK ->", a.out)
+
+
 def cmd_lipsync(a):
     res = run_model(a.model or MODELS["lipsync"],
                     {"video_url": upload(a.video), "audio_url": upload(a.audio),
@@ -203,10 +216,13 @@ def main():
     p.add_argument("-o", "--out", required=True); p.add_argument("--prompt")
     p.add_argument("--resolution", help="es. 720p o 1080p, se il modello lo supporta")
     p.add_argument("--max-chunk", type=float, default=28.0); p.add_argument("--model")
+    p = sp.add_parser("animate"); p.add_argument("image"); p.add_argument("prompt")
+    p.add_argument("-o", "--out", required=True); p.add_argument("--duration", type=int, default=5)
+    p.add_argument("--negative", default="blur, distort, low quality, extra fingers"); p.add_argument("--model")
     p = sp.add_parser("lipsync"); p.add_argument("video"); p.add_argument("audio")
     p.add_argument("-o", "--out", required=True); p.add_argument("--model")
     a = ap.parse_args()
-    {"prep": cmd_prep, "edit": cmd_edit, "talk": cmd_talk, "lipsync": cmd_lipsync}[a.cmd](a)
+    {"prep": cmd_prep, "edit": cmd_edit, "talk": cmd_talk, "lipsync": cmd_lipsync, "animate": cmd_animate}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -13,7 +13,12 @@ consegna sempre il video finito con `SendUserFile` (status `normal`, display `re
 |---|---|---|
 | Grezzi parlati | l'utente manda video in cui parla (talking head) | `reels/presets/grezzi-parlati/STILE.md` + `template.json` |
 | Faceless AI | video senza faccia, tutto generato (voce + grafiche) | `reels/presets/faceless-ai/STILE.md` |
-| Clone AI | avatar dell'utente che parla | ancora da definire: chiedi i reference; intanto usa grezzi-parlati |
+| Clone AI | avatar dell'utente che parla + scene AI | `reels/presets/clone-ai/STILE.md` + `template.json` |
+Mix: l'utente consente di prendere font, animazioni e grafiche da una linea all'altra quando migliora il
+risultato, mantenendo riconoscibili le tre linee (ogni STILE.md elenca cosa è distintivo).
+Titoli giganti 3D sfumati: `scripts/make_title.py` (preset clone_hook, clone_hook_gold, clone_hook_red) -> `overlays`
+[{src, start, end, pos top|center|lower|bottom, anim pop|fade, width}].
+
 Se l'utente manda nuovi reference per una tipologia: analizzali (analyze_reference.py + fotogrammi +
 transcribe.py) e AGGIORNA lo STILE.md di quella tipologia, poi committa e pusha su main.
 I video di reference non vanno nel repo (gitignored): salva solo STILE.md, template e misure.

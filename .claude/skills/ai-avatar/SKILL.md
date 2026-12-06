@@ -17,6 +17,19 @@ render lunghi e avvisa l'utente del costo stimato). Requisiti:
 - rete: `fal.run`, `queue.fal.run`, `rest.alpha.fal.ai`, `v3.fal.media`, `fal.media`
 - chiave: `request_credential` per host `queue.fal.run` (e `fal.run`), header `Authorization`, prefix `Key`
 
+## Dai video reali dell'utente (metodo preferito)
+L'utente manda suoi video veri in cui parla. Da questi:
+- **voce**: `voice-clone/scripts/extract_voice.py` (timbro + profilo di cadenza);
+- **immagine**: `scripts/best_frames.py <video...> -o reels/assets/avatar/candidati` → guarda `candidati.jpg`,
+  scegli 1-3 fotogrammi frontali, nitidi, bocca chiusa → `prep` → base dell'avatar;
+- **stile comunicativo**: guarda fotogrammi ogni 0,5 s e la trascrizione e scrivi `reels/assets/avatar/persona.md`:
+  gesti tipici (mani aperte, indice alzato, conteggio con le dita…), espressioni (sopracciglia, sorriso, sguardo),
+  ritmo dei movimenti della testa, postura, energia, intercalari. Riusa queste descrizioni nel `--prompt` di
+  `talk` (es. "spiega con le mani aperte all'altezza del petto, alza l'indice sui punti chiave, sorriso leggero,
+  movimenti di testa piccoli e frequenti") e nello `stile.md` della voce;
+- **massimo realismo**: per frasi nuove su riprese vere usa `lipsync` (video reale dell'utente + nuova voce):
+  gesti ed espressioni restano i suoi.
+
 ## Flusso
 1. **Foto**: l'utente carica 1-3 foto in `reels/input/` (frontale, viso ben illuminato, spalle visibili, bocca chiusa
    o sorriso leggero, niente occhiali da sole). Guarda le foto, scegli la migliore, poi:

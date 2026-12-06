@@ -1,0 +1,26 @@
+{
+  "_preset": "clone-ai: avatar parlante + scene AI surreali (cover) + titoli giganti 3D (overlays da make_title.py) + flash caldi frequenti. Leggi STILE.md.",
+  "output": "reels/output/REEL_clone.mp4",
+  "fit": "fill",
+  "transition": {"type": "cut"},
+  "flash_color": "#FFC23B",
+  "sfx_on_flash": true,
+  "sfx_volume": 0.25,
+  "loudnorm": true,
+  "segments": [
+    {"type": "clip", "src": "reels/input/avatar.mp4", "start": 0.0, "end": 2.8},
+    {"type": "clip", "src": "reels/input/avatar.mp4", "start": 2.8, "end": 5.0, "flash_in": true,
+     "cover": {"src": "reels/input/scena1.mp4", "start": 0}},
+    {"type": "clip", "src": "reels/input/avatar.mp4", "start": 5.0, "end": 8.0, "zoom": 1.15, "flash_in": true},
+    {"type": "clip", "src": "reels/input/avatar.mp4", "start": 8.0, "end": 10.5, "flash_in": true,
+     "cover": {"src": "reels/input/card_ui.mp4", "start": 0}},
+    {"type": "clip", "src": "reels/input/avatar.mp4", "start": 10.5, "end": 14.0, "flash_in": true}
+  ],
+  "overlays": [
+    {"src": "reels/assets/titles/hook.png", "start": 0.15, "end": 2.6, "pos": "lower", "anim": "pop"}
+  ],
+  "captions": {"words": "reels/input/voce.words.json", "mode": "plain", "words_per_line": 4,
+               "uppercase": true, "font": "Montserrat ExtraBold", "size": 44, "outline": 2,
+               "margin_v": 900, "keywords": [], "keyword_color": "#FFB21F"},
+  "music": {"src": ".claude/skills/promo-video/music/motivational-day-112790.mp3", "volume": 0.1, "duck": true}
+}

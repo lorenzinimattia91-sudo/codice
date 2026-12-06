@@ -290,8 +290,9 @@ def build_ass(plan, total):
 
     cevs = caption_events(plan, cap, total)
     if cap.get("hide_during_titles", True):
-        spans = [(float(t["start"]), float(t.get("end", total))) for t in plan.get("texts", [])
-                 if not t.get("keep_captions")]
+        spans = [(float(t["start"]), float(t.get("end", total)))
+                 for t in plan.get("texts", []) + plan.get("overlays", [])
+                 if not t.get("keep_captions") and "start" in t]
         cevs = [c for c in cevs if not any(c[0] < b and c[1] > a for a, b in spans)]
     events += cevs
     lines += ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
@@ -406,8 +407,9 @@ def finalize(joined, plan, tmp):
 
     cmd = ["ffmpeg", "-y", "-hide_banner", "-i", joined]
     idx = 1
-    fdir = plan.get("fonts_dir", "reels/assets/fonts")
-    vchain = f"[0:v]ass='{ass_path}'" + (f":fontsdir='{os.path.abspath(fdir)}'" if os.path.isdir(fdir) else "")
+    fdir = plan.get("fonts_dir") or next((d for d in ["reels/assets/fonts", os.path.normpath(os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "../../../../reels/assets/fonts"))] if os.path.isdir(d)), "")
+    vchain = f"[0:v]ass='{ass_path}'" + (f":fontsdir='{os.path.abspath(fdir)}'" if fdir and os.path.isdir(fdir) else "")
     if plan.get("vignette"):
         vchain += ",vignette=PI/5"
     if plan.get("progress_bar"):
@@ -432,6 +434,23 @@ def finalize(joined, plan, tmp):
                       f"fade=t=out:st={ft+0.06:.3f}:d=0.32:alpha=1[lk{k}]")
             fc.append(f"[{vlast}][lk{k}]overlay=0:0:enable='between(t,{a0:.3f},{ft+0.4:.3f})'[vf{k}]")
             vlast = f"vf{k}"; idx += 1
+    # image overlays (titles from make_title.py, stickers, HyperFrames PNG): pop/fade in at a time
+    for k, ov in enumerate(plan.get("overlays", [])):
+        S = float(ov["start"]); E = float(ov.get("end", total))
+        cmd += ["-loop", "1", "-t", f"{total:.3f}", "-i", ov["src"]]
+        wpx = int(ov.get("width", 0))
+        base = f"[{idx}:v]format=rgba"
+        if wpx:
+            base += f",scale={wpx}:-1"
+        if ov.get("anim", "pop") == "pop":
+            base += (f",scale=w='trunc(iw*if(lt(t-{S},0.14),0.35+4.9*max(t-{S},0),"
+                     f"if(lt(t-{S},0.24),1.04-0.4*(t-{S}-0.14),1))/2)*2':h=-2:eval=frame")
+        base += f",fade=t=in:st={S:.3f}:d=0.1:alpha=1,fade=t=out:st={max(E-0.12,S):.3f}:d=0.12:alpha=1[ov{k}]"
+        fc.append(base)
+        pos = ov.get("pos", "center")
+        y = {"top": "300", "center": "(H-h)/2", "lower": "H*0.58-h/2", "bottom": "H-h-420"}.get(pos, pos)
+        fc.append(f"[{vlast}][ov{k}]overlay=x=(W-w)/2:y={y}:enable='between(t,{S:.3f},{E:.3f})'[vo{k}]")
+        vlast = f"vo{k}"; idx += 1
     logo = plan.get("logo")
     if logo:
         cmd += ["-i", logo["src"]]
