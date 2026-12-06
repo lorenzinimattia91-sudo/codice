@@ -38,6 +38,15 @@ python3 .claude/skills/voice-clone/scripts/speak.py --voice reels/assets/voice/<
 - In alternativa la skill `tts` (provider ElevenLabs con il `voice_id` del clone) per voice-over a scene con manifest.
 Output: `voce.wav` + `voce.words.json` + `voce.srt`, già pronti per `reel-editor` (voiceover + captions) e per `ai-avatar talk`.
 
+## Regole per il testo (evitano errori di pronuncia)
+- Numeri, indirizzi, prezzi e sigle **scritti in lettere** ("via Garibaldi ottantasei", "seicentoquarantatré euro",
+  "trenta centesimi al chilowattora"): le cifre vengono lette male o allucinate.
+- Frasi brevi; punto alla fine di ogni frase; niente parentesi o simboli.
+- Se l'audio sorgente ha musica sotto, prima separa la voce (`audio-separator` con modello
+  `UVR-MDX-NET-Voc_FT.onnx`, scaricato da GitHub) e poi `extract_voice.py --denoise 0` sul file Vocals.
+  ATTENZIONE: installare audio-separator aggiorna torch/setuptools e rompe Chatterbox; dopo l'uso ripristina con
+  `pip install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 transformers==5.2.0 "setuptools<81"`.
+
 ## Controllo qualità
 Prima di consegnare: ascolta i primi secondi trascrivendoli (`transcribe.py`): parole sbagliate o allucinazioni
 → rigenera quella frase (abbassa exaggeration o cambia punteggiatura). Confronta durata/pause con `profile.json`.

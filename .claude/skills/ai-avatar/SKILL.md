@@ -9,6 +9,16 @@ Parla italiano, brevi aggiornamenti. **Solo il volto dell'utente** (o di chi ha 
 volti di terzi, personaggi pubblici, minori; niente contenuti sessuali o ingannevoli (es. far dire a qualcuno cose
 che non ha detto per spacciarle per vere).
 
+## REGOLA FISSA DELL'UTENTE: labiale SEMPRE sincronizzato all'audio
+- L'avatar parla solo con modelli che generano il movimento della bocca DALL'AUDIO (`talk` = OmniHuman, `lipsync`).
+  Mai usare clip `animate` (immagine→video senza audio) con la voce sopra quando si vede la bocca che parla:
+  quelle servono solo per scene dove l'avatar non parla (o la bocca non è visibile).
+- In montaggio l'audio della voce deve restare lo stesso file usato per generare il video: niente `speed`,
+  niente tagli solo audio o solo video sui pezzi parlati (taglia sempre video+audio insieme, `cover` solo con b-roll
+  che non mostrano la bocca dell'avatar).
+- Controllo prima di consegnare: estrai 6-8 fotogrammi nei punti con consonanti chiuse (p, b, m) usando i tempi di
+  `transcribe.py` e verifica che la bocca sia chiusa lì; se è sfasato rigenera o correggi l'offset (`-itsoffset`).
+
 ## Perché un servizio esterno
 Animare una foto in modo realistico richiede modelli video su GPU: questo container ha solo CPU. Si usa **fal.ai**
 (paga a consumo, ~0,15 $/s di video per OmniHuman; controlla i prezzi attuali su fal.ai/models prima di lanciare

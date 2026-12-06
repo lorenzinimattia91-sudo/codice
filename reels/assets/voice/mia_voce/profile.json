@@ -1,0 +1,32 @@
+{
+  "source": "reels/input/me/me_vocals.wav",
+  "duration_s": 90.6,
+  "speech_s": 84.8,
+  "reference_window_s": [
+    12.87,
+    28.0
+  ],
+  "pitch_median_hz": 178.8,
+  "voice_register": "medio",
+  "pitch_range_semitones": 15.7,
+  "syllables_per_s_approx": 4.24,
+  "pace": "medio",
+  "pause_avg_s": 0.76,
+  "pauses_per_min": 4.6,
+  "energy_variation": 0.24,
+  "style": "espressivo/energico",
+  "suggested": {
+    "chatterbox": {
+      "exaggeration": 0.65,
+      "cfg_weight": 0.5,
+      "temperature": 0.8
+    },
+    "elevenlabs": {
+      "stability": 0.35,
+      "similarity_boost": 0.85,
+      "style": 0.35,
+      "use_speaker_boost": true
+    },
+    "pause_between_sentences_s": 0.59
+  }
+}

@@ -131,8 +131,8 @@ def main():
     text = a.text if a.text else open(a.file, encoding="utf-8").read()
     chunks = sentences(text)
     prof = load_profile(a.voice)
-    pause = a.pause if a.pause is not None else prof.get("suggested", {}).get(
-        "pause_between_sentences_s", 0.35)
+    pause = a.pause if a.pause is not None else min(prof.get("suggested", {}).get(
+        "pause_between_sentences_s", 0.3), 0.3)  # reels want tight pauses
     tmp = tempfile.mkdtemp(prefix="voice_")
     fn = tts_chatterbox if a.engine == "chatterbox" else tts_elevenlabs
     files = fn(chunks, a.voice, a, prof, tmp)
@@ -142,8 +142,8 @@ def main():
     for i, (f, c) in enumerate(zip(files, chunks)):
         g = os.path.join(tmp, f"t{i:03d}.wav")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f, "-af",
-                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
-                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                        "silenceremove=start_periods=1:start_threshold=-40dB,areverse,"
+                        "silenceremove=start_periods=1:start_threshold=-40dB,areverse,"
                         "aresample=44100", "-ac", "1", g], check=True)
         d = dur(g)
         toks = c.split()
