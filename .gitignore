@@ -8,3 +8,4 @@ reels/reference/*_analysis/
 __pycache__/
 node_modules/
 .env
+skill-reel-backup.zip
