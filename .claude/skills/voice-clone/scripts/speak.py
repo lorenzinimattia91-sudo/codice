@@ -52,16 +52,20 @@ def tts_chatterbox(chunks, vdir, a, prof, tmp):
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     torch.set_num_threads(os.cpu_count() or 4)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    model = ChatterboxMultilingualTTS.from_pretrained(device=dev)
+    try:
+        model = ChatterboxMultilingualTTS.from_pretrained(device=dev, t3_model=a.t3)
+    except TypeError:  # older package without V3 support
+        model = ChatterboxMultilingualTTS.from_pretrained(device=dev)
     sug = prof.get("suggested", {}).get("chatterbox", {})
     ex = a.exaggeration if a.exaggeration is not None else sug.get("exaggeration", 0.5)
     cfg = a.cfg if a.cfg is not None else sug.get("cfg_weight", 0.5)
-    ref = os.path.join(vdir, "reference.wav")
+    ref = a.ref or os.path.join(vdir, "reference.wav")
     files = []
     for i, c in enumerate(chunks):
         print(f"[{i+1}/{len(chunks)}] {c[:60]}", flush=True)
         wav = model.generate(c, language_id=a.lang, audio_prompt_path=ref,
-                             exaggeration=ex, cfg_weight=cfg)
+                             exaggeration=ex, cfg_weight=cfg,
+                             temperature=a.temperature if a.temperature is not None else sug.get("temperature", 0.8))
         f = os.path.join(tmp, f"s{i:03d}.wav")
         ta.save(f, wav, model.sr)
         files.append(f)
@@ -127,6 +131,9 @@ def main():
     ap.add_argument("--speed", type=float, help="velocità finale (0.8-1.2), senza cambiare il tono")
     ap.add_argument("--pause", type=float, help="pausa tra frasi in s (default: dal profilo)")
     ap.add_argument("--model", help="model id ElevenLabs (default eleven_multilingual_v2)")
+    ap.add_argument("--t3", default="v3", help="Chatterbox multilingual: v3 (default, migliore) o v2")
+    ap.add_argument("--ref", help="campione di riferimento alternativo (wav 8-15 s di parlato pulito)")
+    ap.add_argument("--temperature", type=float)
     a = ap.parse_args()
     text = a.text if a.text else open(a.file, encoding="utf-8").read()
     chunks = sentences(text)

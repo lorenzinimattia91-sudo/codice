@@ -1,0 +1,28 @@
+2026-12-06 21:26:23 | INFO     | DF | Running on torch 2.6.0+cu124
+2026-12-06 21:26:23 | INFO     | DF | Running on host vm
+2026-12-06 21:26:23 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-06 21:26:23 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-06 21:26:23 | INFO     | DF | Found checkpoint /home/user/codice/.claude/skills/voice-clone/scripts/../models/DeepFilterNet3/checkpoints/model_120.ckpt.best with epoch 120
+2026-12-06 21:26:23 | INFO     | DF | Running on device cpu
+2026-12-06 21:26:23 | INFO     | DF | Model loaded
+2026-12-06 21:26:25 | INFO     | DF | Running on torch 2.6.0+cu124
+2026-12-06 21:26:25 | INFO     | DF | Running on host vm
+2026-12-06 21:26:25 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-06 21:26:25 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-06 21:26:25 | INFO     | DF | Found checkpoint /home/user/codice/.claude/skills/voice-clone/scripts/../models/DeepFilterNet3/checkpoints/model_120.ckpt.best with epoch 120
+2026-12-06 21:26:25 | INFO     | DF | Running on device cpu
+2026-12-06 21:26:25 | INFO     | DF | Model loaded
+2026-12-06 21:28:06 | INFO     | DF | Running on torch 2.6.0+cu124
+2026-12-06 21:28:06 | INFO     | DF | Running on host vm
+2026-12-06 21:28:06 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-06 21:28:06 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-06 21:28:06 | INFO     | DF | Found checkpoint /home/user/codice/.claude/skills/voice-clone/scripts/../models/DeepFilterNet3/checkpoints/model_120.ckpt.best with epoch 120
+2026-12-06 21:28:06 | INFO     | DF | Running on device cpu
+2026-12-06 21:28:06 | INFO     | DF | Model loaded
+2026-12-06 21:29:34 | INFO     | DF | Running on torch 2.6.0+cu124
+2026-12-06 21:29:34 | INFO     | DF | Running on host vm
+2026-12-06 21:29:34 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-06 21:29:34 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-06 21:29:34 | INFO     | DF | Found checkpoint /home/user/codice/.claude/skills/voice-clone/scripts/../models/DeepFilterNet3/checkpoints/model_120.ckpt.best with epoch 120
+2026-12-06 21:29:34 | INFO     | DF | Running on device cpu
+2026-12-06 21:29:34 | INFO     | DF | Model loaded

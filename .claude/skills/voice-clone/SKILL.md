@@ -47,6 +47,17 @@ Output: `voce.wav` + `voce.words.json` + `voce.srt`, già pronti per `reel-edito
   ATTENZIONE: installare audio-separator aggiorna torch/setuptools e rompe Chatterbox; dopo l'uso ripristina con
   `pip install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 transformers==5.2.0 "setuptools<81"`.
 
+## Pulizia e modello (lezioni dalla prima prova)
+- Registrazioni da smartphone: SEMPRE `scripts/clean_voice.py in.wav out.wav` (DeepFilterNet3, pesi già in
+  `models/`) sul campione di riferimento PRIMA di clonare, e di nuovo sull'uscita (`--atten 20`). Chatterbox copia
+  anche stanza e rumore del campione. Install: `pip install --no-deps deepfilternet deepfilterlib loguru`.
+- Chatterbox: usare il modello multilingue **V3** (`--t3 v3`, default). Il pacchetto PyPI 0.1.7 ha solo V2:
+  installare il sorgente aggiornato con `pip install --no-deps git+https://github.com/resemble-ai/chatterbox`
+  (o copiare `src/chatterbox` sopra il pacchetto installato).
+- Limite noto: Chatterbox prende il timbro ma NON l'accento regionale (toscano) né la cadenza → per l'utente il
+  risultato "non è la sua voce". Per una somiglianza vera usare ElevenLabs (Instant/Professional Voice Clone).
+  La similarità misurata con il VoiceEncoder di Chatterbox non distingue questi casi (tutto ~0,85-0,9).
+
 ## Controllo qualità
 Prima di consegnare: ascolta i primi secondi trascrivendoli (`transcribe.py`): parole sbagliate o allucinazioni
 → rigenera quella frase (abbassa exaggeration o cambia punteggiatura). Confronta durata/pause con `profile.json`.
