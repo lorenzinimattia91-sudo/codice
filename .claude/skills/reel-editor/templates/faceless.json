@@ -1,0 +1,21 @@
+{
+  "_tipo": "Video senza faccia: sfondi animati / immagini / stock + testo cinetico + voce",
+  "output": "reels/output/reel_faceless.mp4",
+  "transition": {"type": "fade", "duration": 0.25},
+  "segments": [
+    {"type": "gradient", "color": "#0F0C29", "color2": "#6A3DE8", "duration": 3},
+    {"type": "image", "src": "reels/assets/img1.jpg", "duration": 3, "kenburns": "in"},
+    {"type": "clip", "src": "reels/input/stock1.mp4", "start": 0, "end": 3, "mute": true},
+    {"type": "gradient", "color": "#000000", "color2": "#E8553D", "duration": 3}
+  ],
+  "texts": [
+    {"text": "3 abitudini", "start": 0.2, "end": 1.4, "pos": "center", "size": 130, "anim": "pop"},
+    {"text": "che ti cambiano la vita", "start": 1.4, "end": 2.9, "pos": "center", "size": 90, "anim": "slide"},
+    {"text": "1. Svegliati presto", "start": 3.0, "end": 5.7, "pos": "top", "size": 80, "box": true, "anim": "pop"},
+    {"text": "2. Muoviti ogni giorno", "start": 6.0, "end": 8.7, "pos": "top", "size": 80, "box": true, "anim": "pop"},
+    {"text": "Segui per la parte 2 👉", "start": 9.0, "pos": "center", "size": 84, "anim": "typewriter"}
+  ],
+  "voiceover": {"src": "reels/input/voce.mp3", "volume": 1.0},
+  "music": {"src": "reels/assets/musica.mp3", "volume": 0.2, "duck": true},
+  "vignette": true
+}

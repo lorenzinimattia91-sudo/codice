@@ -1,0 +1,71 @@
+{
+  "_tipo": "Video con clone AI (avatar generato in HeyGen/Captions/altro) + b-roll e sottotitoli",
+  "_nota": "'cover' mostra un b-roll sopra l'avatar ma tiene la sua voce: l'audio resta continuo",
+  "output": "reels/output/reel_clone.mp4",
+  "fit": "fill",
+  "transition": {
+    "type": "cut"
+  },
+  "segments": [
+    {
+      "type": "clip",
+      "src": "reels/input/avatar.mp4",
+      "start": 0,
+      "end": 4.0
+    },
+    {
+      "type": "clip",
+      "src": "reels/input/avatar.mp4",
+      "start": 4.0,
+      "end": 6.5,
+      "cover": {
+        "src": "reels/input/broll1.mp4",
+        "start": 0
+      }
+    },
+    {
+      "type": "clip",
+      "src": "reels/input/avatar.mp4",
+      "start": 6.5,
+      "end": 11.0,
+      "zoom": 1.2
+    },
+    {
+      "type": "clip",
+      "src": "reels/input/avatar.mp4",
+      "start": 11.0,
+      "end": 13.5,
+      "cover": {
+        "src": "reels/assets/screenshot.mp4",
+        "fit": "blur"
+      }
+    },
+    {
+      "type": "clip",
+      "src": "reels/input/avatar.mp4",
+      "start": 13.5,
+      "end": 18.0
+    }
+  ],
+  "texts": [
+    {
+      "text": "Hook del video qui",
+      "start": 0,
+      "end": 2.5,
+      "pos": "top",
+      "size": 86,
+      "box": true,
+      "anim": "pop"
+    }
+  ],
+  "captions": {
+    "words": "reels/input/avatar.words.json",
+    "mode": "highlight",
+    "words_per_line": 3
+  },
+  "music": {
+    "src": "reels/assets/musica.mp3",
+    "volume": 0.15,
+    "duck": true
+  }
+}
