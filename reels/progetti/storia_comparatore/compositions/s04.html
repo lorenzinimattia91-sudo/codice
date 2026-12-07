@@ -5,7 +5,12 @@
     #s04-blob { position:absolute; left:-200px; top:1100px; width:900px; height:900px; border-radius:50%;
                   background:radial-gradient(circle, rgba(255,255,255,.06) 0%, rgba(0,0,0,0) 70%); }
     #s04-flash { position:absolute; inset:0; background:#FFF3D6; pointer-events:none; }
-    .cam { position:absolute; inset:0; transform-origin:50% 42%; }
+    .cam { position:absolute; inset:0; transform-origin:50% 45%; }
+    .stack { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    .gbox { position:absolute; left:0; top:0; width:1080px; height:570px; }
+    .ginner { position:absolute; left:0; top:-320px; width:1080px; height:1920px; }
+    .conn { position:absolute; left:0; top:570px; }
+    .line .ch { display:inline-block; transform-origin:50% 80%; }
     
     .line { position:absolute; left:0; width:1080px; text-align:center; line-height:1.1; white-space:nowrap; }
     .line .in, .line .w { display:inline-block; }
@@ -126,41 +131,45 @@
   </style>
   <div id="root" data-composition-id="s04" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div id="s04-bg"></div><div id="s04-blob"></div>
-  <div id="s04-cam" class="cam"><div id="s04-cam2" class="cam">
-
+  <div id="s04-cam" class="cam"><div id="s04-stack" class="stack">
+  <div class="gbox"><div class="ginner">
   <div id="s04-ph" class="gfx chat">
     <div class="chat-head"><div class="av">L</div><div><b>Luca</b><span>online</span></div></div>
     <div id="s04-typ" class="msg typ"><i></i><i></i><i></i></div>
     <div id="s04-m1" class="msg">Mi hanno fregato col contratto del telefono…</div>
     <div id="s04-m2" class="msg">Ora pago il doppio. E nessuno risponde.</div>
-  </div>
-  <div id="s04-l0" class="clip line" data-start="0.55" data-duration="4.38" data-track-index="2" style="top:936px;font-size:80px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w">Poi</span> <span class="w">quel</span> <span class="w">tuo</span> <span class="w">amico…</span></div></div>
-  <div id="s04-l1" class="clip line" data-start="2.16" data-duration="2.77" data-track-index="2" style="top:1032px;font-size:132px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#E3262F">truffato</span></div></div>
-  <div id="s04-l2" class="clip line" data-start="2.87" data-duration="2.06" data-track-index="2" style="top:1179px;font-size:47px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">da</span> <span class="w">un</span> <span class="w">contratto</span> <span class="w">telefonico.</span></div></div>
+  </div></div></div>
+  <svg id="s04-conn" class="conn" width="1080" height="150" viewBox="0 0 1080 150"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 130, 540 146"
+       fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>
+  <div id="s04-l0" class="clip line" data-start="0.60" data-duration="4.38" data-track-index="2" style="top:720px;font-size:80px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">P</span><span class="ch">o</span><span class="ch">i</span></span> <span class="w"><span class="ch">q</span><span class="ch">u</span><span class="ch">e</span><span class="ch">l</span></span> <span class="w"><span class="ch">t</span><span class="ch">u</span><span class="ch">o</span></span> <span class="w"><span class="ch">a</span><span class="ch">m</span><span class="ch">i</span><span class="ch">c</span><span class="ch">o</span><span class="ch">…</span></span></div></div>
+  <div id="s04-l1" class="clip line" data-start="2.21" data-duration="2.77" data-track-index="2" style="top:816px;font-size:132px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#E3262F"><span class="ch">t</span><span class="ch">r</span><span class="ch">u</span><span class="ch">f</span><span class="ch">f</span><span class="ch">a</span><span class="ch">t</span><span class="ch">o</span></span></div></div>
+  <div id="s04-l2" class="clip line" data-start="2.92" data-duration="2.06" data-track-index="2" style="top:963px;font-size:47px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">d</span><span class="ch">a</span></span> <span class="w"><span class="ch">u</span><span class="ch">n</span></span> <span class="w"><span class="ch">c</span><span class="ch">o</span><span class="ch">n</span><span class="ch">t</span><span class="ch">r</span><span class="ch">a</span><span class="ch">t</span><span class="ch">t</span><span class="ch">o</span></span> <span class="w"><span class="ch">t</span><span class="ch">e</span><span class="ch">l</span><span class="ch">e</span><span class="ch">f</span><span class="ch">o</span><span class="ch">n</span><span class="ch">i</span><span class="ch">c</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
   </div></div>
   <div id="s04-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s04-flash",{opacity:0.8},{opacity:0,duration:.3,ease:"power2.out"},0);
-    tl.fromTo("#s04-bg",{scale:1.08},{scale:1,duration:5.08,ease:"none"},0);
-    tl.fromTo("#s04-blob",{x:0,y:0},{x:500,y:-300,duration:5.08,ease:"sine.inOut"},0);
+    tl.fromTo("#s04-flash",{opacity:0.7},{opacity:0,duration:.25,ease:"power2.out"},0);
+    tl.fromTo("#s04-bg",{scale:1.08},{scale:1,duration:5.13,ease:"none"},0);
+    tl.fromTo("#s04-blob",{x:0,y:0},{x:500,y:-300,duration:5.13,ease:"sine.inOut"},0);
+    tl.fromTo("#s04-cam",{scale:1,rotation:-0.6},{scale:1.05,rotation:0,duration:5.13,ease:"none"},0);
 tl.fromTo("#s04-ph",{y:70,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out"},0.05);
 tl.fromTo("#s04-typ i",{y:0},{keyframes:{y:[0,-10,0]},duration:.45,stagger:.12,repeat:2},0.4);
-tl.fromTo("#s04-typ",{opacity:1},{opacity:0,duration:.15},2.06);
-tl.fromTo("#s04-m1",{y:30,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.35,ease:"back.out(1.8)"},2.11);
-tl.fromTo("#s04-m2",{y:30,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.35,ease:"back.out(1.8)"},3.07);
+tl.fromTo("#s04-typ",{opacity:1},{opacity:0,duration:.15},2.11);
+tl.fromTo("#s04-m1",{y:30,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.35,ease:"back.out(1.8)"},2.16);
+tl.fromTo("#s04-m2",{y:30,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.35,ease:"back.out(1.8)"},3.12);
 
-tl.fromTo("#s04-cam",{x:-420,scale:1.18,filter:"blur(22px)"},{x:0,scale:1,filter:"blur(0px)",duration:.38,ease:"power3.out"},0);
-tl.to("#s04-cam",{x:420,scale:1.12,filter:"blur(22px)",duration:.22,ease:"power3.in"},4.86);
-tl.fromTo("#s04-cam2",{scale:1,x:0,y:0,rotation:0},{scale:1.03,x:0,y:0,rotation:0,duration:4.93,ease:"none"},0);
-tl.fromTo("#s04-l0 .w",{opacity:0,filter:"blur(14px)",y:30,rotation:-4},{opacity:1,filter:"blur(0px)",y:0,rotation:0,duration:.3,ease:"power3.out",stagger:0.30},0.55);
-tl.to("#s04-l0 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},4.73);
-tl.fromTo("#s04-l1 .w",{opacity:0,scale:1.9,filter:"blur(18px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.22,ease:"power4.in",stagger:.12},2.16);
-tl.fromTo("#s04-l1 .in",{y:0},{keyframes:{y:[0,10,-4,0]},duration:.2},2.38);
-tl.to("#s04-l1 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},4.73);
-tl.fromTo("#s04-l2 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.30},2.87);
-tl.to("#s04-l2 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},4.73);
+tl.fromTo("#s04-stack",{y:440},{y:440,duration:.01},0);
+tl.fromTo("#s04-conn path",{strokeDashoffset:360},{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.25);
+tl.to("#s04-stack",{y:392,duration:.4,ease:"power3.out"},0.55);
+tl.fromTo("#s04-l0 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},0.60);
+tl.to("#s04-l0 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},4.78);
+tl.to("#s04-stack",{y:318,duration:.4,ease:"power3.out"},2.16);
+tl.fromTo("#s04-l1 .ch",{opacity:0,scale:2.2,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.2,ease:"power4.in",stagger:.03},2.21);
+tl.to("#s04-l1 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},4.78);
+tl.to("#s04-stack",{y:290,duration:.4,ease:"power3.out"},2.87);
+tl.fromTo("#s04-l2 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.034},2.92);
+tl.to("#s04-l2 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},4.78);
     window.__timelines["s04"] = tl;
   </script>
 </template>

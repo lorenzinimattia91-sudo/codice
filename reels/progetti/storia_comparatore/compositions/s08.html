@@ -5,7 +5,12 @@
     #s08-blob { position:absolute; left:-200px; top:1100px; width:900px; height:900px; border-radius:50%;
                   background:radial-gradient(circle, rgba(255,255,255,.06) 0%, rgba(0,0,0,0) 70%); }
     #s08-flash { position:absolute; inset:0; background:#FFF3D6; pointer-events:none; }
-    .cam { position:absolute; inset:0; transform-origin:50% 42%; }
+    .cam { position:absolute; inset:0; transform-origin:50% 45%; }
+    .stack { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    .gbox { position:absolute; left:0; top:0; width:1080px; height:570px; }
+    .ginner { position:absolute; left:0; top:-320px; width:1080px; height:1920px; }
+    .conn { position:absolute; left:0; top:570px; }
+    .line .ch { display:inline-block; transform-origin:50% 80%; }
     
     .line { position:absolute; left:0; width:1080px; text-align:center; line-height:1.1; white-space:nowrap; }
     .line .in, .line .w { display:inline-block; }
@@ -126,61 +131,73 @@
   </style>
   <div id="root" data-composition-id="s08" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div id="s08-bg"></div><div id="s08-blob"></div>
-  <div id="s08-cam" class="cam"><div id="s08-cam2" class="cam">
-
+  <div id="s08-cam" class="cam"><div id="s08-stack" class="stack">
+  <div class="gbox"><div class="ginner">
   <div class="gfx-free">
     <div id="s08-tick" class="tick" data-layout-ignore><b>ULTIM'ORA</b><div class="tick-m"><span id="s08-tt">Medio Oriente: prezzi dell'energia alle stelle · Gas e luce in aumento · Famiglie in difficoltà ·</span></div></div>
     <div id="s08-rad" class="slot s1"><div class="rad"><i></i><i></i><i></i><i></i><i></i></div><b>3 ore</b><span>al giorno</span></div>
     <div id="s08-wash" class="slot s2"><div class="wash"><div class="drum"></div></div><b>03:00</b><span>di notte</span></div>
     <div id="s08-same" class="slot s3"><div class="mini">324 €</div><b class="red">=</b><span>sempre uguale</span></div>
-  </div>
-  <div id="s08-l0" class="clip line" data-start="0.55" data-duration="3.07" data-track-index="2" style="top:987px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">Poi</span> <span class="w">la</span> <span class="w">guerra</span></div></div>
-  <div id="s08-l1" class="clip line" data-start="1.86" data-duration="1.76" data-track-index="2" style="top:1078px;font-size:89px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w">in</span> <span class="w">Medio</span> <span class="w">Oriente.</span></div></div>
-  <div id="s08-l2" class="clip line" data-start="3.72" data-duration="2.77" data-track-index="2" style="top:998px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">Termosifoni</span></div></div>
-  <div id="s08-l3" class="clip line" data-start="4.42" data-duration="2.06" data-track-index="2" style="top:1089px;font-size:70px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#F07A1A">tre</span> <span class="w" style="color:#F07A1A">ore</span> <span class="w">al</span> <span class="w">giorno.</span></div></div>
-  <div id="s08-l4" class="clip line" data-start="6.58" data-duration="3.07" data-track-index="2" style="top:990px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">La</span> <span class="w">lavatrice</span></div></div>
-  <div id="s08-l5" class="clip line" data-start="7.59" data-duration="2.06" data-track-index="2" style="top:1081px;font-size:84px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w">alle</span> <span class="w" style="color:#7B3BEA">tre</span> <span class="w" style="color:#7B3BEA">di</span> <span class="w" style="color:#7B3BEA">notte.</span></div></div>
-  <div id="s08-l6" class="clip line" data-start="9.75" data-duration="2.77" data-track-index="2" style="top:985px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w">Ma</span> <span class="w">le</span> <span class="w">bollette…</span></div></div>
-  <div id="s08-l7" class="clip line" data-start="11.06" data-duration="1.46" data-track-index="2" style="top:1093px;font-size:83px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#E3262F">sempre</span> <span class="w" style="color:#E3262F">quelle.</span></div></div>
+  </div></div></div>
+  <svg id="s08-conn" class="conn" width="1080" height="150" viewBox="0 0 1080 150"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 130, 540 146"
+       fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>
+  <div id="s08-l0" class="clip line" data-start="0.60" data-duration="3.07" data-track-index="2" style="top:720px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">P</span><span class="ch">o</span><span class="ch">i</span></span> <span class="w"><span class="ch">l</span><span class="ch">a</span></span> <span class="w"><span class="ch">g</span><span class="ch">u</span><span class="ch">e</span><span class="ch">r</span><span class="ch">r</span><span class="ch">a</span></span></div></div>
+  <div id="s08-l1" class="clip line" data-start="1.91" data-duration="1.76" data-track-index="2" style="top:811px;font-size:89px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">i</span><span class="ch">n</span></span> <span class="w"><span class="ch">M</span><span class="ch">e</span><span class="ch">d</span><span class="ch">i</span><span class="ch">o</span></span> <span class="w"><span class="ch">O</span><span class="ch">r</span><span class="ch">i</span><span class="ch">e</span><span class="ch">n</span><span class="ch">t</span><span class="ch">e</span><span class="ch">.</span></span></div></div>
+  <div id="s08-l2" class="clip line" data-start="3.77" data-duration="2.77" data-track-index="2" style="top:720px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">T</span><span class="ch">e</span><span class="ch">r</span><span class="ch">m</span><span class="ch">o</span><span class="ch">s</span><span class="ch">i</span><span class="ch">f</span><span class="ch">o</span><span class="ch">n</span><span class="ch">i</span></span></div></div>
+  <div id="s08-l3" class="clip line" data-start="4.47" data-duration="2.06" data-track-index="2" style="top:811px;font-size:70px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#F07A1A"><span class="ch">t</span><span class="ch">r</span><span class="ch">e</span></span> <span class="w" style="color:#F07A1A"><span class="ch">o</span><span class="ch">r</span><span class="ch">e</span></span> <span class="w"><span class="ch">a</span><span class="ch">l</span></span> <span class="w"><span class="ch">g</span><span class="ch">i</span><span class="ch">o</span><span class="ch">r</span><span class="ch">n</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
+  <div id="s08-l4" class="clip line" data-start="6.63" data-duration="3.07" data-track-index="2" style="top:720px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">L</span><span class="ch">a</span></span> <span class="w"><span class="ch">l</span><span class="ch">a</span><span class="ch">v</span><span class="ch">a</span><span class="ch">t</span><span class="ch">r</span><span class="ch">i</span><span class="ch">c</span><span class="ch">e</span></span></div></div>
+  <div id="s08-l5" class="clip line" data-start="7.64" data-duration="2.06" data-track-index="2" style="top:811px;font-size:84px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">a</span><span class="ch">l</span><span class="ch">l</span><span class="ch">e</span></span> <span class="w" style="color:#7B3BEA"><span class="ch">t</span><span class="ch">r</span><span class="ch">e</span></span> <span class="w" style="color:#7B3BEA"><span class="ch">d</span><span class="ch">i</span></span> <span class="w" style="color:#7B3BEA"><span class="ch">n</span><span class="ch">o</span><span class="ch">t</span><span class="ch">t</span><span class="ch">e</span><span class="ch">.</span></span></div></div>
+  <div id="s08-l6" class="clip line" data-start="9.80" data-duration="2.77" data-track-index="2" style="top:720px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">M</span><span class="ch">a</span></span> <span class="w"><span class="ch">l</span><span class="ch">e</span></span> <span class="w"><span class="ch">b</span><span class="ch">o</span><span class="ch">l</span><span class="ch">l</span><span class="ch">e</span><span class="ch">t</span><span class="ch">t</span><span class="ch">e</span><span class="ch">…</span></span></div></div>
+  <div id="s08-l7" class="clip line" data-start="11.11" data-duration="1.46" data-track-index="2" style="top:828px;font-size:83px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#E3262F"><span class="ch">s</span><span class="ch">e</span><span class="ch">m</span><span class="ch">p</span><span class="ch">r</span><span class="ch">e</span></span> <span class="w" style="color:#E3262F"><span class="ch">q</span><span class="ch">u</span><span class="ch">e</span><span class="ch">l</span><span class="ch">l</span><span class="ch">e</span><span class="ch">.</span></span></div></div>
   </div></div>
   <div id="s08-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s08-flash",{opacity:0.8},{opacity:0,duration:.3,ease:"power2.out"},0);
-    tl.fromTo("#s08-bg",{scale:1.08},{scale:1,duration:12.67,ease:"none"},0);
-    tl.fromTo("#s08-blob",{x:0,y:0},{x:500,y:-300,duration:12.67,ease:"sine.inOut"},0);
-tl.fromTo("#s08-tick",{y:-80,opacity:0},{y:0,opacity:1,duration:.4,ease:"power3.out"},0.55);
-tl.fromTo("#s08-tt",{x:300},{x:-1500,duration:12,ease:"none"},0.55);
-tl.fromTo("#s08-rad",{y:50,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},3.72);
-tl.fromTo("#s08-wash",{y:50,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},6.58);
-tl.fromTo("#s08-wash .drum",{rotation:0},{rotation:720,duration:4,ease:"none"},6.58);
-tl.fromTo("#s08-same",{y:50,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},9.75);
-tl.fromTo("#s08-same .mini",{scale:1},{keyframes:{scale:[1,1.15,1,1.15,1]},duration:.9},11.06);
+    tl.fromTo("#s08-flash",{opacity:0.7},{opacity:0,duration:.25,ease:"power2.out"},0);
+    tl.fromTo("#s08-bg",{scale:1.08},{scale:1,duration:12.72,ease:"none"},0);
+    tl.fromTo("#s08-blob",{x:0,y:0},{x:500,y:-300,duration:12.72,ease:"sine.inOut"},0);
+    tl.fromTo("#s08-cam",{scale:1,rotation:-0.6},{scale:1.05,rotation:0,duration:12.72,ease:"none"},0);
+tl.fromTo("#s08-tick",{y:-80,opacity:0},{y:0,opacity:1,duration:.4,ease:"power3.out"},0.6);
+tl.fromTo("#s08-tt",{x:300},{x:-1500,duration:12,ease:"none"},0.6);
+tl.fromTo("#s08-rad",{y:50,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},3.77);
+tl.fromTo("#s08-wash",{y:50,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},6.63);
+tl.fromTo("#s08-wash .drum",{rotation:0},{rotation:720,duration:4,ease:"none"},6.63);
+tl.fromTo("#s08-same",{y:50,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},9.8);
+tl.fromTo("#s08-same .mini",{scale:1},{keyframes:{scale:[1,1.15,1,1.15,1]},duration:.9},11.11);
 
-tl.fromTo("#s08-cam",{x:-420,scale:1.18,filter:"blur(22px)"},{x:0,scale:1,filter:"blur(0px)",duration:.38,ease:"power3.out"},0);
-tl.to("#s08-cam",{x:420,scale:1.12,filter:"blur(22px)",duration:.22,ease:"power3.in"},12.45);
-tl.fromTo("#s08-cam2",{scale:1,x:0,y:0,rotation:0},{scale:1.03,x:0,y:0,rotation:0,duration:3.62,ease:"none"},0);
-tl.to("#s08-cam2",{scale:1.09,x:-28,y:-24,rotation:0.8,duration:.28,ease:"power4.out"},3.67);
-tl.to("#s08-cam2",{scale:1.0,x:22,y:10,rotation:-0.8,duration:.28,ease:"power4.out"},6.53);
-tl.to("#s08-cam2",{scale:1.12,x:30,y:-30,rotation:0.8,duration:.28,ease:"power4.out"},9.70);
-tl.fromTo("#s08-l0 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.30},0.55);
-tl.to("#s08-l0 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},3.42);
-tl.fromTo("#s08-l1 .w",{opacity:0,filter:"blur(14px)",y:30,rotation:-4},{opacity:1,filter:"blur(0px)",y:0,rotation:0,duration:.3,ease:"power3.out",stagger:0.30},1.86);
-tl.to("#s08-l1 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},3.42);
-tl.fromTo("#s08-l2 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.30},3.72);
-tl.to("#s08-l2 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},6.28);
-tl.fromTo("#s08-l3 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.30},4.42);
-tl.to("#s08-l3 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},6.28);
-tl.fromTo("#s08-l4 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.30},6.58);
-tl.to("#s08-l4 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},9.45);
-tl.fromTo("#s08-l5 .w",{opacity:0,filter:"blur(14px)",y:30,rotation:-4},{opacity:1,filter:"blur(0px)",y:0,rotation:0,duration:.3,ease:"power3.out",stagger:0.30},7.59);
-tl.to("#s08-l5 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},9.45);
-tl.fromTo("#s08-l6 .w",{opacity:0,filter:"blur(14px)",y:30,rotation:-4},{opacity:1,filter:"blur(0px)",y:0,rotation:0,duration:.3,ease:"power3.out",stagger:0.30},9.75);
-tl.to("#s08-l6 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},12.32);
-tl.fromTo("#s08-l7 .w",{opacity:0,scale:1.9,filter:"blur(18px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.22,ease:"power4.in",stagger:.12},11.06);
-tl.fromTo("#s08-l7 .in",{y:0},{keyframes:{y:[0,10,-4,0]},duration:.2},11.28);
-tl.to("#s08-l7 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},12.32);
+tl.fromTo("#s08-stack",{y:440},{y:440,duration:.01},0);
+tl.fromTo("#s08-conn path",{strokeDashoffset:360},{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.25);
+tl.to("#s08-stack",{y:394,duration:.4,ease:"power3.out"},0.55);
+tl.fromTo("#s08-l0 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},0.60);
+tl.to("#s08-l0 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},3.47);
+tl.to("#s08-stack",{y:342,duration:.4,ease:"power3.out"},1.86);
+tl.fromTo("#s08-l1 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},1.91);
+tl.to("#s08-l1 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},3.47);
+tl.set("#s08-conn path",{strokeDashoffset:360},3.41);
+tl.to("#s08-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},3.42);
+tl.to("#s08-stack",{y:394,duration:.4,ease:"power3.out"},3.72);
+tl.fromTo("#s08-l2 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},3.77);
+tl.to("#s08-l2 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},6.33);
+tl.to("#s08-stack",{y:352,duration:.4,ease:"power3.out"},4.42);
+tl.fromTo("#s08-l3 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},4.47);
+tl.to("#s08-l3 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},6.33);
+tl.set("#s08-conn path",{strokeDashoffset:360},6.27);
+tl.to("#s08-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},6.28);
+tl.to("#s08-stack",{y:394,duration:.4,ease:"power3.out"},6.58);
+tl.fromTo("#s08-l4 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},6.63);
+tl.to("#s08-l4 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},9.50);
+tl.to("#s08-stack",{y:344,duration:.4,ease:"power3.out"},7.59);
+tl.fromTo("#s08-l5 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},7.64);
+tl.to("#s08-l5 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},9.50);
+tl.set("#s08-conn path",{strokeDashoffset:360},9.44);
+tl.to("#s08-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},9.45);
+tl.to("#s08-stack",{y:386,duration:.4,ease:"power3.out"},9.75);
+tl.fromTo("#s08-l6 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},9.80);
+tl.to("#s08-l6 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},12.37);
+tl.to("#s08-stack",{y:340,duration:.4,ease:"power3.out"},11.06);
+tl.fromTo("#s08-l7 .ch",{opacity:0,scale:2.2,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.2,ease:"power4.in",stagger:.03},11.11);
+tl.to("#s08-l7 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},12.37);
     window.__timelines["s08"] = tl;
   </script>
 </template>

@@ -5,7 +5,12 @@
     #s07-blob { position:absolute; left:-200px; top:1100px; width:900px; height:900px; border-radius:50%;
                   background:radial-gradient(circle, rgba(0,0,0,.035) 0%, rgba(0,0,0,0) 70%); }
     #s07-flash { position:absolute; inset:0; background:#FFF3D6; pointer-events:none; }
-    .cam { position:absolute; inset:0; transform-origin:50% 42%; }
+    .cam { position:absolute; inset:0; transform-origin:50% 45%; }
+    .stack { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    .gbox { position:absolute; left:0; top:0; width:1080px; height:570px; }
+    .ginner { position:absolute; left:0; top:-320px; width:1080px; height:1920px; }
+    .conn { position:absolute; left:0; top:570px; }
+    .line .ch { display:inline-block; transform-origin:50% 80%; }
     
     .line { position:absolute; left:0; width:1080px; text-align:center; line-height:1.1; white-space:nowrap; }
     .line .in, .line .w { display:inline-block; }
@@ -126,21 +131,24 @@
   </style>
   <div id="root" data-composition-id="s07" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div id="s07-bg"></div><div id="s07-blob"></div>
-  <div id="s07-cam" class="cam"><div id="s07-cam2" class="cam">
-
+  <div id="s07-cam" class="cam"><div id="s07-stack" class="stack">
+  <div class="gbox"><div class="ginner">
   <div class="gfx-free">
     <div id="s07-cal" class="cal"><div class="cal-top">DICEMBRE</div><div class="cal-body"><div id="s07-d0" class="day" style="z-index:20"><span>8</span></div><div id="s07-d1" class="day" style="z-index:19"><span>9</span></div><div id="s07-d2" class="day" style="z-index:18"><span>10</span></div><div id="s07-d3" class="day" style="z-index:17"><span>11</span></div><div id="s07-d4" class="day" style="z-index:16"><span>12</span></div><div id="s07-d5" class="day" style="z-index:15"><span>13</span></div></div><div class="cal-note">domani… dopodomani… la prossima settimana…</div></div>
-  </div>
-  <div id="s07-l0" class="clip line" data-start="0.55" data-duration="2.16" data-track-index="2" style="top:958px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w">E</span> <span class="w">allora?</span></div></div>
-  <div id="s07-l1" class="clip line" data-start="1.56" data-duration="1.15" data-track-index="2" style="top:1066px;font-size:132px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w" style="color:#C9580A">Rimandi.</span></div></div>
+  </div></div></div>
+  <svg id="s07-conn" class="conn" width="1080" height="150" viewBox="0 0 1080 150"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 130, 540 146"
+       fill="none" stroke="rgba(0,0,0,.45)" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>
+  <div id="s07-l0" class="clip line" data-start="0.60" data-duration="2.16" data-track-index="2" style="top:720px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w"><span class="ch">E</span></span> <span class="w"><span class="ch">a</span><span class="ch">l</span><span class="ch">l</span><span class="ch">o</span><span class="ch">r</span><span class="ch">a</span><span class="ch">?</span></span></div></div>
+  <div id="s07-l1" class="clip line" data-start="1.61" data-duration="1.15" data-track-index="2" style="top:828px;font-size:132px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w" style="color:#C9580A"><span class="ch">R</span><span class="ch">i</span><span class="ch">m</span><span class="ch">a</span><span class="ch">n</span><span class="ch">d</span><span class="ch">i</span><span class="ch">.</span></span></div></div>
   </div></div>
   <div id="s07-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s07-flash",{opacity:0.8},{opacity:0,duration:.3,ease:"power2.out"},0);
-    tl.fromTo("#s07-bg",{scale:1.08},{scale:1,duration:2.86,ease:"none"},0);
-    tl.fromTo("#s07-blob",{x:0,y:0},{x:500,y:-300,duration:2.86,ease:"sine.inOut"},0);
+    tl.fromTo("#s07-flash",{opacity:0.7},{opacity:0,duration:.25,ease:"power2.out"},0);
+    tl.fromTo("#s07-bg",{scale:1.08},{scale:1,duration:2.91,ease:"none"},0);
+    tl.fromTo("#s07-blob",{x:0,y:0},{x:500,y:-300,duration:2.91,ease:"sine.inOut"},0);
+    tl.fromTo("#s07-cam",{scale:1,rotation:0.6},{scale:1.05,rotation:0,duration:2.91,ease:"none"},0);
 tl.fromTo("#s07-cal",{y:60,opacity:0,rotation:3},{y:0,opacity:1,rotation:-2,duration:.5,ease:"back.out(1.5)"},0.05);
 tl.fromTo("#s07-d0",{rotationX:0,opacity:1},{rotationX:-95,opacity:0,duration:.22,ease:"power2.in"},0.60);
 tl.fromTo("#s07-d1",{rotationX:0,opacity:1},{rotationX:-95,opacity:0,duration:.22,ease:"power2.in"},0.92);
@@ -148,14 +156,14 @@ tl.fromTo("#s07-d2",{rotationX:0,opacity:1},{rotationX:-95,opacity:0,duration:.2
 tl.fromTo("#s07-d3",{rotationX:0,opacity:1},{rotationX:-95,opacity:0,duration:.22,ease:"power2.in"},1.56);
 tl.fromTo("#s07-d4",{rotationX:0,opacity:1},{rotationX:-95,opacity:0,duration:.22,ease:"power2.in"},1.88);
 
-tl.fromTo("#s07-cam",{x:420,scale:1.18,filter:"blur(22px)"},{x:0,scale:1,filter:"blur(0px)",duration:.38,ease:"power3.out"},0);
-tl.to("#s07-cam",{x:-420,scale:1.12,filter:"blur(22px)",duration:.22,ease:"power3.in"},2.64);
-tl.fromTo("#s07-cam2",{scale:1,x:0,y:0,rotation:0},{scale:1.03,x:0,y:0,rotation:0,duration:2.71,ease:"none"},0);
-tl.fromTo("#s07-l0 .w",{opacity:0,filter:"blur(14px)",y:30,rotation:-4},{opacity:1,filter:"blur(0px)",y:0,rotation:0,duration:.3,ease:"power3.out",stagger:0.30},0.55);
-tl.to("#s07-l0 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},2.51);
-tl.fromTo("#s07-l1 .w",{opacity:0,scale:1.9,filter:"blur(18px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.22,ease:"power4.in",stagger:.12},1.56);
-tl.fromTo("#s07-l1 .in",{y:0},{keyframes:{y:[0,10,-4,0]},duration:.2},1.78);
-tl.to("#s07-l1 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},2.51);
+tl.fromTo("#s07-stack",{y:440},{y:440,duration:.01},0);
+tl.fromTo("#s07-conn path",{strokeDashoffset:360},{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.25);
+tl.to("#s07-stack",{y:386,duration:.4,ease:"power3.out"},0.55);
+tl.fromTo("#s07-l0 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},0.60);
+tl.to("#s07-l0 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},2.56);
+tl.to("#s07-stack",{y:312,duration:.4,ease:"power3.out"},1.56);
+tl.fromTo("#s07-l1 .ch",{opacity:0,scale:2.2,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.2,ease:"power4.in",stagger:.03},1.61);
+tl.to("#s07-l1 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},2.56);
     window.__timelines["s07"] = tl;
   </script>
 </template>

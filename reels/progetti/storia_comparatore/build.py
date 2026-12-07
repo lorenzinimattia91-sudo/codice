@@ -472,6 +472,30 @@ def load_voice_times():
     return json.load(open(p)) if os.path.exists(p) else None
 
 
+GH = 570          # altezza del box grafica nello stack
+GFX_SHIFT = 320   # le grafiche sono disegnate con top ~330: le riportiamo a ~10 nel box
+CONN = 150        # linea tratteggiata tra grafica e testo
+CENTER = 800      # il contenuto visibile resta centrato qui (dentro la safe zone)
+
+
+def letters(text, kw):
+    """parole -> lettere separate (per l'entrata ad arco), parole chiave colorate"""
+    out, parts = [], text.split("*")
+    for k, p in enumerate(parts):
+        for w in p.split(" "):
+            if not w:
+                continue
+            on = bool(k % 2 and kw)
+            st = ""
+            if on:
+                glow = {NEON: "57,255,20", GOLD: "255,194,59"}.get(kw)
+                st = f' style="color:{kw}' + (f';text-shadow:0 0 26px rgba({glow},.6)' if glow else "") + '"'
+            glue = bool(out) and w[0] in "….,:;!?»"
+            chars = "".join(f'<span class="ch">{esc(c)}</span>' for c in w)
+            out.append(("" if glue or not out else " ") + f'<span class="w"{st}>{chars}</span>')
+    return "".join(out)
+
+
 def build_scene(sc, scene_t0, voice, vi):
     sid = sc["id"]
     ground, ink, grad = BG[sc["bg"]]
@@ -479,17 +503,18 @@ def build_scene(sc, scene_t0, voice, vi):
     first = sc is SCENE[0]
     last = sc is SCENE[-1]
     has_g = bool(sc.get("gfx"))
-    t = 0.0 if first else (0.35 if not has_g else 0.55)
+    t = 0.0 if first else (0.6 if has_g else 0.3)
     layout, L = [], []
+    y_text0 = (GH + CONN) if has_g else 0
     for p_i, page in enumerate(sc["pages"]):
         sizes = [fit_size(tx, st) for tx, st, _ in page]
         heights = [int(s * (1.12 if st == "b" else 1.2)) for s, (_, st, _) in zip(sizes, page)]
-        y = (TEXT_CENTER_GFX if has_g else TEXT_CENTER) - sum(heights) // 2
+        y = y_text0
         rows = []
         for (tx, st, kw), s, hh in zip(page, sizes, heights):
             if voice is not None and vi[0] < len(voice):
                 t = max(t, voice[vi[0]]["s"] - scene_t0 - 0.05)
-            rows.append([t, tx, st, kw, s, y])
+            rows.append([t, tx, st, kw, s, y, hh])
             L.append(t)
             y += hh
             n = nwords(tx)
@@ -503,8 +528,21 @@ def build_scene(sc, scene_t0, voice, vi):
     dur = round(t + 0.05 + (1.8 if last else 0), 2)
     gh, gjs = GFX[sc["gfx"]](sid, L, dark) if has_g else ("", "")
     lines_html, js, li = [], [], 0
+    # --- stack: il contenuto si allunga verso il basso e scorre su per tenere al centro l'ultimo arrivato
+    def stack_y(content_h):
+        return round(CENTER - content_h / 2)
+    base_h = (GH + CONN) if has_g else 0
+    js.append(f'tl.fromTo("#{sid}-stack",{{y:{stack_y(base_h + (layout[0][0][0][6] if not has_g else 0))}}},'
+              f'{{y:{stack_y(base_h + (layout[0][0][0][6] if not has_g else 0))},duration:.01}},0);')
     for p_i, (rows, p_end) in enumerate(layout):
-        for (ls, tx, st, kw, s, yy) in rows:
+        if has_g:  # linea tratteggiata che porta l'occhio dalla grafica al testo, ridisegnata a ogni pagina
+            ps = rows[0][0]
+            if p_i == 0:
+                js.append(f'tl.fromTo("#{sid}-conn path",{{strokeDashoffset:360}},{{strokeDashoffset:0,duration:.5,ease:"power2.out"}},{max(ps - .35, 0):.2f});')
+            else:
+                js.append(f'tl.set("#{sid}-conn path",{{strokeDashoffset:360}},{max(ps - .36, 0):.2f});')
+                js.append(f'tl.to("#{sid}-conn path",{{strokeDashoffset:0,duration:.5,ease:"power2.out"}},{max(ps - .35, 0):.2f});')
+        for r_i, (ls, tx, st, kw, s, yy, hh) in enumerate(rows):
             lid = f"{sid}-l{li}"
             li += 1
             fam = "'Playfair Display Italic', serif" if st == "i" else "Inter, sans-serif"
@@ -513,36 +551,28 @@ def build_scene(sc, scene_t0, voice, vi):
             lines_html.append(
                 f'  <div id="{lid}" class="clip line" data-start="{ls:.2f}" data-duration="{end_at - ls:.2f}" data-track-index="2" '
                 f'style="top:{yy}px;font-size:{s}px;font-family:{fam};font-weight:{weight};font-style:{"italic" if st == "i" else "normal"};'
-                f'letter-spacing:{"-0.01em" if st == "i" else "-0.035em"};color:{ink}"><div class="in">{rich(tx, kw)}</div></div>')
+                f'letter-spacing:{"-0.01em" if st == "i" else "-0.035em"};color:{ink}"><div class="in">{letters(tx, kw)}</div></div>')
+            # scroll dello stack: centra il contenuto visibile fino a questa riga
+            content = base_h + sum(r[6] for r in rows[:r_i + 1])
+            if not (first and li == 1):
+                js.append(f'tl.to("#{sid}-stack",{{y:{stack_y(content)},duration:.4,ease:"power3.out"}},{max(ls - .05, 0):.2f});')
+            nch = len(plain(tx))
+            stg = min(0.035, max(0.012, (0.2 + nwords(tx) / WPS * .6) / max(nch, 1)))
             if first and li == 1:
                 pass  # frame 0 = miniatura: la prima riga è già a schermo
             elif st == "b":
-                js.append(f'tl.fromTo("#{lid} .w",{{opacity:0,scale:1.9,filter:"blur(18px)"}},{{opacity:1,scale:1,filter:"blur(0px)",'
-                          f'duration:.22,ease:"power4.in",stagger:.12}},{ls:.2f});')
-                js.append(f'tl.fromTo("#{lid} .in",{{y:0}},{{keyframes:{{y:[0,10,-4,0]}},duration:.2}},{ls + .22:.2f});')
-            elif st == "i":
-                js.append(f'tl.fromTo("#{lid} .w",{{opacity:0,filter:"blur(14px)",y:30,rotation:-4}},{{opacity:1,filter:"blur(0px)",y:0,rotation:0,'
-                          f'duration:.3,ease:"power3.out",stagger:{1 / WPS:.2f}}},{ls:.2f});')
-            else:
-                js.append(f'tl.fromTo("#{lid} .w",{{opacity:0,filter:"blur(14px)",y:26,scale:1.08}},{{opacity:1,filter:"blur(0px)",y:0,scale:1,'
-                          f'duration:.24,ease:"power3.out",stagger:{1 / WPS:.2f}}},{ls:.2f});')
+                js.append(f'tl.fromTo("#{lid} .ch",{{opacity:0,scale:2.2,filter:"blur(16px)"}},{{opacity:1,scale:1,filter:"blur(0px)",'
+                          f'duration:.2,ease:"power4.in",stagger:.03}},{ls:.2f});')
+            else:  # lettere che arrivano ad arco (dal basso a destra, ruotando) come nei reference
+                js.append(f'tl.fromTo("#{lid} .ch",{{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"}},{{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",'
+                          f'duration:.34,ease:"back.out(1.6)",stagger:{stg:.3f}}},{ls:.2f});')
             if not (last and p_i == len(layout) - 1):
-                js.append(f'tl.to("#{lid} .in",{{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"}},{p_end - 0.2:.2f});')
-    k = SCENE.index(sc)
-    d = 1 if k % 2 == 0 else -1
-    cam = []
-    if not first:  # whip-in: lo sguardo entra con il movimento
-        cam.append(f'tl.fromTo("#{sid}-cam",{{x:{420 * d},scale:1.18,filter:"blur(22px)"}},{{x:0,scale:1,filter:"blur(0px)",duration:.38,ease:"power3.out"}},0);')
-    if not last:   # whip-out verso la scena successiva
-        cam.append(f'tl.to("#{sid}-cam",{{x:{-420 * d},scale:1.12,filter:"blur(22px)",duration:.22,ease:"power3.in"}},{dur - 0.22:.2f});')
-    # reframing: a ogni pagina l'inquadratura cambia (punch-in / spostamento), deriva lenta in mezzo
-    frames = [(1.0, 0, 0), (1.09, -28, -24), (1.0, 22, 10), (1.12, 30, -30), (1.04, -20, 16)]
-    cam.append(f'tl.fromTo("#{sid}-cam2",{{scale:1,x:0,y:0,rotation:0}},{{scale:1.03,x:0,y:0,rotation:0,duration:{max(layout[0][1], .5):.2f},ease:"none"}},0);')
-    for p_i in range(1, len(layout)):
-        sc_, x_, y_ = frames[p_i % len(frames)]
-        ps = layout[p_i][0][0][0]
-        cam.append(f'tl.to("#{sid}-cam2",{{scale:{sc_},x:{x_},y:{y_},rotation:{0.8 if p_i % 2 else -0.8},duration:.28,ease:"power4.out"}},{ps - 0.05:.2f});')
-    cam_js = "\n".join(cam)
+                js.append(f'tl.to("#{lid} .in",{{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"}},{p_end - 0.2:.2f});')
+    gbox = ""
+    if has_g:
+        gbox = f'''  <div class="gbox"><div class="ginner">{gh}</div></div>
+  <svg id="{sid}-conn" class="conn" width="{W}" height="{CONN}" viewBox="0 0 {W} {CONN}"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 {CONN - 20}, 540 {CONN - 4}"
+       fill="none" stroke="{"rgba(255,255,255,.6)" if dark else "rgba(0,0,0,.45)"}" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>'''
     src = f'''<template>
   <style>
     #root {{ position:absolute; inset:0; overflow:hidden; background:{ground}; }}
@@ -550,24 +580,29 @@ def build_scene(sc, scene_t0, voice, vi):
     #{sid}-blob {{ position:absolute; left:-200px; top:1100px; width:900px; height:900px; border-radius:50%;
                   background:radial-gradient(circle, {"rgba(255,255,255,.06)" if dark else "rgba(0,0,0,.035)"} 0%, rgba(0,0,0,0) 70%); }}
     #{sid}-flash {{ position:absolute; inset:0; background:#FFF3D6; pointer-events:none; }}
-    .cam {{ position:absolute; inset:0; transform-origin:50% 42%; }}
+    .cam {{ position:absolute; inset:0; transform-origin:50% 45%; }}
+    .stack {{ position:absolute; left:0; top:0; width:{W}px; height:{H}px; }}
+    .gbox {{ position:absolute; left:0; top:0; width:{W}px; height:{GH}px; }}
+    .ginner {{ position:absolute; left:0; top:-{GFX_SHIFT}px; width:{W}px; height:{H}px; }}
+    .conn {{ position:absolute; left:0; top:{GH}px; }}
+    .line .ch {{ display:inline-block; transform-origin:50% 80%; }}
     {CSS}
   </style>
   <div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}" data-layout-allow-overlap>
   <div id="{sid}-bg"></div><div id="{sid}-blob"></div>
-  <div id="{sid}-cam" class="cam"><div id="{sid}-cam2" class="cam">
-{gh}
+  <div id="{sid}-cam" class="cam"><div id="{sid}-stack" class="stack">
+{gbox}
 {chr(10).join(lines_html)}
   </div></div>
   <div id="{sid}-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
-    tl.fromTo("#{sid}-flash",{{opacity:{0 if first else .8}}},{{opacity:0,duration:.3,ease:"power2.out"}},0);
+    tl.fromTo("#{sid}-flash",{{opacity:{0 if first else .7}}},{{opacity:0,duration:.25,ease:"power2.out"}},0);
     tl.fromTo("#{sid}-bg",{{scale:1.08}},{{scale:1,duration:{dur},ease:"none"}},0);
     tl.fromTo("#{sid}-blob",{{x:0,y:0}},{{x:500,y:-300,duration:{dur},ease:"sine.inOut"}},0);
+    tl.fromTo("#{sid}-cam",{{scale:1,rotation:{-0.6 if SCENE.index(sc) % 2 else 0.6}}},{{scale:1.05,rotation:0,duration:{dur},ease:"none"}},0);
 {gjs}
-{cam_js}
 {chr(10).join(js)}
     window.__timelines["{sid}"] = tl;
   </script>

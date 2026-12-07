@@ -5,7 +5,12 @@
     #s13-blob { position:absolute; left:-200px; top:1100px; width:900px; height:900px; border-radius:50%;
                   background:radial-gradient(circle, rgba(255,255,255,.06) 0%, rgba(0,0,0,0) 70%); }
     #s13-flash { position:absolute; inset:0; background:#FFF3D6; pointer-events:none; }
-    .cam { position:absolute; inset:0; transform-origin:50% 42%; }
+    .cam { position:absolute; inset:0; transform-origin:50% 45%; }
+    .stack { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    .gbox { position:absolute; left:0; top:0; width:1080px; height:570px; }
+    .ginner { position:absolute; left:0; top:-320px; width:1080px; height:1920px; }
+    .conn { position:absolute; left:0; top:570px; }
+    .line .ch { display:inline-block; transform-origin:50% 80%; }
     
     .line { position:absolute; left:0; width:1080px; text-align:center; line-height:1.1; white-space:nowrap; }
     .line .in, .line .w { display:inline-block; }
@@ -126,49 +131,60 @@
   </style>
   <div id="root" data-composition-id="s13" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div id="s13-bg"></div><div id="s13-blob"></div>
-  <div id="s13-cam" class="cam"><div id="s13-cam2" class="cam">
-
+  <div id="s13-cam" class="cam"><div id="s13-stack" class="stack">
+  <div class="gbox"><div class="ginner">
   <div class="gfx-free">
     <div id="s13-ring" class="ring"></div>
     <svg id="s13-pin" class="pin" viewBox="0 0 120 160" width="150" height="200">
       <path d="M60 4C30 4 8 27 8 56c0 38 52 96 52 96s52-58 52-96C112 27 90 4 60 4z" fill="#E3262F"/><circle cx="60" cy="56" r="20" fill="#fff"/></svg>
     <div id="s13-lab" class="pinlab"><b>RISPARMIA FACILE</b><span>Via Garibaldi 86 · Livorno</span><em>di fronte a Franza · accanto a Credipass</em></div>
-  </div>
-  <div id="s13-l0" class="clip line" data-start="0.55" data-duration="2.16" data-track-index="2" style="top:966px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">Questo</span> <span class="w">negozio</span></div></div>
-  <div id="s13-l1" class="clip line" data-start="1.56" data-duration="1.15" data-track-index="2" style="top:1057px;font-size:132px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#39FF14;text-shadow:0 0 26px rgba(57,255,20,.6)">esiste.</span></div></div>
-  <div id="s13-l2" class="clip line" data-start="2.81" data-duration="3.07" data-track-index="2" style="top:989px;font-size:70px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">Se</span> <span class="w">vivi</span> <span class="w">a</span> <span class="w">Livorno,</span></div></div>
-  <div id="s13-l3" class="clip line" data-start="4.42" data-duration="1.46" data-track-index="2" style="top:1073px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w">sei</span> <span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)">fortunato.</span></div></div>
-  <div id="s13-l4" class="clip line" data-start="5.98" data-duration="6.63" data-track-index="2" style="top:948px;font-size:74px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">Via</span> <span class="w">Garibaldi</span> <span class="w">86.</span></div></div>
-  <div id="s13-l5" class="clip line" data-start="7.29" data-duration="5.32" data-track-index="2" style="top:1036px;font-size:80px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w">Di</span> <span class="w">fronte</span> <span class="w">a</span> <span class="w">Franza,</span></div></div>
-  <div id="s13-l6" class="clip line" data-start="8.90" data-duration="3.71" data-track-index="2" style="top:1132px;font-size:76px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w">accanto</span> <span class="w">a</span> <span class="w">Credipass.</span></div></div>
+  </div></div></div>
+  <svg id="s13-conn" class="conn" width="1080" height="150" viewBox="0 0 1080 150"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 130, 540 146"
+       fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>
+  <div id="s13-l0" class="clip line" data-start="0.60" data-duration="2.16" data-track-index="2" style="top:720px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">Q</span><span class="ch">u</span><span class="ch">e</span><span class="ch">s</span><span class="ch">t</span><span class="ch">o</span></span> <span class="w"><span class="ch">n</span><span class="ch">e</span><span class="ch">g</span><span class="ch">o</span><span class="ch">z</span><span class="ch">i</span><span class="ch">o</span></span></div></div>
+  <div id="s13-l1" class="clip line" data-start="1.61" data-duration="1.15" data-track-index="2" style="top:811px;font-size:132px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#39FF14;text-shadow:0 0 26px rgba(57,255,20,.6)"><span class="ch">e</span><span class="ch">s</span><span class="ch">i</span><span class="ch">s</span><span class="ch">t</span><span class="ch">e</span><span class="ch">.</span></span></div></div>
+  <div id="s13-l2" class="clip line" data-start="2.86" data-duration="3.07" data-track-index="2" style="top:720px;font-size:70px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">S</span><span class="ch">e</span></span> <span class="w"><span class="ch">v</span><span class="ch">i</span><span class="ch">v</span><span class="ch">i</span></span> <span class="w"><span class="ch">a</span></span> <span class="w"><span class="ch">L</span><span class="ch">i</span><span class="ch">v</span><span class="ch">o</span><span class="ch">r</span><span class="ch">n</span><span class="ch">o</span><span class="ch">,</span></span></div></div>
+  <div id="s13-l3" class="clip line" data-start="4.47" data-duration="1.46" data-track-index="2" style="top:804px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">s</span><span class="ch">e</span><span class="ch">i</span></span> <span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">f</span><span class="ch">o</span><span class="ch">r</span><span class="ch">t</span><span class="ch">u</span><span class="ch">n</span><span class="ch">a</span><span class="ch">t</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
+  <div id="s13-l4" class="clip line" data-start="6.03" data-duration="6.63" data-track-index="2" style="top:720px;font-size:74px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">V</span><span class="ch">i</span><span class="ch">a</span></span> <span class="w"><span class="ch">G</span><span class="ch">a</span><span class="ch">r</span><span class="ch">i</span><span class="ch">b</span><span class="ch">a</span><span class="ch">l</span><span class="ch">d</span><span class="ch">i</span></span> <span class="w"><span class="ch">8</span><span class="ch">6</span><span class="ch">.</span></span></div></div>
+  <div id="s13-l5" class="clip line" data-start="7.34" data-duration="5.32" data-track-index="2" style="top:808px;font-size:80px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">D</span><span class="ch">i</span></span> <span class="w"><span class="ch">f</span><span class="ch">r</span><span class="ch">o</span><span class="ch">n</span><span class="ch">t</span><span class="ch">e</span></span> <span class="w"><span class="ch">a</span></span> <span class="w"><span class="ch">F</span><span class="ch">r</span><span class="ch">a</span><span class="ch">n</span><span class="ch">z</span><span class="ch">a</span><span class="ch">,</span></span></div></div>
+  <div id="s13-l6" class="clip line" data-start="8.95" data-duration="3.71" data-track-index="2" style="top:904px;font-size:76px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">a</span><span class="ch">c</span><span class="ch">c</span><span class="ch">a</span><span class="ch">n</span><span class="ch">t</span><span class="ch">o</span></span> <span class="w"><span class="ch">a</span></span> <span class="w"><span class="ch">C</span><span class="ch">r</span><span class="ch">e</span><span class="ch">d</span><span class="ch">i</span><span class="ch">p</span><span class="ch">a</span><span class="ch">s</span><span class="ch">s</span><span class="ch">.</span></span></div></div>
   </div></div>
   <div id="s13-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s13-flash",{opacity:0.8},{opacity:0,duration:.3,ease:"power2.out"},0);
-    tl.fromTo("#s13-bg",{scale:1.08},{scale:1,duration:12.61,ease:"none"},0);
-    tl.fromTo("#s13-blob",{x:0,y:0},{x:500,y:-300,duration:12.61,ease:"sine.inOut"},0);
-tl.fromTo("#s13-pin",{y:-300,opacity:0},{y:0,opacity:1,duration:.75,ease:"bounce.out"},0.75);
-tl.fromTo("#s13-ring",{scale:.2,opacity:.9},{scale:2.6,opacity:0,duration:1.5,ease:"power2.out",repeat:5},1.45);
-tl.fromTo("#s13-lab",{y:30,opacity:0,filter:"blur(10px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.5,ease:"power3.out"},2.81);
+    tl.fromTo("#s13-flash",{opacity:0.7},{opacity:0,duration:.25,ease:"power2.out"},0);
+    tl.fromTo("#s13-bg",{scale:1.08},{scale:1,duration:12.66,ease:"none"},0);
+    tl.fromTo("#s13-blob",{x:0,y:0},{x:500,y:-300,duration:12.66,ease:"sine.inOut"},0);
+    tl.fromTo("#s13-cam",{scale:1,rotation:0.6},{scale:1.05,rotation:0,duration:12.66,ease:"none"},0);
+tl.fromTo("#s13-pin",{y:-300,opacity:0},{y:0,opacity:1,duration:.75,ease:"bounce.out"},0.8);
+tl.fromTo("#s13-ring",{scale:.2,opacity:.9},{scale:2.6,opacity:0,duration:1.5,ease:"power2.out",repeat:5},1.5);
+tl.fromTo("#s13-lab",{y:30,opacity:0,filter:"blur(10px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.5,ease:"power3.out"},2.86);
 
-tl.fromTo("#s13-cam",{x:420,scale:1.18,filter:"blur(22px)"},{x:0,scale:1,filter:"blur(0px)",duration:.38,ease:"power3.out"},0);
-tl.fromTo("#s13-cam2",{scale:1,x:0,y:0,rotation:0},{scale:1.03,x:0,y:0,rotation:0,duration:2.71,ease:"none"},0);
-tl.to("#s13-cam2",{scale:1.09,x:-28,y:-24,rotation:0.8,duration:.28,ease:"power4.out"},2.76);
-tl.to("#s13-cam2",{scale:1.0,x:22,y:10,rotation:-0.8,duration:.28,ease:"power4.out"},5.93);
-tl.fromTo("#s13-l0 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.30},0.55);
-tl.to("#s13-l0 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},2.51);
-tl.fromTo("#s13-l1 .w",{opacity:0,scale:1.9,filter:"blur(18px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.22,ease:"power4.in",stagger:.12},1.56);
-tl.fromTo("#s13-l1 .in",{y:0},{keyframes:{y:[0,10,-4,0]},duration:.2},1.78);
-tl.to("#s13-l1 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},2.51);
-tl.fromTo("#s13-l2 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.30},2.81);
-tl.to("#s13-l2 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},5.68);
-tl.fromTo("#s13-l3 .w",{opacity:0,filter:"blur(14px)",y:30,rotation:-4},{opacity:1,filter:"blur(0px)",y:0,rotation:0,duration:.3,ease:"power3.out",stagger:0.30},4.42);
-tl.to("#s13-l3 .in",{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},5.68);
-tl.fromTo("#s13-l4 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.30},5.98);
-tl.fromTo("#s13-l5 .w",{opacity:0,filter:"blur(14px)",y:30,rotation:-4},{opacity:1,filter:"blur(0px)",y:0,rotation:0,duration:.3,ease:"power3.out",stagger:0.30},7.29);
-tl.fromTo("#s13-l6 .w",{opacity:0,filter:"blur(14px)",y:30,rotation:-4},{opacity:1,filter:"blur(0px)",y:0,rotation:0,duration:.3,ease:"power3.out",stagger:0.30},8.90);
+tl.fromTo("#s13-stack",{y:440},{y:440,duration:.01},0);
+tl.fromTo("#s13-conn path",{strokeDashoffset:360},{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.25);
+tl.to("#s13-stack",{y:394,duration:.4,ease:"power3.out"},0.55);
+tl.fromTo("#s13-l0 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},0.60);
+tl.to("#s13-l0 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},2.56);
+tl.to("#s13-stack",{y:321,duration:.4,ease:"power3.out"},1.56);
+tl.fromTo("#s13-l1 .ch",{opacity:0,scale:2.2,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.2,ease:"power4.in",stagger:.03},1.61);
+tl.to("#s13-l1 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},2.56);
+tl.set("#s13-conn path",{strokeDashoffset:360},2.50);
+tl.to("#s13-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},2.51);
+tl.to("#s13-stack",{y:398,duration:.4,ease:"power3.out"},2.81);
+tl.fromTo("#s13-l2 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},2.86);
+tl.to("#s13-l2 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},5.73);
+tl.to("#s13-stack",{y:344,duration:.4,ease:"power3.out"},4.42);
+tl.fromTo("#s13-l3 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},4.47);
+tl.to("#s13-l3 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},5.73);
+tl.set("#s13-conn path",{strokeDashoffset:360},5.67);
+tl.to("#s13-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},5.68);
+tl.to("#s13-stack",{y:396,duration:.4,ease:"power3.out"},5.98);
+tl.fromTo("#s13-l4 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},6.03);
+tl.to("#s13-stack",{y:348,duration:.4,ease:"power3.out"},7.29);
+tl.fromTo("#s13-l5 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},7.34);
+tl.to("#s13-stack",{y:302,duration:.4,ease:"power3.out"},8.90);
+tl.fromTo("#s13-l6 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},8.95);
     window.__timelines["s13"] = tl;
   </script>
 </template>

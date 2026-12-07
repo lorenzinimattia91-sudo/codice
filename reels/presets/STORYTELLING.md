@@ -38,12 +38,22 @@ Si racconta **la vita quotidiana dello spettatore**, scena per scena, in seconda
   all'utente) o chiaramente generiche.
 
 ## Messa in scena (regia per l'algoritmo — l'occhio non deve mai fermarsi)
-- Ogni frase ha la sua **micro-scena grafica** (oggetto concreto che si anima con le parole: busta, notifica,
-  bolletta che si somma, timbro PAGATO, chiamate che arrivano, chat dell'amico, insegna al neon, mirino sul
-  cliente, calendario che sfoglia, ticker ULTIM'ORA, bilancia, stelle, pin sulla mappa).
-- **Movimenti di camera** sempre: entrata/uscita a frusta (whip con motion blur) tra le scene, punch-in e
-  spostamenti d'inquadratura a ogni nuova frase, deriva lenta in mezzo. Flash caldo sui tagli.
-- Cambi di sfondo/colore a ogni blocco narrativo (bianco · nero · petrolio · notte viola · caldo oro alla svolta).
-- La svolta cambia la luce (raggi caldi, oro): da qui in poi colori verde/oro (soluzione), prima rosso (problema).
+Ricavato riguardando i reference faceless fotogramma per fotogramma (4 fps). NON zoom/whip a caso: un PERCORSO.
+- **Colonna che scorre**: ogni nuovo elemento (riga di testo, icona, grafica) entra SOTTO il precedente e tutta
+  la colonna scivola verso l'alto (0,4 s, power3.out) per tenere l'ultimo arrivato al centro (~y 800). L'occhio
+  scende sul nuovo elemento, la camera lo segue. A cambio pagina le righe vecchie escono verso l'alto con
+  motion blur (stretch verticale) e la colonna si ricentra.
+- **Lettere ad arco**: ogni lettera arriva dal basso-destra ruotando e si posa (stagger 15-35 ms), come una
+  scritta "versata" sullo schermo; le parole forti "sbattono" (scala 2,2 → 1 con blur).
+- **Linee tratteggiate che si disegnano** dall'oggetto al testo / da un oggetto al successivo: guidano lo sguardo
+  nel punto in cui arriverà la prossima cosa.
+- **Oggetti che entrano dai bordi** (auto da sinistra, pompa della benzina che sale, notifica dall'alto), icone
+  che fanno pop con anello che pulsa; numeri che contano.
+- Tagli NETTI tra un blocco e l'altro (cambio sfondo bianco/nero/petrolio), flash breve; dentro il blocco la camera
+  deriva lentissima (scala 1 → 1,05, piccola rotazione).
+- Implementazione pronta: `reels/progetti/storia_comparatore/build.py` (`build_scene`: stack + `letters()` + `conn`).
+- Ogni frase ha la sua **micro-scena grafica** (busta, notifica, bolletta che si somma, timbro PAGATO, chiamate,
+  chat dell'amico, insegna al neon, mirino, calendario, ticker ULTIM'ORA, bilancia, stelle, pin sulla mappa).
+- La svolta cambia la luce (raggi caldi, oro): prima rosso (problema), poi verde/oro (soluzione).
 - B-roll reale quando c'è: clip del negozio, insegna, bancone, bollette vere (chiedere all'utente) o scene AI.
-- Durata: quella che serve alla storia (anche 90-120 s); ritmo di lettura ~3,3 parole/s.
+- Durata: quella che serve alla storia; ritmo di lettura ~3,3 parole/s.

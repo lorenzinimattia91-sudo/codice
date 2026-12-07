@@ -13,7 +13,7 @@
  {
   "scene": "s02",
   "start": 6.99,
-  "dur": 9.29,
+  "dur": 9.34,
   "righe": [
    "Luce: 139 euro.",
    "Gas: 185 euro.",
@@ -26,8 +26,8 @@
  },
  {
   "scene": "s03",
-  "start": 16.28,
-  "dur": 12.67,
+  "start": 16.33,
+  "dur": 12.72,
   "righe": [
    "Hai pensato di cambiare.",
    "Qualche preventivo online…",
@@ -41,8 +41,8 @@
  },
  {
   "scene": "s04",
-  "start": 28.95,
-  "dur": 5.08,
+  "start": 29.05,
+  "dur": 5.13,
   "righe": [
    "Poi quel tuo amico…",
    "truffato",
@@ -51,8 +51,8 @@
  },
  {
   "scene": "s05",
-  "start": 34.03,
-  "dur": 9.9,
+  "start": 34.18,
+  "dur": 9.95,
   "righe": [
    "Entri nel negozio",
    "sotto casa.",
@@ -65,8 +65,8 @@
  },
  {
   "scene": "s06",
-  "start": 43.93,
-  "dur": 5.72,
+  "start": 44.13,
+  "dur": 5.77,
   "righe": [
    "Per loro",
    "sei un numero.",
@@ -76,8 +76,8 @@
  },
  {
   "scene": "s07",
-  "start": 49.65,
-  "dur": 2.86,
+  "start": 49.9,
+  "dur": 2.91,
   "righe": [
    "E allora?",
    "Rimandi."
@@ -85,8 +85,8 @@
  },
  {
   "scene": "s08",
-  "start": 52.51,
-  "dur": 12.67,
+  "start": 52.81,
+  "dur": 12.72,
   "righe": [
    "Poi la guerra",
    "in Medio Oriente.",
@@ -100,8 +100,8 @@
  },
  {
   "scene": "s09",
-  "start": 65.18,
-  "dur": 7.78,
+  "start": 65.53,
+  "dur": 7.83,
   "righe": [
    "Oggi",
    "hai l'alternativa.",
@@ -114,8 +114,8 @@
  },
  {
   "scene": "s10",
-  "start": 72.96,
-  "dur": 9.8,
+  "start": 73.36,
+  "dur": 9.85,
   "righe": [
    "Come quelli online,",
    "ma senza call center.",
@@ -127,8 +127,8 @@
  },
  {
   "scene": "s11",
-  "start": 82.76,
-  "dur": 15.13,
+  "start": 83.21,
+  "dur": 15.18,
   "righe": [
    "Non fa gli interessi",
    "della compagnia.",
@@ -143,8 +143,8 @@
  },
  {
   "scene": "s12",
-  "start": 97.89,
-  "dur": 8.89,
+  "start": 98.39,
+  "dur": 8.94,
   "righe": [
    "Su Google:",
    "5 stelle.",
@@ -156,8 +156,8 @@
  },
  {
   "scene": "s13",
-  "start": 106.78,
-  "dur": 12.61,
+  "start": 107.33,
+  "dur": 12.66,
   "righe": [
    "Questo negozio",
    "esiste.",
