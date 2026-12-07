@@ -1,0 +1,171 @@
+[
+ {
+  "scene": "s01",
+  "start": 0.0,
+  "dur": 6.99,
+  "righe": [
+   "Arriva la busta",
+   "nella cassetta.",
+   "O, per i più moderni…",
+   "la notifica della mail."
+  ]
+ },
+ {
+  "scene": "s02",
+  "start": 6.99,
+  "dur": 9.29,
+  "righe": [
+   "Luce: 139 euro.",
+   "Gas: 185 euro.",
+   "Totale:",
+   "324 euro.",
+   "Che fai?",
+   "Paghi.",
+   "È ovvio."
+  ]
+ },
+ {
+  "scene": "s03",
+  "start": 16.28,
+  "dur": 12.67,
+  "righe": [
+   "Hai pensato di cambiare.",
+   "Qualche preventivo online…",
+   "Poi ti chiamano",
+   "i call center.",
+   "Ognuno dice",
+   "una cosa diversa.",
+   "Tutti hanno",
+   "l'offerta migliore."
+  ]
+ },
+ {
+  "scene": "s04",
+  "start": 28.95,
+  "dur": 5.08,
+  "righe": [
+   "Poi quel tuo amico…",
+   "truffato",
+   "da un contratto telefonico."
+  ]
+ },
+ {
+  "scene": "s05",
+  "start": 34.03,
+  "dur": 9.9,
+  "righe": [
+   "Entri nel negozio",
+   "sotto casa.",
+   "Insegna luminosa,",
+   "marchio famoso.",
+   "Ma si vede:",
+   "vogliono solo",
+   "venderti qualcosa."
+  ]
+ },
+ {
+  "scene": "s06",
+  "start": 43.93,
+  "dur": 5.72,
+  "righe": [
+   "Per loro",
+   "sei un numero.",
+   "Un target",
+   "aziendale."
+  ]
+ },
+ {
+  "scene": "s07",
+  "start": 49.65,
+  "dur": 2.86,
+  "righe": [
+   "E allora?",
+   "Rimandi."
+  ]
+ },
+ {
+  "scene": "s08",
+  "start": 52.51,
+  "dur": 12.67,
+  "righe": [
+   "Poi la guerra",
+   "in Medio Oriente.",
+   "Termosifoni",
+   "tre ore al giorno.",
+   "La lavatrice",
+   "alle tre di notte.",
+   "Ma le bollette…",
+   "sempre quelle."
+  ]
+ },
+ {
+  "scene": "s09",
+  "start": 65.18,
+  "dur": 7.78,
+  "righe": [
+   "Oggi",
+   "hai l'alternativa.",
+   "Un comparatore",
+   "fisico.",
+   "Indipendente.",
+   "Davvero",
+   "indipendente."
+  ]
+ },
+ {
+  "scene": "s10",
+  "start": 72.96,
+  "dur": 9.8,
+  "righe": [
+   "Come quelli online,",
+   "ma senza call center.",
+   "Con un consulente:",
+   "il proprietario.",
+   "Non un venditore.",
+   "Un professionista."
+  ]
+ },
+ {
+  "scene": "s11",
+  "start": 82.76,
+  "dur": 15.13,
+  "righe": [
+   "Non fa gli interessi",
+   "della compagnia.",
+   "Fa i tuoi.",
+   "Un cliente contento",
+   "è la sua pubblicità.",
+   "Per questo non vende.",
+   "Consiglia.",
+   "Anche quando ti dice:",
+   "«Non cambiare.»"
+  ]
+ },
+ {
+  "scene": "s12",
+  "start": 97.89,
+  "dur": 8.89,
+  "righe": [
+   "Su Google:",
+   "5 stelle.",
+   "Nessun call center.",
+   "Nessuna chiamata.",
+   "Solo fiducia",
+   "e rapporto umano."
+  ]
+ },
+ {
+  "scene": "s13",
+  "start": 106.78,
+  "dur": 12.61,
+  "righe": [
+   "Questo negozio",
+   "esiste.",
+   "Se vivi a Livorno,",
+   "sei fortunato.",
+   "Via Garibaldi 86.",
+   "Di fronte a Franza,",
+   "accanto a Credipass."
+  ]
+ }
+]

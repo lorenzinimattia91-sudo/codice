@@ -63,3 +63,8 @@ Tono: seconda persona, colloquiale, domande retoriche, numeri piccoli e concreti
    text-to-image) — mai volti di persone reali senza consenso.
 5. Render HyperFrames → `render_reel.py` per musica con ducking, whoosh/flash e loudness.
 6. Controllo provini + ascolto, consegna.
+
+## Storytelling (regola fissa dell'utente)
+Quando chiede "storytelling" segui `reels/presets/STORYTELLING.md` (racconto in seconda persona della vita
+quotidiana → tentativi falliti → svolta → la persona → prova sociale → luogo). Modello: `reels/progetti/storia_comparatore/`
+(generatore `build.py`: scene, grafiche per frase, camera whip/punch-in, sincronizzazione con `voce.words.json`).

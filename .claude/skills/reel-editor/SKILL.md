@@ -122,3 +122,6 @@ La skill `video-use` di default usa ElevenLabs Scribe: serve una chiave API da c
 - Il container è temporaneo: i video in `reels/output` vanno consegnati all'utente, non lasciati lì.
 - Prima di usare HyperFrames/Remotion la prima volta in una sessione: `npx -y hyperframes --help`
   (scarica il pacchetto); Chromium è già installato.
+
+## Storytelling
+Per qualsiasi Reel "storytelling" leggi prima `reels/presets/STORYTELLING.md` (stile dell'utente, regola fissa).
