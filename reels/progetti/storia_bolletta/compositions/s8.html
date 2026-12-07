@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#F4F3EF; }
+    #s8-bg { position:absolute; inset:-6%; background:radial-gradient(120% 80% at 50% 40%, #FFFFFF 0%, #ECEBE6 100%); }
+    #s8-flash { position:absolute; inset:0; background:#FFF6E0; pointer-events:none; }
+    .line { position:absolute; left:0; width:1080px; text-align:center; line-height:1.1; white-space:nowrap; }
+    .line .in { display:inline-block; }
+    .line .w { display:inline-block; }
+    .gfx { position:absolute; left:230px; top:330px; width:620px; border-radius:34px; padding:40px 44px;
+            box-shadow:0 30px 80px rgba(0,0,0,.35); font-family:Inter,sans-serif; }
+    .bill-head { font-weight:900; font-size:30px; letter-spacing:.08em; display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+    .bill-head .dot { width:22px; height:22px; border-radius:50%; background:#E3262F; display:inline-block; }
+    .bar { height:16px; border-radius:8px; background:rgba(128,128,128,.28); margin:14px 0; }
+    .bill-tot { margin-top:28px; font-size:28px; opacity:.6; font-weight:700; }
+    .amt-wrap { position:relative; height:120px; }
+    .amt-wrap.two { height:230px; }
+    .amt { position:absolute; left:0; top:4px; font-size:96px; font-weight:900; letter-spacing:-.04em; color:#E3262F; }
+    .amt.q { color:#5E5E5E; }
+    .amt.to { top:112px; color:#39FF14; text-shadow:0 0 26px rgba(57,255,20,.6); }
+    .strike { position:absolute; left:-6px; top:58px; width:410px; height:10px; background:#E3262F; transform-origin:left center; border-radius:5px; }
+    .gfx-free { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    .dash { position:absolute; left:0; top:120px; }
+    .chip { position:absolute; width:300px; height:90px; border-radius:45px; background:rgba(255,255,255,.95); color:#0B2A2D;
+             font:800 40px Inter,sans-serif; display:flex; align-items:center; justify-content:center; box-shadow:0 18px 50px rgba(0,0,0,.35); }
+    .pin { position:absolute; left:455px; top:330px; }
+    .ring { position:absolute; left:480px; top:540px; width:120px; height:40px; border-radius:50%; border:5px solid #E3262F; }
+    .pinlab { position:absolute; left:240px; top:610px; width:600px; text-align:center; color:#fff; font-family:Inter,sans-serif; }
+    .pinlab b { display:block; font-size:50px; font-weight:900; letter-spacing:-.02em; }
+    .pinlab span { display:block; font-size:34px; opacity:.75; margin-top:6px; font-weight:700; }
+    .timer { position:absolute; left:350px; top:330px; }
+    .tlab { position:absolute; left:0; width:1080px; top:475px; text-align:center; color:#fff; font:900 88px Inter,sans-serif; letter-spacing:-.04em; }
+    .shop { background:#111; color:#fff; text-align:center; }
+    .shop-t { font:900 64px Inter,sans-serif; letter-spacing:-.02em; color:#E3262F; font-style:italic; }
+    .shop-s { font:700 34px Inter,sans-serif; opacity:.85; margin-top:10px; }
+    .shop-f { font:700 30px Inter,sans-serif; margin-top:24px; opacity:.75; display:flex; gap:12px; justify-content:center; align-items:center; }
+    .pdot { width:16px; height:16px; border-radius:50%; background:#E3262F; display:inline-block; }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1080" data-height="1920" data-layout-allow-overlap>
+  <div id="s8-bg"></div>
+
+  <div id="s8-gfx" class="gfx shop">
+    <div class="shop-t">RISPARMIA FACILE</div>
+    <div class="shop-s">Luce · Gas · Telefonia</div>
+    <div class="shop-f"><span class="pdot"></span>Via Garibaldi 86, Livorno</div>
+  </div>
+  <div id="s8-l0" class="clip line" data-start="0.60" data-duration="3.50" data-track-index="2" style="top:948px;font-size:62px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w">Porta</span> <span class="w">la</span> <span class="w">tua</span> <span class="w">bolletta</span></div></div>
+  <div id="s8-l1" class="clip line" data-start="2.28" data-duration="1.82" data-track-index="2" style="top:1021px;font-size:78px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w">da</span> <span class="w kw" style="color:#E3262F">Risparmia</span> <span class="w kw" style="color:#E3262F">Facile.</span></div></div>
+  <div id="s8-l2" class="clip line" data-start="4.20" data-duration="3.61" data-track-index="2" style="top:861px;font-size:77px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w">Ti</span> <span class="w">diciamo</span> <span class="w">quanto</span></div></div>
+  <div id="s8-l3" class="clip line" data-start="5.56" data-duration="2.25" data-track-index="2" style="top:951px;font-size:92px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w">puoi</span> <span class="w">risparmiare.</span></div></div>
+  <div id="s8-l4" class="clip line" data-start="6.62" data-duration="1.19" data-track-index="2" style="top:1059px;font-size:120px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w kw" style="color:#1FA34A">Gratis.</span></div></div>
+  <div id="s8-l5" class="clip line" data-start="7.91" data-duration="4.55" data-track-index="2" style="top:876px;font-size:69px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w">E</span> <span class="w">la</span> <span class="w">prossima</span> <span class="w">volta</span></div></div>
+  <div id="s8-l6" class="clip line" data-start="9.59" data-duration="2.87" data-track-index="2" style="top:957px;font-size:74px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w">che</span> <span class="w">apri</span> <span class="w">la</span> <span class="w">bolletta…</span></div></div>
+  <div id="s8-l7" class="clip line" data-start="11.27" data-duration="1.19" data-track-index="2" style="top:1044px;font-size:120px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w kw" style="color:#F07A1A">sorridi.</span></div></div>
+  <div id="s8-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s8-flash",{opacity:0.85},{opacity:0,duration:.28,ease:"power2.out"},0);
+    tl.fromTo("#s8-bg",{scale:1.08},{scale:1,duration:12.66,ease:"none"},0);
+tl.fromTo("#s8-gfx",{y:60,opacity:0,scale:.92},{y:0,opacity:1,scale:1,duration:.6,ease:"back.out(1.6)"},0.15);
+tl.to("#s8-gfx",{rotation:-1.5,duration:5,ease:"sine.inOut"},0.8);
+
+tl.fromTo("#s8-l0 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},0.60);
+tl.fromTo("#s8-l0 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},3.90);
+tl.fromTo("#s8-l1 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},2.28);
+tl.fromTo("#s8-l1 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},3.90);
+tl.fromTo("#s8-l2 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},4.20);
+tl.fromTo("#s8-l2 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},7.61);
+tl.fromTo("#s8-l3 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},5.56);
+tl.fromTo("#s8-l3 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},7.61);
+tl.fromTo("#s8-l4 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},6.62);
+tl.fromTo("#s8-l4 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},7.61);
+tl.fromTo("#s8-l5 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},7.91);
+tl.fromTo("#s8-l6 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},9.59);
+tl.fromTo("#s8-l7 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},11.27);
+    window.__timelines["s8"] = tl;
+  </script>
+</template>

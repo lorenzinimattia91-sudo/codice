@@ -15,3 +15,8 @@ reels/input/
 .claude/skills/avatar-local/vendor/SadTalker/gfpgan/weights/
 .claude/skills/avatar-local/vendor/SadTalker/results/
 .claude/skills/voice-clone/models/DeepFilterNet3/enhance.log
+
+# HyperFrames: artefatti e render locali
+reels/progetti/*/.hyperframes/
+reels/progetti/*/renders/
+reels/progetti/*/node_modules/

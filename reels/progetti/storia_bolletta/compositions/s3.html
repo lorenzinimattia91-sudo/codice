@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#06191B; }
+    #s3-bg { position:absolute; inset:-6%; background:radial-gradient(120% 80% at 50% 38%, #0E4A4F 0%, #072427 55%, #050B0D 100%); }
+    #s3-flash { position:absolute; inset:0; background:#FFF6E0; pointer-events:none; }
+    .line { position:absolute; left:0; width:1080px; text-align:center; line-height:1.1; white-space:nowrap; }
+    .line .in { display:inline-block; }
+    .line .w { display:inline-block; }
+    .gfx { position:absolute; left:230px; top:330px; width:620px; border-radius:34px; padding:40px 44px;
+            box-shadow:0 30px 80px rgba(0,0,0,.35); font-family:Inter,sans-serif; }
+    .bill-head { font-weight:900; font-size:30px; letter-spacing:.08em; display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+    .bill-head .dot { width:22px; height:22px; border-radius:50%; background:#E3262F; display:inline-block; }
+    .bar { height:16px; border-radius:8px; background:rgba(128,128,128,.28); margin:14px 0; }
+    .bill-tot { margin-top:28px; font-size:28px; opacity:.6; font-weight:700; }
+    .amt-wrap { position:relative; height:120px; }
+    .amt-wrap.two { height:230px; }
+    .amt { position:absolute; left:0; top:4px; font-size:96px; font-weight:900; letter-spacing:-.04em; color:#E3262F; }
+    .amt.q { color:#5E5E5E; }
+    .amt.to { top:112px; color:#39FF14; text-shadow:0 0 26px rgba(57,255,20,.6); }
+    .strike { position:absolute; left:-6px; top:58px; width:410px; height:10px; background:#E3262F; transform-origin:left center; border-radius:5px; }
+    .gfx-free { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    .dash { position:absolute; left:0; top:120px; }
+    .chip { position:absolute; width:300px; height:90px; border-radius:45px; background:rgba(255,255,255,.95); color:#0B2A2D;
+             font:800 40px Inter,sans-serif; display:flex; align-items:center; justify-content:center; box-shadow:0 18px 50px rgba(0,0,0,.35); }
+    .pin { position:absolute; left:455px; top:330px; }
+    .ring { position:absolute; left:480px; top:540px; width:120px; height:40px; border-radius:50%; border:5px solid #E3262F; }
+    .pinlab { position:absolute; left:240px; top:610px; width:600px; text-align:center; color:#fff; font-family:Inter,sans-serif; }
+    .pinlab b { display:block; font-size:50px; font-weight:900; letter-spacing:-.02em; }
+    .pinlab span { display:block; font-size:34px; opacity:.75; margin-top:6px; font-weight:700; }
+    .timer { position:absolute; left:350px; top:330px; }
+    .tlab { position:absolute; left:0; width:1080px; top:475px; text-align:center; color:#fff; font:900 88px Inter,sans-serif; letter-spacing:-.04em; }
+    .shop { background:#111; color:#fff; text-align:center; }
+    .shop-t { font:900 64px Inter,sans-serif; letter-spacing:-.02em; color:#E3262F; font-style:italic; }
+    .shop-s { font:700 34px Inter,sans-serif; opacity:.85; margin-top:10px; }
+    .shop-f { font:700 30px Inter,sans-serif; margin-top:24px; opacity:.75; display:flex; gap:12px; justify-content:center; align-items:center; }
+    .pdot { width:16px; height:16px; border-radius:50%; background:#E3262F; display:inline-block; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920" data-layout-allow-overlap>
+  <div id="s3-bg"></div>
+<div id="s3-gfx" class="gfx-free"><svg id="s3-dash" class="dash" width="1080" height="1100" viewBox="0 0 1080 1100"><path id="s3-path" d="M 290 415 C 520 300, 560 520, 770 395 S 520 760, 340 680 S 700 600, 780 665" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="5" stroke-dasharray="14 14"/></svg><div id="s3-c0" class="chip" style="left:140px;top:365px">Offerte</div><div id="s3-c1" class="chip" style="left:620px;top:345px">Call center</div><div id="s3-c2" class="chip" style="left:190px;top:635px">Clausole</div><div id="s3-c3" class="chip" style="left:630px;top:625px">Penali?</div></div>
+  <div id="s3-l0" class="clip line" data-start="0.60" data-duration="3.19" data-track-index="2" style="top:930px;font-size:78px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">Ha</span> <span class="w">provato</span> <span class="w">a</span></div></div>
+  <div id="s3-l1" class="clip line" data-start="1.97" data-duration="1.82" data-track-index="2" style="top:1022px;font-size:92px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w">cambiare</span> <span class="w">da</span> <span class="w">solo.</span></div></div>
+  <div id="s3-l2" class="clip line" data-start="3.89" data-duration="3.30" data-track-index="2" style="top:897px;font-size:78px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">Offerte.</span></div></div>
+  <div id="s3-l3" class="clip line" data-start="4.63" data-duration="2.56" data-track-index="2" style="top:989px;font-size:78px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">Call</span> <span class="w">center.</span></div></div>
+  <div id="s3-l4" class="clip line" data-start="5.68" data-duration="1.50" data-track-index="2" style="top:1081px;font-size:71px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w">Clausole</span> <span class="w kw" style="color:#F07A1A">piccolissime.</span></div></div>
+  <div id="s3-l5" class="clip line" data-start="7.29" data-duration="2.87" data-track-index="2" style="top:938px;font-size:92px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w">Alla</span> <span class="w">fine…</span></div></div>
+  <div id="s3-l6" class="clip line" data-start="8.34" data-duration="1.82" data-track-index="2" style="top:1046px;font-size:66px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w">ha</span> <span class="w kw" style="color:#E3262F">lasciato</span> <span class="w kw" style="color:#E3262F">perdere.</span></div></div>
+  <div id="s3-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-flash",{opacity:0.85},{opacity:0,duration:.28,ease:"power2.out"},0);
+    tl.fromTo("#s3-bg",{scale:1.08},{scale:1,duration:10.36,ease:"none"},0);
+tl.fromTo("#s3-path",{strokeDashoffset:1400,opacity:0},{strokeDashoffset:0,opacity:1,duration:3.5,ease:"none"},0.3);
+tl.fromTo("#s3-c0",{scale:0,opacity:0,rotation:0},{scale:1,opacity:1,rotation:-8,duration:.45,ease:"back.out(2.2)"},0.4);
+tl.fromTo("#s3-c0",{y:0},{y:14,duration:3,ease:"sine.inOut"},0.9);
+tl.fromTo("#s3-c1",{scale:0,opacity:0,rotation:0},{scale:1,opacity:1,rotation:6,duration:.45,ease:"back.out(2.2)"},1.1);
+tl.fromTo("#s3-c1",{y:0},{y:-14,duration:3,ease:"sine.inOut"},1.6);
+tl.fromTo("#s3-c2",{scale:0,opacity:0,rotation:0},{scale:1,opacity:1,rotation:5,duration:.45,ease:"back.out(2.2)"},1.7999999999999998);
+tl.fromTo("#s3-c2",{y:0},{y:14,duration:3,ease:"sine.inOut"},2.3);
+tl.fromTo("#s3-c3",{scale:0,opacity:0,rotation:0},{scale:1,opacity:1,rotation:-7,duration:.45,ease:"back.out(2.2)"},2.4999999999999996);
+tl.fromTo("#s3-c3",{y:0},{y:-14,duration:3,ease:"sine.inOut"},2.9999999999999996);
+
+tl.fromTo("#s3-l0 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},0.60);
+tl.fromTo("#s3-l0 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},3.58);
+tl.fromTo("#s3-l1 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},1.97);
+tl.fromTo("#s3-l1 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},3.58);
+tl.fromTo("#s3-l2 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},3.89);
+tl.fromTo("#s3-l2 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},6.99);
+tl.fromTo("#s3-l3 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},4.63);
+tl.fromTo("#s3-l3 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},6.99);
+tl.fromTo("#s3-l4 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},5.68);
+tl.fromTo("#s3-l4 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},6.99);
+tl.fromTo("#s3-l5 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},7.29);
+tl.fromTo("#s3-l5 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},9.96);
+tl.fromTo("#s3-l6 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},8.34);
+tl.fromTo("#s3-l6 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},9.96);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

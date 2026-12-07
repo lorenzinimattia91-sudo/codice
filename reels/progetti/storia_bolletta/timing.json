@@ -1,0 +1,79 @@
+[
+ {
+  "scene": "s1",
+  "start": 0.0,
+  "dur": 4.75,
+  "testo": [
+   "Ogni mese apri la bolletta… e incroci le dita."
+  ]
+ },
+ {
+  "scene": "s2",
+  "start": 4.75,
+  "dur": 8.99,
+  "testo": [
+   "Marco faceva così.",
+   "Luce e gas: 162 euro al mese.",
+   "Pensava fosse normale."
+  ]
+ },
+ {
+  "scene": "s3",
+  "start": 13.74,
+  "dur": 10.36,
+  "testo": [
+   "Ha provato a cambiare da solo.",
+   "Offerte. Call center. Clausole piccolissime.",
+   "Alla fine… ha lasciato perdere."
+  ]
+ },
+ {
+  "scene": "s4",
+  "start": 24.1,
+  "dur": 7.45,
+  "testo": [
+   "Il problema non era la bolletta.",
+   "Era non sapere a chi chiedere."
+  ]
+ },
+ {
+  "scene": "s5",
+  "start": 31.55,
+  "dur": 9.62,
+  "testo": [
+   "Un giorno entra da Risparmia Facile",
+   "via Garibaldi 86, Livorno.",
+   "Con la bolletta in mano."
+  ]
+ },
+ {
+  "scene": "s6",
+  "start": 41.17,
+  "dur": 6.26,
+  "testo": [
+   "Cinque minuti.",
+   "Un confronto vero.",
+   "Nessun vincolo."
+  ]
+ },
+ {
+  "scene": "s7",
+  "start": 47.43,
+  "dur": 7.94,
+  "testo": [
+   "Oggi paga 112 euro.",
+   "50 euro al mese.",
+   "600 euro all'anno."
+  ]
+ },
+ {
+  "scene": "s8",
+  "start": 55.37,
+  "dur": 12.66,
+  "testo": [
+   "Porta la tua bolletta da Risparmia Facile.",
+   "Ti diciamo quanto puoi risparmiare. Gratis.",
+   "E la prossima volta che apri la bolletta… sorridi."
+  ]
+ }
+]

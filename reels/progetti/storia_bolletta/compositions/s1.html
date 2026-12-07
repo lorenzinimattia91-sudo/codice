@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#F4F3EF; }
+    #s1-bg { position:absolute; inset:-6%; background:radial-gradient(120% 80% at 50% 40%, #FFFFFF 0%, #ECEBE6 100%); }
+    #s1-flash { position:absolute; inset:0; background:#FFF6E0; pointer-events:none; }
+    .line { position:absolute; left:0; width:1080px; text-align:center; line-height:1.1; white-space:nowrap; }
+    .line .in { display:inline-block; }
+    .line .w { display:inline-block; }
+    .gfx { position:absolute; left:230px; top:330px; width:620px; border-radius:34px; padding:40px 44px;
+            box-shadow:0 30px 80px rgba(0,0,0,.35); font-family:Inter,sans-serif; }
+    .bill-head { font-weight:900; font-size:30px; letter-spacing:.08em; display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+    .bill-head .dot { width:22px; height:22px; border-radius:50%; background:#E3262F; display:inline-block; }
+    .bar { height:16px; border-radius:8px; background:rgba(128,128,128,.28); margin:14px 0; }
+    .bill-tot { margin-top:28px; font-size:28px; opacity:.6; font-weight:700; }
+    .amt-wrap { position:relative; height:120px; }
+    .amt-wrap.two { height:230px; }
+    .amt { position:absolute; left:0; top:4px; font-size:96px; font-weight:900; letter-spacing:-.04em; color:#E3262F; }
+    .amt.q { color:#5E5E5E; }
+    .amt.to { top:112px; color:#39FF14; text-shadow:0 0 26px rgba(57,255,20,.6); }
+    .strike { position:absolute; left:-6px; top:58px; width:410px; height:10px; background:#E3262F; transform-origin:left center; border-radius:5px; }
+    .gfx-free { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    .dash { position:absolute; left:0; top:120px; }
+    .chip { position:absolute; width:300px; height:90px; border-radius:45px; background:rgba(255,255,255,.95); color:#0B2A2D;
+             font:800 40px Inter,sans-serif; display:flex; align-items:center; justify-content:center; box-shadow:0 18px 50px rgba(0,0,0,.35); }
+    .pin { position:absolute; left:455px; top:330px; }
+    .ring { position:absolute; left:480px; top:540px; width:120px; height:40px; border-radius:50%; border:5px solid #E3262F; }
+    .pinlab { position:absolute; left:240px; top:610px; width:600px; text-align:center; color:#fff; font-family:Inter,sans-serif; }
+    .pinlab b { display:block; font-size:50px; font-weight:900; letter-spacing:-.02em; }
+    .pinlab span { display:block; font-size:34px; opacity:.75; margin-top:6px; font-weight:700; }
+    .timer { position:absolute; left:350px; top:330px; }
+    .tlab { position:absolute; left:0; width:1080px; top:475px; text-align:center; color:#fff; font:900 88px Inter,sans-serif; letter-spacing:-.04em; }
+    .shop { background:#111; color:#fff; text-align:center; }
+    .shop-t { font:900 64px Inter,sans-serif; letter-spacing:-.02em; color:#E3262F; font-style:italic; }
+    .shop-s { font:700 34px Inter,sans-serif; opacity:.85; margin-top:10px; }
+    .shop-f { font:700 30px Inter,sans-serif; margin-top:24px; opacity:.75; display:flex; gap:12px; justify-content:center; align-items:center; }
+    .pdot { width:16px; height:16px; border-radius:50%; background:#E3262F; display:inline-block; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920" data-layout-allow-overlap>
+  <div id="s1-bg"></div>
+
+  <div id="s1-gfx" class="gfx bill" style="background:#FFFFFF;color:#111111">
+    <div class="bill-head"><span class="dot"></span>BOLLETTA LUCE E GAS</div>
+    <div class="bar" style="width:78%"></div><div class="bar" style="width:62%"></div><div class="bar" style="width:70%"></div>
+    <div class="bill-tot">Totale da pagare</div>
+    <div class="amt-wrap"><div id="s1-amt" class="amt q">? ? ?</div></div>
+  </div>
+  <div id="s1-l0" class="clip line" data-start="0.00" data-duration="4.55" data-track-index="2" style="top:887px;font-size:78px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w">Ogni</span> <span class="w">mese</span></div></div>
+  <div id="s1-l1" class="clip line" data-start="1.05" data-duration="3.50" data-track-index="2" style="top:979px;font-size:92px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w">apri</span> <span class="w">la</span> <span class="w kw" style="color:#E3262F">bolletta</span><span class="w">…</span></div></div>
+  <div id="s1-l2" class="clip line" data-start="2.42" data-duration="2.13" data-track-index="2" style="top:1087px;font-size:73px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w">e</span> <span class="w">incroci</span> <span class="w">le</span> <span class="w">dita.</span></div></div>
+  <div id="s1-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-flash",{opacity:0},{opacity:0,duration:.28,ease:"power2.out"},0);
+    tl.fromTo("#s1-bg",{scale:1.08},{scale:1,duration:4.75,ease:"none"},0);
+tl.fromTo("#s1-gfx",{y:80,opacity:0,rotation:-4,scale:.9},{y:0,opacity:1,rotation:-2,scale:1,duration:.6,ease:"back.out(1.6)"},0.15);
+tl.to("#s1-gfx",{y:-18,duration:6,ease:"sine.inOut"},0.8);
+tl.fromTo("#s1-amt",{opacity:.2},{opacity:1,duration:.5,yoyo:true,repeat:5,ease:"sine.inOut"},0.6);
+
+tl.fromTo("#s1-l0 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},4.35);
+tl.fromTo("#s1-l1 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},1.05);
+tl.fromTo("#s1-l1 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},4.35);
+tl.fromTo("#s1-l2 .w",{opacity:0,filter:"blur(14px)",y:26,scale:1.08},{opacity:1,filter:"blur(0px)",y:0,scale:1,duration:.24,ease:"power3.out",stagger:0.31},2.42);
+tl.fromTo("#s1-l2 .in",{opacity:1,filter:"blur(0px)",y:0},{opacity:0,filter:"blur(12px)",y:-30,duration:.18,ease:"power2.in"},4.35);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>
