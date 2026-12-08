@@ -19,6 +19,11 @@ e il progetto modello `reels/progetti/storia_comparatore/`.
 5. `references/formule.md`: arco narrativo, ganci, svolte, CTA, frasi vietate.
 6. `reels/presets/STORYTELLING.md`: lo stile del Reel approvato ("perfetto", 8/12/2026).
 
+## Metodo di scrittura del Reel
+Applica SEMPRE anche la skill **`reel-virali`** (gancio a tre livelli, "ma/quindi", rilanci ⟳, picco ★ col negozio,
+motivo per condividere, formato con la faccia o senza faccia). Per ogni copione indica il formato: **SENZA FACCIA**
+(voce Algieba + grafiche) oppure **CON LA FACCIA** (Mattia in camera).
+
 ## Regola dell'ORIGINALITÀ (richiesta esplicita dell'utente)
 Le scene generiche (scatoloni, musichetta del call center, numero sconosciuto, "arriva la busta") le usano tutti:
 da sole NON bastano. Ogni copione deve avere:
