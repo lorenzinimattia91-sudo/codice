@@ -49,8 +49,16 @@ Ricavato riguardando i reference faceless fotogramma per fotogramma (4 fps). NON
   nel punto in cui arriverà la prossima cosa.
 - **Oggetti che entrano dai bordi** (auto da sinistra, pompa della benzina che sale, notifica dall'alto), icone
   che fanno pop con anello che pulsa; numeri che contano.
-- Tagli NETTI tra un blocco e l'altro (cambio sfondo bianco/nero/petrolio), flash breve; dentro il blocco la camera
-  deriva lentissima (scala 1 → 1,05, piccola rotazione).
+- **Viaggio di camera tra i blocchi** (richiesto dall'utente, 8/12/2026, dai reference): NIENTE taglio secco. A fine
+  blocco l'ultima frase resta in scena e la camera la "porta via" (contenuto esce a -900 px in verticale o -1000 px
+  di lato, 0,3 s power3.in, motion blur); il blocco nuovo arriva dal lato opposto (0,42 s power3.out). Si alternano
+  discese verticali e panoramiche laterali (1 su 3 laterale); nei blocchi laterali anche i cambi pagina scorrono a
+  sinistra. Lo sfondo cambia colore sotto al movimento (flash quasi nullo). È questo che "guida l'occhio".
+- Dentro il blocco la camera deriva lentissima (scala 1 → 1,05, piccola rotazione).
+- Pause della voce: accorciare quelle normali (~60%), lasciare quasi intere quelle di SUSPENSE (dopo "…", "?",
+  prima delle svolte) — `accorcia_silenzi.py`.
+- Brand: logo piccolo su card bianca in alto (non aggressivo), logo grande solo dove si presenta la soluzione,
+  foto VERA del negozio nel finale.
 - Implementazione pronta: `reels/progetti/storia_comparatore/build.py` (`build_scene`: stack + `letters()` + `conn`).
 - Ogni frase ha la sua **micro-scena grafica** (busta, notifica, bolletta che si somma, timbro PAGATO, chiamate,
   chat dell'amico, insegna al neon, mirino, calendario, ticker ULTIM'ORA, bilancia, stelle, pin sulla mappa).
