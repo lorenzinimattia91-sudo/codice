@@ -1,7 +1,7 @@
 # La voce dei clienti: recensioni Google VERE
 
 Trascritte dallo screen recording dell'utente (8/12/2026), 5/5 per tutte. I testi troncati da Google ("… Altro")
-sono riportati fin dove si leggono. Usare le PAROLE dei clienti come ispirazione e come prova sociale. Citazioni
+sono riportati fin dove si leggono. Google ne conta 18: qui ce ne sono 17, perché la 18ª non si leggeva nella registrazione dello schermo (da aggiungere quando l'utente la manda). Usare le PAROLE dei clienti come ispirazione e come prova sociale. Citazioni
 testuali nei video: solo queste. Nomi: non metterli nei video senza chiedere (usare "un cliente scrive…").
 
 | Chi (iniziali) | Quando | Testo |
