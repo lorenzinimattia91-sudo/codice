@@ -116,9 +116,9 @@ def tts_elevenlabs(chunks, vdir, a, prof, tmp):
     return files
 
 
-GEMINI_STYLE = ("Leggi in italiano come un doppiatore professionista che racconta una storia: voce calda e "
-                "naturale, ritmo scorrevole e coinvolgente, pause brevi sui punti e sui puntini, enfasi sulle "
-                "parole chiave e sui numeri, tono confidenziale in seconda persona. Testo:\n")
+# Nota: un'istruzione lunga in italiano viene LETTA ad alta voce. Usare una frase breve in inglese
+# che finisce con ":" (formato consigliato da Google), poi il testo.
+GEMINI_STYLE = "Say in Italian, like a warm professional voice actor telling a true story, brisk pace:\n"
 
 
 def tts_gemini(chunks, vdir, a, prof, tmp):
