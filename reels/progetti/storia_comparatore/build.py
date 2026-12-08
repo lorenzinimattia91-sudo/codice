@@ -49,7 +49,7 @@ SCENE = [
         [("Termosifoni", "s", None), ("*tre ore* al giorno.", "s", ORANGE)],
         [("La lavatrice", "s", None), ("alle *tre di notte.*", "i", VIOLET)],
         [("Ma le bollette…", "i", None), ("*sempre quelle.*", "b", RED)]]),
-    dict(id="s09", bg="black", gfx="burst", pages=[
+    dict(id="s09", bg="black", gfx="logo", pages=[
         [("Oggi", "s", None), ("hai *l'alternativa.*", "i", GOLD)],
         [("Un comparatore", "s", None), ("*fisico.*", "b", GOLD), ("Davvero indipendente.", "i", None)]]),
     dict(id="s10", bg="black", gfx="consult", pages=[
@@ -64,7 +64,7 @@ SCENE = [
     dict(id="s12", bg="black", gfx="stars", pages=[
         [("Su Google:", "s", None), ("*5 stelle.*", "b", GOLD)],
         [("Solo *fiducia*", "i", GOLD), ("e rapporto umano.", "i", None)]]),
-    dict(id="s13", bg="teal", gfx="pin", pages=[
+    dict(id="s13", bg="teal", gfx="shop", gh=880, pages=[
         [("Questo negozio", "s", None), ("*esiste.*", "b", NEON)],
         [("Se vivi a Livorno,", "s", None), ("sei *fortunato.*", "i", GOLD)],
         [("Via Garibaldi 86.", "s", None), ("Di fronte a Franza,", "i", None), ("accanto a Credipass.", "i", None)]]),
@@ -259,15 +259,25 @@ def g_crisis(sid, L, dark):
     return h, js
 
 
-def g_burst(sid, L, dark):
+def g_logo(sid, L, dark):
+    """logo Risparmia Facile su card bianca: entra di lato, niente effetti da 'finale'"""
     h = f'''
   <div class="gfx-free">
-    <svg id="{sid}-shield" class="shield" viewBox="0 0 200 230" width="170" height="196">
-      <path d="M100 8l82 30v66c0 58-36 100-82 118C54 204 18 162 18 104V38z" fill="{GOLD}"/>
-      <path id="{sid}-chk" d="M60 116l28 28 54-60" fill="none" stroke="#2A1606" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" stroke-dashoffset="140"/></svg>
+    <div id="{sid}-logo" class="logocard"><img src="assets/logo.png" alt="Risparmia Facile"></div>
   </div>'''
-    js = (f'tl.fromTo("#{sid}-shield",{{x:-420,opacity:0,rotation:-25}},{{x:0,opacity:1,rotation:0,duration:.55,ease:"power3.out"}},0.2);\n'
-          f'tl.fromTo("#{sid}-chk",{{strokeDashoffset:140}},{{strokeDashoffset:0,duration:.45,ease:"power2.out"}},{T(L,5)});\n')
+    js = (f'tl.fromTo("#{sid}-logo",{{x:-700,opacity:0,rotation:-6}},{{x:0,opacity:1,rotation:0,duration:.6,ease:"power3.out"}},0.2);\n'
+          f'tl.to("#{sid}-logo",{{scale:1.04,duration:.25,ease:"power2.out",yoyo:true,repeat:1}},{T(L,3,-.05)});\n')
+    return h, js
+
+
+def g_shop(sid, L, dark):
+    """foto vera del negozio, con lento zoom"""
+    h = f'''
+  <div class="gfx-free">
+    <div id="{sid}-shop" class="shop"><img id="{sid}-shopimg" src="assets/negozio.jpg" alt="Il negozio Risparmia Facile"></div>
+  </div>'''
+    js = (f'tl.fromTo("#{sid}-shop",{{y:120,opacity:0,scale:.92}},{{y:0,opacity:1,scale:1,duration:.7,ease:"power3.out"}},0.1);\n'
+          f'tl.fromTo("#{sid}-shopimg",{{scale:1.15}},{{scale:1,duration:12,ease:"none"}},0.1);\n')
     return h, js
 
 
@@ -338,7 +348,7 @@ def g_pin(sid, L, dark):
 
 
 GFX = {"mail": g_mail, "bill": g_bill, "calls": g_calls, "chat": g_chat, "neon": g_neon, "target": g_target,
-       "calendar": g_calendar, "crisis": g_crisis, "burst": g_burst, "consult": g_consult, "scale": g_scale,
+       "calendar": g_calendar, "crisis": g_crisis, "logo": g_logo, "shop": g_shop, "consult": g_consult, "scale": g_scale,
        "stars": g_stars, "pin": g_pin}
 
 CSS = f'''
@@ -424,7 +434,11 @@ CSS = f'''
     .drum {{ width:110px; height:110px; border-radius:50%; border:12px solid #9AA4AA; background:radial-gradient(circle at 35% 35%,#7FC3E8,#2E6D8E); border-top-color:#5A6970; }}
     .mini {{ width:200px; height:140px; border-radius:16px; background:#fff; color:{RED}; font:900 50px Inter; display:flex; align-items:center; justify-content:center; }}
     /* burst */
-    .minicta {{ position:absolute; left:50%; top:250px; transform:translateX(-50%); padding:12px 26px; border-radius:40px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#E8E8E8; font:600 30px Inter,sans-serif; white-space:nowrap; }}
+    .logocard {{ position:absolute; left:{W // 2 - 440}px; top:470px; width:880px; padding:34px 40px; background:#fff; border-radius:28px; box-shadow:0 20px 60px rgba(0,0,0,.45); }}
+    .logocard img {{ display:block; width:100%; }}
+    .shop {{ position:absolute; left:{W // 2 - 330}px; top:330px; width:660px; height:860px; border-radius:30px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.5); border:6px solid #fff; }}
+    .shop img {{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; transform-origin:50% 15%; }}
+    .minicta {{ position:absolute; left:50%; top:290px; transform:translateX(-50%); padding:12px 26px; border-radius:40px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#E8E8E8; font:600 30px Inter,sans-serif; white-space:nowrap; }}
     .rays {{ position:absolute; left:{W // 2 - 500}px; top:100px; width:1000px; height:1000px; }}
     .rays i {{ position:absolute; left:490px; top:0; width:20px; height:500px; transform-origin:10px 500px; background:linear-gradient(rgba(255,194,59,0),rgba(255,194,59,.35)); display:block; }}
     .shield {{ position:absolute; left:{W // 2 - 85}px; top:520px; filter:drop-shadow(0 0 14px rgba(255,194,59,.3)); }}
@@ -500,7 +514,8 @@ def build_scene(sc, scene_t0, voice, vi):
     has_g = bool(sc.get("gfx"))
     t = 0.0 if first else (0.45 if has_g else 0.25)
     layout, L = [], []
-    y_text0 = (GH + CONN) if has_g else 0
+    gh_s = sc.get("gh", GH)
+    y_text0 = (gh_s + CONN) if has_g else 0
     for p_i, page in enumerate(sc["pages"]):
         sizes = [fit_size(tx, st) for tx, st, _ in page]
         heights = [int(s * (1.12 if st == "b" else 1.2)) for s, (_, st, _) in zip(sizes, page)]
@@ -526,7 +541,7 @@ def build_scene(sc, scene_t0, voice, vi):
     # --- stack: il contenuto si allunga verso il basso e scorre su per tenere al centro l'ultimo arrivato
     def stack_y(content_h):
         return round(CENTER - content_h / 2)
-    base_h = (GH + CONN) if has_g else 0
+    base_h = (gh_s + CONN) if has_g else 0
     js.append(f'tl.fromTo("#{sid}-stack",{{y:{stack_y(base_h + (layout[0][0][0][6] if not has_g else 0))}}},'
               f'{{y:{stack_y(base_h + (layout[0][0][0][6] if not has_g else 0))},duration:.01}},0);')
     for p_i, (rows, p_end) in enumerate(layout):
@@ -565,8 +580,8 @@ def build_scene(sc, scene_t0, voice, vi):
                 js.append(f'tl.to("#{lid} .in",{{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"}},{p_end - 0.2:.2f});')
     gbox = ""
     if has_g:
-        gbox = f'''  <div class="gbox"><div class="ginner">{gh}</div></div>
-  <svg id="{sid}-conn" class="conn" width="{W}" height="{CONN}" viewBox="0 0 {W} {CONN}"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 {CONN - 20}, 540 {CONN - 4}"
+        gbox = f'''  <div class="gbox" style="height:{gh_s}px"><div class="ginner">{gh}</div></div>
+  <svg id="{sid}-conn" class="conn" style="top:{gh_s}px" width="{W}" height="{CONN}" viewBox="0 0 {W} {CONN}"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 {CONN - 20}, 540 {CONN - 4}"
        fill="none" stroke="{"rgba(255,255,255,.6)" if dark else "rgba(0,0,0,.45)"}" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>'''
     src = f'''<template>
   <style>
@@ -621,6 +636,14 @@ def main():
                        "righe": [plain(l[0]) for p in sc["pages"] for l in p]})
         t += dur
     total = round(t, 2)
+    # logo piccolo e discreto in alto (non nelle scene con ticker, logo grande o foto del negozio)
+    st = {x["scene"]: (x["start"], x["start"] + x["dur"]) for x in timing}
+    wm_html, wm_js = [], []
+    for k, (a, b) in enumerate([(st["s02"][0], st["s07"][1]), (st["s10"][0], st["s12"][1])]):
+        wm_html.append(f'      <div id="wm{k}" class="clip wm" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="5">'
+                       f'<img src="assets/logo.png" alt="Risparmia Facile"></div>')
+        wm_js.append(f'tl.fromTo("#wm{k}",{{opacity:0,y:-20}},{{opacity:.92,y:0,duration:.5,ease:"power2.out"}},{a + .3:.2f});')
+        wm_js.append(f'tl.to("#wm{k}",{{opacity:0,duration:.2}},{b - .2:.2f});')
     audio = ""
     if os.path.exists("assets/voce.wav"):
         audio = f'      <audio id="voce" src="assets/voce.wav" data-start="0" data-duration="{total}" data-track-index="3" data-volume="1"></audio>\n'
@@ -637,14 +660,20 @@ def main():
       * {{ margin:0; padding:0; box-sizing:border-box; }}
       html, body {{ margin:0; width:{W}px; height:{H}px; overflow:hidden; background:#000; }}
       #root {{ width:100%; height:100%; position:relative; }}
+      .wm {{ position:absolute; left:50%; top:180px; width:280px; margin-left:-140px; padding:9px 14px; background:#fff;
+             border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,.25); z-index:10; opacity:0; }}
+      .wm img {{ display:block; width:100%; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{W}" data-height="{H}">
 {chr(10).join(hosts)}
+{chr(10).join(wm_html)}
 {audio}    </div>
     <script>
-      window.__timelines["main"] = gsap.timeline({{ paused: true }});
+      const tl = gsap.timeline({{ paused: true }});
+      {chr(10).join(wm_js)}
+      window.__timelines["main"] = tl;
     </script>
   </body>
 </html>

@@ -94,7 +94,11 @@
     .drum { width:110px; height:110px; border-radius:50%; border:12px solid #9AA4AA; background:radial-gradient(circle at 35% 35%,#7FC3E8,#2E6D8E); border-top-color:#5A6970; }
     .mini { width:200px; height:140px; border-radius:16px; background:#fff; color:#E3262F; font:900 50px Inter; display:flex; align-items:center; justify-content:center; }
     /* burst */
-    .minicta { position:absolute; left:50%; top:250px; transform:translateX(-50%); padding:12px 26px; border-radius:40px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#E8E8E8; font:600 30px Inter,sans-serif; white-space:nowrap; }
+    .logocard { position:absolute; left:100px; top:470px; width:880px; padding:34px 40px; background:#fff; border-radius:28px; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+    .logocard img { display:block; width:100%; }
+    .shop { position:absolute; left:210px; top:330px; width:660px; height:860px; border-radius:30px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.5); border:6px solid #fff; }
+    .shop img { width:100%; height:100%; object-fit:cover; object-position:50% 20%; transform-origin:50% 15%; }
+    .minicta { position:absolute; left:50%; top:290px; transform:translateX(-50%); padding:12px 26px; border-radius:40px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#E8E8E8; font:600 30px Inter,sans-serif; white-space:nowrap; }
     .rays { position:absolute; left:40px; top:100px; width:1000px; height:1000px; }
     .rays i { position:absolute; left:490px; top:0; width:20px; height:500px; transform-origin:10px 500px; background:linear-gradient(rgba(255,194,59,0),rgba(255,194,59,.35)); display:block; }
     .shield { position:absolute; left:455px; top:520px; filter:drop-shadow(0 0 14px rgba(255,194,59,.3)); }
@@ -133,23 +137,23 @@
   <div id="root" data-composition-id="s07" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div id="s07-bg"></div><div id="s07-blob"></div>
   <div id="s07-cam" class="cam"><div id="s07-stack" class="stack">
-  <div class="gbox"><div class="ginner">
+  <div class="gbox" style="height:570px"><div class="ginner">
   <div class="gfx-free">
     <div id="s07-cal" class="cal"><div class="cal-top">DICEMBRE</div><div class="cal-body"><div id="s07-d0" class="day" style="z-index:20"><span>8</span></div><div id="s07-d1" class="day" style="z-index:19"><span>9</span></div><div id="s07-d2" class="day" style="z-index:18"><span>10</span></div><div id="s07-d3" class="day" style="z-index:17"><span>11</span></div><div id="s07-d4" class="day" style="z-index:16"><span>12</span></div><div id="s07-d5" class="day" style="z-index:15"><span>13</span></div></div><div class="cal-note">domani… dopodomani… la prossima settimana…</div></div>
   </div></div></div>
-  <svg id="s07-conn" class="conn" width="1080" height="150" viewBox="0 0 1080 150"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 130, 540 146"
+  <svg id="s07-conn" class="conn" style="top:570px" width="1080" height="150" viewBox="0 0 1080 150"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 130, 540 146"
        fill="none" stroke="rgba(0,0,0,.45)" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>
-  <div id="s07-l0" class="clip line" data-start="0.45" data-duration="1.63" data-track-index="2" style="top:720px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w"><span class="ch">E</span></span> <span class="w"><span class="ch">a</span><span class="ch">l</span><span class="ch">l</span><span class="ch">o</span><span class="ch">r</span><span class="ch">a</span><span class="ch">?</span></span></div></div>
-  <div id="s07-l1" class="clip line" data-start="0.73" data-duration="1.34" data-track-index="2" style="top:828px;font-size:132px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w" style="color:#C9580A"><span class="ch">R</span><span class="ch">i</span><span class="ch">m</span><span class="ch">a</span><span class="ch">n</span><span class="ch">d</span><span class="ch">i</span><span class="ch">.</span></span></div></div>
+  <div id="s07-l0" class="clip line" data-start="0.45" data-duration="1.24" data-track-index="2" style="top:720px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w"><span class="ch">E</span></span> <span class="w"><span class="ch">a</span><span class="ch">l</span><span class="ch">l</span><span class="ch">o</span><span class="ch">r</span><span class="ch">a</span><span class="ch">?</span></span></div></div>
+  <div id="s07-l1" class="clip line" data-start="0.86" data-duration="0.83" data-track-index="2" style="top:828px;font-size:132px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w" style="color:#C9580A"><span class="ch">R</span><span class="ch">i</span><span class="ch">m</span><span class="ch">a</span><span class="ch">n</span><span class="ch">d</span><span class="ch">i</span><span class="ch">.</span></span></div></div>
   </div></div>
   <div id="s07-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s07-flash",{opacity:0.7},{opacity:0,duration:.25,ease:"power2.out"},0);
-    tl.fromTo("#s07-bg",{scale:1.08},{scale:1,duration:2.23,ease:"none"},0);
-    tl.fromTo("#s07-blob",{x:0,y:0},{x:500,y:-300,duration:2.23,ease:"sine.inOut"},0);
-    tl.fromTo("#s07-cam",{scale:1,rotation:0.6},{scale:1.05,rotation:0,duration:2.23,ease:"none"},0);
+    tl.fromTo("#s07-bg",{scale:1.08},{scale:1,duration:1.84,ease:"none"},0);
+    tl.fromTo("#s07-blob",{x:0,y:0},{x:500,y:-300,duration:1.84,ease:"sine.inOut"},0);
+    tl.fromTo("#s07-cam",{scale:1,rotation:0.6},{scale:1.05,rotation:0,duration:1.84,ease:"none"},0);
 tl.fromTo("#s07-cal",{y:60,opacity:0,rotation:3},{y:0,opacity:1,rotation:-2,duration:.5,ease:"back.out(1.5)"},0.05);
 tl.fromTo("#s07-d0",{rotationX:0,opacity:1},{rotationX:-95,opacity:0,duration:.22,ease:"power2.in"},0.60);
 tl.fromTo("#s07-d1",{rotationX:0,opacity:1},{rotationX:-95,opacity:0,duration:.22,ease:"power2.in"},0.92);
@@ -161,10 +165,10 @@ tl.fromTo("#s07-stack",{y:440},{y:440,duration:.01},0);
 tl.fromTo("#s07-conn path",{strokeDashoffset:360},{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.10);
 tl.to("#s07-stack",{y:386,duration:.4,ease:"power3.out"},0.40);
 tl.fromTo("#s07-l0 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},0.45);
-tl.to("#s07-l0 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},1.88);
-tl.to("#s07-stack",{y:312,duration:.4,ease:"power3.out"},0.68);
-tl.fromTo("#s07-l1 .ch",{opacity:0,scale:2.2,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.2,ease:"power4.in",stagger:.03},0.73);
-tl.to("#s07-l1 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},1.88);
+tl.to("#s07-l0 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},1.49);
+tl.to("#s07-stack",{y:312,duration:.4,ease:"power3.out"},0.81);
+tl.fromTo("#s07-l1 .ch",{opacity:0,scale:2.2,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.2,ease:"power4.in",stagger:.03},0.86);
+tl.to("#s07-l1 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},1.49);
     window.__timelines["s07"] = tl;
   </script>
 </template>

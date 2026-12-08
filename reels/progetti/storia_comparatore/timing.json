@@ -2,7 +2,7 @@
  {
   "scene": "s01",
   "start": 0.0,
-  "dur": 5.11,
+  "dur": 4.89,
   "righe": [
    "Arriva la busta",
    "nella cassetta.",
@@ -12,8 +12,8 @@
  },
  {
   "scene": "s02",
-  "start": 5.11,
-  "dur": 10.04,
+  "start": 4.89,
+  "dur": 8.62,
   "righe": [
    "Luce: 139 euro.",
    "Gas: 185 euro.",
@@ -26,8 +26,8 @@
  },
  {
   "scene": "s03",
-  "start": 15.15,
-  "dur": 7.45,
+  "start": 13.51,
+  "dur": 6.78,
   "righe": [
    "Hai pensato di cambiare.",
    "Qualche preventivo online…",
@@ -39,8 +39,8 @@
  },
  {
   "scene": "s04",
-  "start": 22.6,
-  "dur": 3.31,
+  "start": 20.29,
+  "dur": 3.18,
   "righe": [
    "Poi quel tuo amico…",
    "truffato",
@@ -49,8 +49,8 @@
  },
  {
   "scene": "s05",
-  "start": 25.91,
-  "dur": 6.32,
+  "start": 23.47,
+  "dur": 5.52,
   "righe": [
    "Entri nel negozio",
    "sotto casa.",
@@ -62,8 +62,8 @@
  },
  {
   "scene": "s06",
-  "start": 32.23,
-  "dur": 3.49,
+  "start": 28.99,
+  "dur": 3.02,
   "righe": [
    "Per loro",
    "sei un numero.",
@@ -73,8 +73,8 @@
  },
  {
   "scene": "s07",
-  "start": 35.72,
-  "dur": 2.23,
+  "start": 32.01,
+  "dur": 1.84,
   "righe": [
    "E allora?",
    "Rimandi."
@@ -82,8 +82,8 @@
  },
  {
   "scene": "s08",
-  "start": 37.95,
-  "dur": 7.7,
+  "start": 33.85,
+  "dur": 7.06,
   "righe": [
    "Poi la guerra",
    "in Medio Oriente.",
@@ -97,8 +97,8 @@
  },
  {
   "scene": "s09",
-  "start": 45.65,
-  "dur": 5.66,
+  "start": 40.91,
+  "dur": 5.24,
   "righe": [
    "Oggi",
    "hai l'alternativa.",
@@ -109,8 +109,8 @@
  },
  {
   "scene": "s10",
-  "start": 51.31,
-  "dur": 8.85,
+  "start": 46.15,
+  "dur": 7.54,
   "righe": [
    "Come quelli online,",
    "ma senza call center.",
@@ -122,8 +122,8 @@
  },
  {
   "scene": "s11",
-  "start": 60.16,
-  "dur": 10.81,
+  "start": 53.69,
+  "dur": 9.02,
   "righe": [
    "Non fa gli interessi",
    "della compagnia.",
@@ -138,8 +138,8 @@
  },
  {
   "scene": "s12",
-  "start": 70.97,
-  "dur": 4.52,
+  "start": 62.71,
+  "dur": 3.92,
   "righe": [
    "Su Google:",
    "5 stelle.",
@@ -149,8 +149,8 @@
  },
  {
   "scene": "s13",
-  "start": 75.49,
-  "dur": 9.07,
+  "start": 66.63,
+  "dur": 8.24,
   "righe": [
    "Questo negozio",
    "esiste.",
