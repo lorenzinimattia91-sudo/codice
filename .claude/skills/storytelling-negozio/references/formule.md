@@ -27,7 +27,14 @@
 | Pago due volte | Sky/DAZN | tre abbonamenti per vedere la stessa squadra |
 | Per mia madre | famiglia | il figlio che sistema le bollette dei genitori |
 | La casa nuova | allacci/volture | chiavi in mano, luce e gas da attivare, codici e moduli |
+| Le tre strade | posizionamento | "Avevi due strade… ora ne hai tre." |
+| Due linee insieme | portabilità | il mese in cui paghi il vecchio e il nuovo operatore |
+| La scadenza | luce/gas/fibra | l'offerta finisce e nessuno te lo dice → "ti avvisiamo 60 giorni prima" |
+| Ci metto la faccia | fiducia | "Il call center non ha un volto. Io sì." |
 | Il muro di gomma | reclami | "la sua pratica è in lavorazione", da tre mesi |
+| Fuori mercato | luce/gas | bolletta "in linea" che in realtà è fuori mercato: Mattia mostra cosa guarda (dal post FB) |
+| L'attività che respira | business | bar/negozio con bollette da capogiro: la cifra risparmiata cambia il mese |
+| I casi del mese | mix | "I tre problemi più comuni risolti a novembre": tre mini-storie veloci |
 
 ## Banca di ganci (prima riga, max ~6 parole)
 - "Arriva la busta. Già sai."
@@ -42,8 +49,16 @@
 - "Sai quanto paghi di luce? Davvero?"
 - "Nessuno legge quell'SMS. È lì il trucco."
 - "Tre abbonamenti. Una sola squadra."
+- "La tua bolletta sembra normale. Non lo è."
+- "C'è una cosa che non tutti sanno."
+- "Hai un'attività? Guarda la bolletta."
 
-## Frasi di svolta
+## Frasi di svolta (dal sito, parole di Mattia)
+- "Avevi due strade… ora ne hai tre."
+- "Il meglio dei due mondi. E i difetti di nessuno."
+- "Ci metto la faccia. Gli altri fanno lo stesso?"
+- "Zero pensieri: ti avviso 60 giorni prima che l'offerta scada. Con un messaggino su WhatsApp."
+- "Dove tutti ti abbandonano, noi interveniamo."
 - "Oggi hai l'alternativa."
 - "È come farlo online… ma di persona." (frase vera della vetrina)
 - "Un consulente in carne e ossa. Zero call center."

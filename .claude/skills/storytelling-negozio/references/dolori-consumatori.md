@@ -82,6 +82,15 @@ DAZN e controlla che rete e abbonamenti siano giusti per te.
 **Attenzione**: non parlare male dei marchi. Raccontare la scena dello spettatore (la partita, il prezzo che
 sale), non attaccare l'azienda.
 
+## 5b. Dal sito del negozio (l'esperienza di Mattia al banco)
+- Portabilità fatta male: **due linee pagate insieme** per settimane.
+- Vincoli, penali e costi nascosti che nessuno spiega prima.
+- Offerte "basse solo in apparenza": nessuno guarda il quadro generale. Le combinazioni (offerte convergenti
+  luce + fibra + mobile) cambiano davvero il totale.
+- Dopo un'attivazione online o al telefono: **dati ceduti e chiamate spam continue**.
+- Negozi di marca: target da raggiungere, **servizi indesiderati attivati**.
+- Le **scadenze** delle offerte che nessuno ti ricorda.
+
 ## 6. Burocrazia e "pratiche"
 - Volture, subentri, allacci, SPID, cambi intestatario: moduli, codici, attese, call center che rimbalzano.
 - I figli che devono "sistemare le cose dei genitori" (recensione: "per me e per mia madre").
