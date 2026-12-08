@@ -142,16 +142,43 @@ def tts_gemini(chunks, vdir, a, prof, tmp):
     f = os.path.join(tmp, "s000.wav")
     if raw[:4] == b"RIFF":  # alcuni modelli rispondono gia' in WAV
         open(f, "wb").write(raw)
-        return [f]
+        return [trim_style(f, chunks[0], tmp)]
     pcm = os.path.join(tmp, "g.pcm")
     open(pcm, "wb").write(raw)
     rate = 24000
     mt = part.get("mimeType", "")
     if "rate=" in mt:
         rate = int(mt.split("rate=")[1].split(";")[0])
-    f = os.path.join(tmp, "s000.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", pcm, f], check=True)
-    return [f]
+    return [trim_style(f, chunks[0], tmp)]
+
+
+def trim_style(f, first_sentence, tmp):
+    """Gemini a volte LEGGE ad alta voce l'istruzione di stile: taglia tutto prima della prima parola del copione."""
+    try:
+        import re
+        import numpy as np
+        from faster_whisper import WhisperModel
+    except ImportError:
+        print("ATTENZIONE: faster-whisper non installato, controlla a orecchio che l'istruzione non sia letta")
+        return f
+    norm = lambda x: re.sub(r"[^\wàèéìòù]", "", x.lower())
+    target = norm(first_sentence.split()[0])
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ar", "16000", "-ac", "1", "-f", "s16le", "-"],
+                         capture_output=True).stdout
+    audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(
+        audio, language="it", word_timestamps=True)
+    for seg in segs:
+        for w in seg.words:
+            if norm(w.word) == target:
+                if w.start < 0.6:
+                    return f
+                out = os.path.join(tmp, "s000_trim.wav")
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(0, w.start - 0.12):.3f}", "-i", f,
+                                "-af", "afade=t=in:d=0.04", out], check=True)
+                return out
+    return f
 
 
 def dur(f):
@@ -179,7 +206,8 @@ def main():
     a = ap.parse_args()
     sp = os.path.join(a.voice, "settings.json")
     st = json.load(open(sp)) if os.path.exists(sp) else {}
-    for k_arg, k_set in [("exaggeration", "exaggeration"), ("cfg", "cfg"), ("temperature", "temperature")]:
+    for k_arg, k_set in [("exaggeration", "exaggeration"), ("cfg", "cfg"), ("temperature", "temperature"),
+                         ("gemini_voice", "gemini_voice"), ("model", "model"), ("speed", "speed")]:
         if getattr(a, k_arg) is None and k_set in st:
             setattr(a, k_arg, st[k_set])
     if a.t3 == "v3" and st.get("t3"):
@@ -227,7 +255,7 @@ def main():
                 fh.write(f"file '{sil}'\n")
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     af = "loudnorm=I=-16:TP=-1.5:LRA=11"
-    if a.speed and a.engine == "chatterbox":
+    if a.speed and a.engine in ("chatterbox", "gemini"):
         af = f"atempo={a.speed}," + af
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst,
                     "-af", af, "-ar", "44100", a.out], check=True)
@@ -242,7 +270,7 @@ def main():
         else:
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmpc, a.out], check=True); os.remove(tmpc)
     base = os.path.splitext(a.out)[0]
-    if a.speed and a.engine == "chatterbox":
+    if a.speed and a.engine in ("chatterbox", "gemini"):
         words = [{"w": w["w"], "s": round(w["s"] / a.speed, 3), "e": round(w["e"] / a.speed, 3)}
                  for w in words]
     json.dump(words, open(base + ".words.json", "w"), ensure_ascii=False, indent=1)

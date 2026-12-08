@@ -5,12 +5,15 @@ description: Clona la voce dell'utente (timbro, cadenza, tono, pause) partendo d
 
 # Voice Clone
 
-## VOCE UFFICIALE (scelta dall'utente) — usala SEMPRE per ogni voice-over
-`reels/assets/voice/voce_reel/` (campione + `settings.json`: Chatterbox V3, exaggeration 0.55, cfg 0.5, pulizia
-DeepFilterNet in uscita). L'utente l'ha approvata ("bellissima") anche se non è identica alla sua: va usata per
-Reel faceless e avatar finché lui non dice diversamente. È il default di `speak.py` (basta non passare `--voice`):
-`python3 .claude/skills/voice-clone/scripts/speak.py --file copione.txt -o reels/input/voce.wav`
-Riferimento d'ascolto: `voce_reel/esempio_approvato.wav`.
+## VOCE UFFICIALE (scelta dall'utente l'8/12/2026) — usala SEMPRE per ogni voice-over
+**Gemini TTS, voce `Algieba`, modello `gemini-3.8-flash-tts`, velocità 1.13** (`reels/assets/voice/voce_reel/settings.json`).
+È il default di `speak.py` (basta non passare `--voice`/`--engine`):
+`python3 .claude/skills/voice-clone/scripts/speak.py --file copione.txt -o voce.wav`
+- Tutto il copione in UNA richiesta (intonazione coerente, quota del piano gratuito).
+- Gemini a volte legge ad alta voce l'istruzione di stile: `speak.py` la taglia da solo con faster-whisper.
+- Chiave: cloud = segreto di rete `generativelanguage.googleapis.com` (header `x-goog-api-key`); PC = variabile
+  `GEMINI_API_KEY`. Mai scriverla nei file del repo (è pubblico).
+- Campione approvato: `reels/output/voci_gemini/2_Algieba.m4a`. La vecchia voce Chatterbox è stata scartata.
 
 Parla italiano, risposte brevi (l'utente è su Android). **Solo la voce dell'utente** o di persone che hanno dato
 consenso esplicito: mai clonare voci di terzi, VIP o creator.
