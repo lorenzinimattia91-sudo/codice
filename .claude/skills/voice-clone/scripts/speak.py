@@ -138,8 +138,13 @@ def tts_gemini(chunks, vdir, a, prof, tmp):
     if r.status_code != 200:
         raise SystemExit(f"Gemini {r.status_code}: {r.text[:600]}")
     part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+    raw = base64.b64decode(part["data"])
+    f = os.path.join(tmp, "s000.wav")
+    if raw[:4] == b"RIFF":  # alcuni modelli rispondono gia' in WAV
+        open(f, "wb").write(raw)
+        return [f]
     pcm = os.path.join(tmp, "g.pcm")
-    open(pcm, "wb").write(base64.b64decode(part["data"]))
+    open(pcm, "wb").write(raw)
     rate = 24000
     mt = part.get("mimeType", "")
     if "rate=" in mt:
