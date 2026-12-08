@@ -1,5 +1,8 @@
 # Storytelling "come lo intende l'utente" — regola fissa (dicembre 2026)
 
+Per SCRIVERE i copioni del negozio usa la skill `.claude/skills/storytelling-negozio/` (dolori dei clienti,
+recensioni vere, ganci, CTA); questo file è la regia del video.
+
 Vale per TUTTE le linee (faceless, grezzi parlati, avatar) quando l'utente chiede un Reel "storytelling".
 Esempio approvato come modello: `reels/progetti/storia_comparatore/` (copione scritto dall'utente, 7/12/2026).
 
