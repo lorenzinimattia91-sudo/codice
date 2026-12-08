@@ -2,7 +2,7 @@
  {
   "scene": "s01",
   "start": 0.0,
-  "dur": 6.99,
+  "dur": 5.1,
   "righe": [
    "Arriva la busta",
    "nella cassetta.",
@@ -12,8 +12,8 @@
  },
  {
   "scene": "s02",
-  "start": 6.99,
-  "dur": 9.34,
+  "start": 5.1,
+  "dur": 6.64,
   "righe": [
    "Luce: 139 euro.",
    "Gas: 185 euro.",
@@ -26,23 +26,21 @@
  },
  {
   "scene": "s03",
-  "start": 16.33,
-  "dur": 12.72,
+  "start": 11.74,
+  "dur": 7.13,
   "righe": [
    "Hai pensato di cambiare.",
    "Qualche preventivo online…",
    "Poi ti chiamano",
    "i call center.",
-   "Ognuno dice",
-   "una cosa diversa.",
    "Tutti hanno",
    "l'offerta migliore."
   ]
  },
  {
   "scene": "s04",
-  "start": 29.05,
-  "dur": 5.13,
+  "start": 18.87,
+  "dur": 3.73,
   "righe": [
    "Poi quel tuo amico…",
    "truffato",
@@ -51,22 +49,21 @@
  },
  {
   "scene": "s05",
-  "start": 34.18,
-  "dur": 9.95,
+  "start": 22.6,
+  "dur": 6.18,
   "righe": [
    "Entri nel negozio",
    "sotto casa.",
    "Insegna luminosa,",
    "marchio famoso.",
-   "Ma si vede:",
-   "vogliono solo",
+   "Vogliono solo",
    "venderti qualcosa."
   ]
  },
  {
   "scene": "s06",
-  "start": 44.13,
-  "dur": 5.77,
+  "start": 28.78,
+  "dur": 4.12,
   "righe": [
    "Per loro",
    "sei un numero.",
@@ -76,8 +73,8 @@
  },
  {
   "scene": "s07",
-  "start": 49.9,
-  "dur": 2.91,
+  "start": 32.9,
+  "dur": 2.07,
   "righe": [
    "E allora?",
    "Rimandi."
@@ -85,8 +82,8 @@
  },
  {
   "scene": "s08",
-  "start": 52.81,
-  "dur": 12.72,
+  "start": 34.97,
+  "dur": 9.18,
   "righe": [
    "Poi la guerra",
    "in Medio Oriente.",
@@ -100,22 +97,20 @@
  },
  {
   "scene": "s09",
-  "start": 65.53,
-  "dur": 7.83,
+  "start": 44.15,
+  "dur": 4.35,
   "righe": [
    "Oggi",
    "hai l'alternativa.",
    "Un comparatore",
    "fisico.",
-   "Indipendente.",
-   "Davvero",
-   "indipendente."
+   "Davvero indipendente."
   ]
  },
  {
   "scene": "s10",
-  "start": 73.36,
-  "dur": 9.85,
+  "start": 48.5,
+  "dur": 7.13,
   "righe": [
    "Come quelli online,",
    "ma senza call center.",
@@ -127,8 +122,8 @@
  },
  {
   "scene": "s11",
-  "start": 83.21,
-  "dur": 15.18,
+  "start": 55.63,
+  "dur": 10.6,
   "righe": [
    "Non fa gli interessi",
    "della compagnia.",
@@ -143,21 +138,19 @@
  },
  {
   "scene": "s12",
-  "start": 98.39,
-  "dur": 8.94,
+  "start": 66.23,
+  "dur": 4.36,
   "righe": [
    "Su Google:",
    "5 stelle.",
-   "Nessun call center.",
-   "Nessuna chiamata.",
    "Solo fiducia",
    "e rapporto umano."
   ]
  },
  {
   "scene": "s13",
-  "start": 107.33,
-  "dur": 12.66,
+  "start": 70.59,
+  "dur": 9.13,
   "righe": [
    "Questo negozio",
    "esiste.",
