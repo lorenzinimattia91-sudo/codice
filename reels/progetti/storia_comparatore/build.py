@@ -49,7 +49,7 @@ SCENE = [
         [("Termosifoni", "s", None), ("*tre ore* al giorno.", "s", ORANGE)],
         [("La lavatrice", "s", None), ("alle *tre di notte.*", "i", VIOLET)],
         [("Ma le bollette…", "i", None), ("*sempre quelle.*", "b", RED)]]),
-    dict(id="s09", bg="warm", gfx="burst", pages=[
+    dict(id="s09", bg="black", gfx="burst", pages=[
         [("Oggi", "s", None), ("hai *l'alternativa.*", "i", GOLD)],
         [("Un comparatore", "s", None), ("*fisico.*", "b", GOLD), ("Davvero indipendente.", "i", None)]]),
     dict(id="s10", bg="black", gfx="consult", pages=[
@@ -260,17 +260,13 @@ def g_crisis(sid, L, dark):
 
 
 def g_burst(sid, L, dark):
-    rays = "".join(f'<i style="transform:rotate({a}deg)"></i>' for a in range(0, 360, 20))
     h = f'''
   <div class="gfx-free">
-    <div id="{sid}-rays" class="rays">{rays}</div>
-    <svg id="{sid}-shield" class="shield" viewBox="0 0 200 230" width="250" height="288">
+    <svg id="{sid}-shield" class="shield" viewBox="0 0 200 230" width="170" height="196">
       <path d="M100 8l82 30v66c0 58-36 100-82 118C54 204 18 162 18 104V38z" fill="{GOLD}"/>
       <path id="{sid}-chk" d="M60 116l28 28 54-60" fill="none" stroke="#2A1606" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" stroke-dashoffset="140"/></svg>
   </div>'''
-    js = (f'tl.fromTo("#{sid}-rays",{{scale:.2,opacity:0,rotation:0}},{{scale:1,opacity:1,rotation:40,duration:1.2,ease:"power2.out"}},0.05);\n'
-          f'tl.to("#{sid}-rays",{{rotation:120,duration:12,ease:"none"}},1.25);\n'
-          f'tl.fromTo("#{sid}-shield",{{scale:0}},{{scale:1,duration:.6,ease:"back.out(2)"}},0.25);\n'
+    js = (f'tl.fromTo("#{sid}-shield",{{x:-420,opacity:0,rotation:-25}},{{x:0,opacity:1,rotation:0,duration:.55,ease:"power3.out"}},0.2);\n'
           f'tl.fromTo("#{sid}-chk",{{strokeDashoffset:140}},{{strokeDashoffset:0,duration:.45,ease:"power2.out"}},{T(L,5)});\n')
     return h, js
 
@@ -283,12 +279,14 @@ def g_consult(sid, L, dark):
       <svg viewBox="0 0 200 220" width="120" height="132"><circle cx="100" cy="62" r="44" fill="{NEON}"/><path d="M20 215c0-60 36-92 80-92s80 32 80 92z" fill="{NEON}"/></svg>
       <div><b>Il proprietario</b><span>Consulente energia</span><em id="{sid}-chk">✓ non è un venditore</em></div>
     </div>
+    <div id="{sid}-mini" class="minicta">📍 a Livorno, in via Garibaldi</div>
   </div>'''
     js = (f'tl.fromTo("#{sid}-nocall",{{scale:0}},{{scale:1,duration:.45,ease:"back.out(2)"}},{T(L,0,.1)});\n'
           f'tl.fromTo("#{sid}-nocall i",{{scaleX:0}},{{scaleX:1,duration:.3,ease:"power3.out"}},{T(L,1,.3)});\n'
           f'tl.fromTo("#{sid}-nocall",{{x:0}},{{x:-210,scale:.7,opacity:.35,duration:.45,ease:"power3.inOut"}},{T(L,2,-.2)});\n'
           f'tl.fromTo("#{sid}-badge",{{x:300,opacity:0}},{{x:0,opacity:1,duration:.5,ease:"back.out(1.4)"}},{T(L,2)});\n'
-          f'tl.fromTo("#{sid}-chk",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.35}},{T(L,4)});\n')
+          f'tl.fromTo("#{sid}-chk",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.35}},{T(L,4)});\n'
+          f'tl.fromTo("#{sid}-mini",{{opacity:0,y:-20}},{{opacity:.85,y:0,duration:.4,ease:"power2.out"}},{T(L,2,.3)});\n')
     return h, js
 
 
@@ -426,9 +424,10 @@ CSS = f'''
     .drum {{ width:110px; height:110px; border-radius:50%; border:12px solid #9AA4AA; background:radial-gradient(circle at 35% 35%,#7FC3E8,#2E6D8E); border-top-color:#5A6970; }}
     .mini {{ width:200px; height:140px; border-radius:16px; background:#fff; color:{RED}; font:900 50px Inter; display:flex; align-items:center; justify-content:center; }}
     /* burst */
+    .minicta {{ position:absolute; left:50%; top:250px; transform:translateX(-50%); padding:12px 26px; border-radius:40px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#E8E8E8; font:600 30px Inter,sans-serif; white-space:nowrap; }}
     .rays {{ position:absolute; left:{W // 2 - 500}px; top:100px; width:1000px; height:1000px; }}
     .rays i {{ position:absolute; left:490px; top:0; width:20px; height:500px; transform-origin:10px 500px; background:linear-gradient(rgba(255,194,59,0),rgba(255,194,59,.35)); display:block; }}
-    .shield {{ position:absolute; left:{W // 2 - 125}px; top:440px; filter:drop-shadow(0 0 40px rgba(255,194,59,.6)); }}
+    .shield {{ position:absolute; left:{W // 2 - 85}px; top:520px; filter:drop-shadow(0 0 14px rgba(255,194,59,.3)); }}
     /* consult */
     .nocall {{ position:absolute; left:{W // 2 - 130}px; top:420px; width:260px; height:260px; border-radius:50%; background:#1D1F22; display:flex; align-items:center; justify-content:center; }}
     .nocall span {{ font:900 140px Inter; color:#fff; }}
