@@ -167,17 +167,23 @@ def trim_style(f, first_sentence, tmp):
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ar", "16000", "-ac", "1", "-f", "s16le", "-"],
                          capture_output=True).stdout
     audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(
-        audio, language="it", word_timestamps=True)
-    for seg in segs:
-        for w in seg.words:
+    model = WhisperModel("small", device="cpu", compute_type="int8")
+    off = 0.0
+    for _ in range(4):  # whisper a volte si ferma dopo l'istruzione in inglese: riparte da li'
+        segs, _ = model.transcribe(audio[int(off * 16000):], language="it", word_timestamps=True)
+        words = [w for seg in segs for w in seg.words]
+        if not words:
+            break
+        for w in words:
             if norm(w.word) == target:
-                if w.start < 0.6:
+                st = off + w.start
+                if st < 0.6:
                     return f
                 out = os.path.join(tmp, "s000_trim.wav")
-                subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(0, w.start - 0.12):.3f}", "-i", f,
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(0, st - 0.12):.3f}", "-i", f,
                                 "-af", "afade=t=in:d=0.04", out], check=True)
                 return out
+        off += words[-1].end + 0.05
     return f
 
 

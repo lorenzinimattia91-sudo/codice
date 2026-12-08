@@ -695,6 +695,9 @@ def main():
     audio = ""
     if os.path.exists("assets/voce.wav"):
         audio = f'      <audio id="voce" src="assets/voce.wav" data-start="0" data-duration="{total}" data-track-index="3" data-volume="1"></audio>\n'
+    if os.path.exists("assets/voce_cta.wav"):  # la voce legge la CTA finale quando la camera ci arriva
+        cta_at = timing[-1]["start"] + timing[-1]["dur"] - CTA_HOLD - 0.05 + 0.03
+        audio += f'      <audio id="voce-cta" src="assets/voce_cta.wav" data-start="{cta_at:.2f}" data-duration="{total - cta_at:.2f}" data-track-index="6" data-volume="1"></audio>\n'
     if os.path.exists("assets/musica.mp3"):
         audio += f'      <audio id="musica" src="assets/musica.mp3" data-start="0" data-duration="{total}" data-track-index="4" data-volume="0.12" data-fade-out="2"></audio>\n'
     idx = f'''<!doctype html>
