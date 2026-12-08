@@ -86,6 +86,21 @@ Chiedi a Claude: "Rigenera il Reel storia_comparatore con la voce Algieba".
 
 ---
 
+### 7. Reel modello "perfetto" (approvato 8/12/2026)
+
+`reels/progetti/storia_comparatore/` contiene già tutto: voce Algieba, logo, foto del proprietario, recensioni,
+foto del negozio e CTA WhatsApp.
+
+Per rigenerarlo:
+
+```
+cd reels/progetti/storia_comparatore
+python build.py
+node ../../../.claude/skills/hyperframes/scripts/plugin-cli.mjs render -o finale.mp4 -q delivery
+```
+
+Le regole complete per i nuovi Reel sono in `reels/presets/STORYTELLING.md`, sezione "VERSIONE APPROVATA".
+
 ## Contenuto
 
 - `.claude/skills/`: tutte le skill, tra cui hyperframes, reel-editor, voice-clone, avatar-local, ffmpeg-skill, media-use e tts.

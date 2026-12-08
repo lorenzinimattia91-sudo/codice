@@ -65,3 +65,21 @@ Ricavato riguardando i reference faceless fotogramma per fotogramma (4 fps). NON
 - La svolta cambia la luce (raggi caldi, oro): prima rosso (problema), poi verde/oro (soluzione).
 - B-roll reale quando c'è: clip del negozio, insegna, bancone, bollette vere (chiedere all'utente) o scene AI.
 - Durata: quella che serve alla storia; ritmo di lettura ~3,3 parole/s.
+
+## VERSIONE APPROVATA "PERFETTA" (8/12/2026) — modello da replicare
+Video: `reels/output/storia_comparatore/comparatore_finale.mp4` (77 s). Progetto: `reels/progetti/storia_comparatore/`.
+Checklist da rispettare in ogni nuovo Reel storytelling:
+1. **Durata ≤ 85 s**, ritmo rapido (WPS 4.2 senza voce; con voce le righe seguono `voce.words.json`).
+2. **Voce ufficiale Gemini `Algieba`** (velocità 1.13), tutto il copione in UNA richiesta; poi
+   `accorcia_silenzi.py` (pause normali al 60%, quelle di suspense quasi intere).
+3. **Viaggi di camera** tra le scene (verticali + 1 su 3 laterali), lettere ad arco, colonna che scorre,
+   linee tratteggiate grafica → testo, camera che deriva.
+4. **Niente "finale" a metà video**: a metà solo una CTA discreta (pill "📍 a Livorno, in via Garibaldi").
+5. **Logo** piccolo su card bianca in alto (`assets/logo.png`), logo grande solo dove si presenta la soluzione.
+6. **Persona reale**: quando si parla del proprietario → foto dell'utente (`assets/proprietario.jpg`) nel badge.
+7. **Prova sociale VERA**: sotto "5,0 ★★★★★" uno smartphone con lo screen recording delle recensioni reali
+   (`assets/recensioni.mp4`, tagliare parti di altri negozi). Mai recensioni inventate.
+8. **Finale**: foto vera del negozio (`assets/negozio.jpg`) + indirizzo, poi la camera scende sulla **CTA**
+   "Passa a trovarci, oppure manda la bolletta su WhatsApp" + bottone verde WhatsApp **329 418 8563**,
+   letta anche dalla voce (`assets/voce_cta.wav`), ~3,4 s di tenuta.
+9. Musica soft generata (`assets/musica.mp3`, volume 0,12) sotto la voce.
