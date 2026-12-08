@@ -116,6 +116,39 @@ def tts_elevenlabs(chunks, vdir, a, prof, tmp):
     return files
 
 
+GEMINI_STYLE = ("Leggi in italiano come un doppiatore professionista che racconta una storia: voce calda e "
+                "naturale, ritmo scorrevole e coinvolgente, pause brevi sui punti e sui puntini, enfasi sulle "
+                "parole chiave e sui numeri, tono confidenziale in seconda persona. Testo:\n")
+
+
+def tts_gemini(chunks, vdir, a, prof, tmp):
+    """Gemini TTS (Google AI Studio). Chiave iniettata dal proxy (header x-goog-api-key, host
+    generativelanguage.googleapis.com). Un'unica richiesta per tutto il copione: intonazione coerente."""
+    import base64
+    import requests
+    model = a.model or "gemini-2.5-pro-preview-tts"
+    voice = a.gemini_voice or "Charon"
+    text = (a.style or GEMINI_STYLE) + " ".join(chunks)
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    body = {"contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    r = requests.post(url, json=body, headers={"x-goog-api-key": os.environ.get("GEMINI_API_KEY", "proxy-injected")},
+                      timeout=600)
+    if r.status_code != 200:
+        raise SystemExit(f"Gemini {r.status_code}: {r.text[:600]}")
+    part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+    pcm = os.path.join(tmp, "g.pcm")
+    open(pcm, "wb").write(base64.b64decode(part["data"]))
+    rate = 24000
+    mt = part.get("mimeType", "")
+    if "rate=" in mt:
+        rate = int(mt.split("rate=")[1].split(";")[0])
+    f = os.path.join(tmp, "s000.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", pcm, f], check=True)
+    return [f]
+
+
 def dur(f):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                  "-of", "csv=p=0", f], stdout=subprocess.PIPE, text=True).stdout)
@@ -126,7 +159,7 @@ def main():
     ap.add_argument("--voice", default="reels/assets/voice/voce_reel", help="cartella voce (default: voce ufficiale voce_reel)")
     ap.add_argument("--text"); ap.add_argument("--file")
     ap.add_argument("-o", "--out", required=True)
-    ap.add_argument("--engine", default="chatterbox", choices=["chatterbox", "elevenlabs"])
+    ap.add_argument("--engine", default="chatterbox", choices=["chatterbox", "elevenlabs", "gemini"])
     ap.add_argument("--lang", default="it")
     ap.add_argument("--exaggeration", type=float); ap.add_argument("--cfg", type=float)
     ap.add_argument("--speed", type=float, help="velocità finale (0.8-1.2), senza cambiare il tono")
@@ -136,6 +169,8 @@ def main():
     ap.add_argument("--ref", help="campione di riferimento alternativo (wav 8-15 s di parlato pulito)")
     ap.add_argument("--temperature", type=float)
     ap.add_argument("--no-clean", action="store_true")
+    ap.add_argument("--gemini-voice", help="voce Gemini (es. Charon, Orus, Fenrir, Iapetus, Algieba, Sadaltager)")
+    ap.add_argument("--style", help="istruzione di stile per Gemini (tono, ritmo)")
     a = ap.parse_args()
     sp = os.path.join(a.voice, "settings.json")
     st = json.load(open(sp)) if os.path.exists(sp) else {}
@@ -144,7 +179,7 @@ def main():
             setattr(a, k_arg, st[k_set])
     if a.t3 == "v3" and st.get("t3"):
         a.t3 = st["t3"]
-    if a.engine == "chatterbox" and st.get("engine") and "--engine" not in os.sys.argv:
+    if a.engine == "chatterbox" and st.get("engine") and "--engine" not in sys.argv:
         a.engine = st["engine"]
     text = a.text if a.text else open(a.file, encoding="utf-8").read()
     chunks = sentences(text)
@@ -152,8 +187,10 @@ def main():
     pause = a.pause if a.pause is not None else min(prof.get("suggested", {}).get(
         "pause_between_sentences_s", 0.3), 0.3)  # reels want tight pauses
     tmp = tempfile.mkdtemp(prefix="voice_")
-    fn = tts_chatterbox if a.engine == "chatterbox" else tts_elevenlabs
+    fn = {"chatterbox": tts_chatterbox, "elevenlabs": tts_elevenlabs, "gemini": tts_gemini}[a.engine]
     files = fn(chunks, a.voice, a, prof, tmp)
+    if a.engine == "gemini":  # un solo file per tutto il copione
+        chunks = [" ".join(chunks)]
 
     # trim each sentence, then join with natural pauses; keep timing for captions
     trimmed, t, words, srt = [], 0.0, [], []

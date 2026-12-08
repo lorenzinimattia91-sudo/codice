@@ -32,14 +32,13 @@ SCENE = [
     dict(id="s03", bg="teal", gfx="calls", pages=[
         [("Hai pensato di cambiare.", "s", None), ("Qualche *preventivo* online…", "i", ORANGE)],
         [("Poi ti chiamano", "s", None), ("i *call center.*", "s", RED)],
-        [("Ognuno dice", "s", None), ("una cosa diversa.", "i", None)],
         [("Tutti hanno", "s", None), ("*l'offerta migliore.*", "i", ORANGE)]]),
     dict(id="s04", bg="black", gfx="chat", pages=[
         [("Poi quel tuo amico…", "i", None), ("*truffato*", "b", RED), ("da un contratto telefonico.", "s", None)]]),
     dict(id="s05", bg="night", gfx="neon", pages=[
         [("Entri nel negozio", "s", None), ("sotto casa.", "i", None)],
         [("Insegna luminosa,", "s", None), ("*marchio famoso.*", "i", VIOLET)],
-        [("Ma si vede:", "i", None), ("vogliono solo", "s", None), ("*venderti qualcosa.*", "s", RED)]]),
+        [("Vogliono solo", "s", None), ("*venderti qualcosa.*", "s", RED)]]),
     dict(id="s06", bg="white", gfx="target", pages=[
         [("Per loro", "s", None), ("sei *un numero.*", "b", RED)],
         [("Un target", "s", None), ("aziendale.", "i", None)]]),
@@ -52,21 +51,18 @@ SCENE = [
         [("Ma le bollette…", "i", None), ("*sempre quelle.*", "b", RED)]]),
     dict(id="s09", bg="warm", gfx="burst", pages=[
         [("Oggi", "s", None), ("hai *l'alternativa.*", "i", GOLD)],
-        [("Un comparatore", "s", None), ("*fisico.*", "b", GOLD), ("Indipendente.", "i", None)],
-        [("Davvero", "i", None), ("*indipendente.*", "b", GOLD)]]),
+        [("Un comparatore", "s", None), ("*fisico.*", "b", GOLD), ("Davvero indipendente.", "i", None)]]),
     dict(id="s10", bg="black", gfx="consult", pages=[
         [("Come quelli online,", "s", None), ("ma *senza call center.*", "s", GREEN)],
         [("Con un consulente:", "s", None), ("*il proprietario.*", "i", NEON)],
         [("Non un venditore.", "s", None), ("Un *professionista.*", "i", GREEN)]]),
     dict(id="s11", bg="white", gfx="scale", pages=[
-        [("Non fa gli interessi", "s", None), ("della compagnia.", "i", None)],
-        [("Fa i *tuoi.*", "b", GREEN)],
+        [("Non fa gli interessi", "s", None), ("della compagnia.", "i", None), ("Fa i *tuoi.*", "b", GREEN)],
         [("Un cliente contento", "s", None), ("è la sua *pubblicità.*", "i", ORANGE_W)],
         [("Per questo non vende.", "s", None), ("*Consiglia.*", "b", GREEN)],
         [("Anche quando ti dice:", "s", None), ("*«Non cambiare.»*", "i", VIOLET)]]),
     dict(id="s12", bg="black", gfx="stars", pages=[
         [("Su Google:", "s", None), ("*5 stelle.*", "b", GOLD)],
-        [("Nessun call center.", "s", None), ("Nessuna chiamata.", "s", None)],
         [("Solo *fiducia*", "i", GOLD), ("e rapporto umano.", "i", None)]]),
     dict(id="s13", bg="teal", gfx="pin", pages=[
         [("Questo negozio", "s", None), ("*esiste.*", "b", NEON)],
@@ -74,9 +70,9 @@ SCENE = [
         [("Via Garibaldi 86.", "s", None), ("Di fronte a Franza,", "i", None), ("accanto a Credipass.", "i", None)]]),
 ]
 
-WPS = 3.3
-LINE_GAP = 0.15
-PAGE_HOLD = 0.45
+WPS = 4.2
+LINE_GAP = 0.08
+PAGE_HOLD = 0.3
 SIZES = {"s": 76, "i": 90, "b": 132}
 TEXT_CENTER_GFX = 1085
 TEXT_CENTER = 780
@@ -503,7 +499,7 @@ def build_scene(sc, scene_t0, voice, vi):
     first = sc is SCENE[0]
     last = sc is SCENE[-1]
     has_g = bool(sc.get("gfx"))
-    t = 0.0 if first else (0.6 if has_g else 0.3)
+    t = 0.0 if first else (0.45 if has_g else 0.25)
     layout, L = [], []
     y_text0 = (GH + CONN) if has_g else 0
     for p_i, page in enumerate(sc["pages"]):
@@ -521,11 +517,11 @@ def build_scene(sc, scene_t0, voice, vi):
             if voice is not None and vi[0] + n - 1 < len(voice):
                 t = voice[vi[0] + n - 1]["e"] - scene_t0 + LINE_GAP
             else:
-                t += 0.25 + n / WPS + LINE_GAP
+                t += 0.15 + n / WPS + LINE_GAP
             vi[0] += n
         layout.append((rows, t + PAGE_HOLD))
         t = t + PAGE_HOLD + 0.1
-    dur = round(t + 0.05 + (1.8 if last else 0), 2)
+    dur = round(t + 0.05 + (1.3 if last else 0), 2)
     gh, gjs = GFX[sc["gfx"]](sid, L, dark) if has_g else ("", "")
     lines_html, js, li = [], [], 0
     # --- stack: il contenuto si allunga verso il basso e scorre su per tenere al centro l'ultimo arrivato
