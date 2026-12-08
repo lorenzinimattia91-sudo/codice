@@ -512,6 +512,9 @@ def build_scene(sc, scene_t0, voice, vi):
     first = sc is SCENE[0]
     last = sc is SCENE[-1]
     has_g = bool(sc.get("gfx"))
+    idx = SCENE.index(sc)
+    side = sc.get("travel", "x" if idx % 3 == 1 else "y")   # x = panoramica laterale, y = la camera scende
+    prev_side = "y" if first else SCENE[idx - 1].get("travel", "x" if (idx - 1) % 3 == 1 else "y")
     t = 0.0 if first else (0.45 if has_g else 0.25)
     layout, L = [], []
     gh_s = sc.get("gh", GH)
@@ -557,7 +560,7 @@ def build_scene(sc, scene_t0, voice, vi):
             li += 1
             fam = "'Playfair Display Italic', serif" if st == "i" else "Inter, sans-serif"
             weight = {"s": 700, "i": 600, "b": 900}[st]
-            end_at = dur if (last and p_i == len(layout) - 1) else p_end
+            end_at = dur if p_i == len(layout) - 1 else p_end
             lines_html.append(
                 f'  <div id="{lid}" class="clip line" data-start="{ls:.2f}" data-duration="{end_at - ls:.2f}" data-track-index="2" '
                 f'style="top:{yy}px;font-size:{s}px;font-family:{fam};font-weight:{weight};font-style:{"italic" if st == "i" else "normal"};'
@@ -576,13 +579,26 @@ def build_scene(sc, scene_t0, voice, vi):
             else:  # lettere che arrivano ad arco (dal basso a destra, ruotando) come nei reference
                 js.append(f'tl.fromTo("#{lid} .ch",{{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"}},{{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",'
                           f'duration:.34,ease:"back.out(1.6)",stagger:{stg:.3f}}},{ls:.2f});')
-            if not (last and p_i == len(layout) - 1):
-                js.append(f'tl.to("#{lid} .in",{{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"}},{p_end - 0.2:.2f});')
+            if p_i < len(layout) - 1:
+                if side == "x":
+                    js.append(f'tl.to("#{lid} .in",{{opacity:0,x:-420,filter:"blur(12px)",duration:.25,ease:"power2.in"}},{p_end - 0.22:.2f});')
+                else:
+                    js.append(f'tl.to("#{lid} .in",{{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"}},{p_end - 0.2:.2f});')
     gbox = ""
     if has_g:
         gbox = f'''  <div class="gbox" style="height:{gh_s}px"><div class="ginner">{gh}</div></div>
   <svg id="{sid}-conn" class="conn" style="top:{gh_s}px" width="{W}" height="{CONN}" viewBox="0 0 {W} {CONN}"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 {CONN - 20}, 540 {CONN - 4}"
        fill="none" stroke="{"rgba(255,255,255,.6)" if dark else "rgba(0,0,0,.45)"}" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>'''
+    # viaggio di camera: il contenuto della scena precedente esce trascinato, questo arriva dal lato opposto
+    TRV = {"y": ("y", 900), "x": ("x", 1000)}
+    travel_js = ""
+    if not first:
+        ax, d = TRV[prev_side]
+        travel_js += (f'    tl.fromTo("#{sid}-travel",{{{ax}:{d},filter:"blur(10px)"}},{{{ax}:0,filter:"blur(0px)",'
+                      f'duration:.42,ease:"power3.out"}},0);\n')
+    if not last:
+        ax, d = TRV[side]
+        travel_js += (f'    tl.to("#{sid}-travel",{{{ax}:{-d},filter:"blur(10px)",duration:.3,ease:"power3.in"}},{dur - 0.3:.2f});\n')
     src = f'''<template>
   <style>
     #root {{ position:absolute; inset:0; overflow:hidden; background:{ground}; }}
@@ -600,15 +616,16 @@ def build_scene(sc, scene_t0, voice, vi):
   </style>
   <div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}" data-layout-allow-overlap>
   <div id="{sid}-bg"></div><div id="{sid}-blob"></div>
-  <div id="{sid}-cam" class="cam"><div id="{sid}-stack" class="stack">
+  <div id="{sid}-travel" class="cam"><div id="{sid}-cam" class="cam"><div id="{sid}-stack" class="stack">
 {gbox}
 {chr(10).join(lines_html)}
-  </div></div>
+  </div></div></div>
   <div id="{sid}-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
-    tl.fromTo("#{sid}-flash",{{opacity:{0 if first else .7}}},{{opacity:0,duration:.25,ease:"power2.out"}},0);
+    tl.fromTo("#{sid}-flash",{{opacity:{0 if first else .12}}},{{opacity:0,duration:.2,ease:"power2.out"}},0);
+{travel_js}
     tl.fromTo("#{sid}-bg",{{scale:1.08}},{{scale:1,duration:{dur},ease:"none"}},0);
     tl.fromTo("#{sid}-blob",{{x:0,y:0}},{{x:500,y:-300,duration:{dur},ease:"sine.inOut"}},0);
     tl.fromTo("#{sid}-cam",{{scale:1,rotation:{-0.6 if SCENE.index(sc) % 2 else 0.6}}},{{scale:1.05,rotation:0,duration:{dur},ease:"none"}},0);

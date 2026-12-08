@@ -136,7 +136,7 @@
   </style>
   <div id="root" data-composition-id="s05" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div id="s05-bg"></div><div id="s05-blob"></div>
-  <div id="s05-cam" class="cam"><div id="s05-stack" class="stack">
+  <div id="s05-travel" class="cam"><div id="s05-cam" class="cam"><div id="s05-stack" class="stack">
   <div class="gbox" style="height:570px"><div class="ginner">
   <div class="gfx-free">
     <div id="s05-shop" class="shopf">
@@ -151,14 +151,17 @@
   <div id="s05-l1" class="clip line" data-start="1.17" data-duration="0.78" data-track-index="2" style="top:808px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">s</span><span class="ch">o</span><span class="ch">t</span><span class="ch">t</span><span class="ch">o</span></span> <span class="w"><span class="ch">c</span><span class="ch">a</span><span class="ch">s</span><span class="ch">a</span><span class="ch">.</span></span></div></div>
   <div id="s05-l2" class="clip line" data-start="2.05" data-duration="1.80" data-track-index="2" style="top:720px;font-size:74px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">I</span><span class="ch">n</span><span class="ch">s</span><span class="ch">e</span><span class="ch">g</span><span class="ch">n</span><span class="ch">a</span></span> <span class="w"><span class="ch">l</span><span class="ch">u</span><span class="ch">m</span><span class="ch">i</span><span class="ch">n</span><span class="ch">o</span><span class="ch">s</span><span class="ch">a</span><span class="ch">,</span></span></div></div>
   <div id="s05-l3" class="clip line" data-start="2.96" data-duration="0.89" data-track-index="2" style="top:808px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w" style="color:#7B3BEA"><span class="ch">m</span><span class="ch">a</span><span class="ch">r</span><span class="ch">c</span><span class="ch">h</span><span class="ch">i</span><span class="ch">o</span></span> <span class="w" style="color:#7B3BEA"><span class="ch">f</span><span class="ch">a</span><span class="ch">m</span><span class="ch">o</span><span class="ch">s</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
-  <div id="s05-l4" class="clip line" data-start="3.95" data-duration="1.42" data-track-index="2" style="top:720px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">V</span><span class="ch">o</span><span class="ch">g</span><span class="ch">l</span><span class="ch">i</span><span class="ch">o</span><span class="ch">n</span><span class="ch">o</span></span> <span class="w"><span class="ch">s</span><span class="ch">o</span><span class="ch">l</span><span class="ch">o</span></span></div></div>
-  <div id="s05-l5" class="clip line" data-start="4.45" data-duration="0.92" data-track-index="2" style="top:811px;font-size:70px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#E3262F"><span class="ch">v</span><span class="ch">e</span><span class="ch">n</span><span class="ch">d</span><span class="ch">e</span><span class="ch">r</span><span class="ch">t</span><span class="ch">i</span></span> <span class="w" style="color:#E3262F"><span class="ch">q</span><span class="ch">u</span><span class="ch">a</span><span class="ch">l</span><span class="ch">c</span><span class="ch">o</span><span class="ch">s</span><span class="ch">a</span><span class="ch">.</span></span></div></div>
-  </div></div>
+  <div id="s05-l4" class="clip line" data-start="3.95" data-duration="1.57" data-track-index="2" style="top:720px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">V</span><span class="ch">o</span><span class="ch">g</span><span class="ch">l</span><span class="ch">i</span><span class="ch">o</span><span class="ch">n</span><span class="ch">o</span></span> <span class="w"><span class="ch">s</span><span class="ch">o</span><span class="ch">l</span><span class="ch">o</span></span></div></div>
+  <div id="s05-l5" class="clip line" data-start="4.45" data-duration="1.07" data-track-index="2" style="top:811px;font-size:70px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#E3262F"><span class="ch">v</span><span class="ch">e</span><span class="ch">n</span><span class="ch">d</span><span class="ch">e</span><span class="ch">r</span><span class="ch">t</span><span class="ch">i</span></span> <span class="w" style="color:#E3262F"><span class="ch">q</span><span class="ch">u</span><span class="ch">a</span><span class="ch">l</span><span class="ch">c</span><span class="ch">o</span><span class="ch">s</span><span class="ch">a</span><span class="ch">.</span></span></div></div>
+  </div></div></div>
   <div id="s05-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s05-flash",{opacity:0.7},{opacity:0,duration:.25,ease:"power2.out"},0);
+    tl.fromTo("#s05-flash",{opacity:0.12},{opacity:0,duration:.2,ease:"power2.out"},0);
+    tl.fromTo("#s05-travel",{y:900,filter:"blur(10px)"},{y:0,filter:"blur(0px)",duration:.42,ease:"power3.out"},0);
+    tl.to("#s05-travel",{x:-1000,filter:"blur(10px)",duration:.3,ease:"power3.in"},5.22);
+
     tl.fromTo("#s05-bg",{scale:1.08},{scale:1,duration:5.52,ease:"none"},0);
     tl.fromTo("#s05-blob",{x:0,y:0},{x:500,y:-300,duration:5.52,ease:"sine.inOut"},0);
     tl.fromTo("#s05-cam",{scale:1,rotation:0.6},{scale:1.05,rotation:0,duration:5.52,ease:"none"},0);
@@ -171,26 +174,24 @@ tl.fromTo("#s05-stack",{y:440},{y:440,duration:.01},0);
 tl.fromTo("#s05-conn path",{strokeDashoffset:360},{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.10);
 tl.to("#s05-stack",{y:396,duration:.4,ease:"power3.out"},0.40);
 tl.fromTo("#s05-l0 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},0.45);
-tl.to("#s05-l0 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},1.75);
+tl.to("#s05-l0 .in",{opacity:0,x:-420,filter:"blur(12px)",duration:.25,ease:"power2.in"},1.73);
 tl.to("#s05-stack",{y:342,duration:.4,ease:"power3.out"},1.12);
 tl.fromTo("#s05-l1 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},1.17);
-tl.to("#s05-l1 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},1.75);
+tl.to("#s05-l1 .in",{opacity:0,x:-420,filter:"blur(12px)",duration:.25,ease:"power2.in"},1.73);
 tl.set("#s05-conn path",{strokeDashoffset:360},1.69);
 tl.to("#s05-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},1.70);
 tl.to("#s05-stack",{y:396,duration:.4,ease:"power3.out"},2.00);
 tl.fromTo("#s05-l2 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.029},2.05);
-tl.to("#s05-l2 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},3.65);
+tl.to("#s05-l2 .in",{opacity:0,x:-420,filter:"blur(12px)",duration:.25,ease:"power2.in"},3.63);
 tl.to("#s05-stack",{y:342,duration:.4,ease:"power3.out"},2.91);
 tl.fromTo("#s05-l3 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.032},2.96);
-tl.to("#s05-l3 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},3.65);
+tl.to("#s05-l3 .in",{opacity:0,x:-420,filter:"blur(12px)",duration:.25,ease:"power2.in"},3.63);
 tl.set("#s05-conn path",{strokeDashoffset:360},3.59);
 tl.to("#s05-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},3.60);
 tl.to("#s05-stack",{y:394,duration:.4,ease:"power3.out"},3.90);
 tl.fromTo("#s05-l4 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},3.95);
-tl.to("#s05-l4 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},5.17);
 tl.to("#s05-stack",{y:352,duration:.4,ease:"power3.out"},4.40);
 tl.fromTo("#s05-l5 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.027},4.45);
-tl.to("#s05-l5 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},5.17);
     window.__timelines["s05"] = tl;
   </script>
 </template>

@@ -136,7 +136,7 @@
   </style>
   <div id="root" data-composition-id="s12" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div id="s12-bg"></div><div id="s12-blob"></div>
-  <div id="s12-cam" class="cam"><div id="s12-stack" class="stack">
+  <div id="s12-travel" class="cam"><div id="s12-cam" class="cam"><div id="s12-stack" class="stack">
   <div class="gbox" style="height:570px"><div class="ginner">
   <div id="s12-rev" class="gfx rev">
     <div class="rev-h">Recensioni Google</div>
@@ -148,14 +148,17 @@
        fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>
   <div id="s12-l0" class="clip line" data-start="0.45" data-duration="1.36" data-track-index="2" style="top:720px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">S</span><span class="ch">u</span></span> <span class="w"><span class="ch">G</span><span class="ch">o</span><span class="ch">o</span><span class="ch">g</span><span class="ch">l</span><span class="ch">e</span><span class="ch">:</span></span></div></div>
   <div id="s12-l1" class="clip line" data-start="0.41" data-duration="1.40" data-track-index="2" style="top:811px;font-size:129px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">5</span></span> <span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">s</span><span class="ch">t</span><span class="ch">e</span><span class="ch">l</span><span class="ch">l</span><span class="ch">e</span><span class="ch">.</span></span></div></div>
-  <div id="s12-l2" class="clip line" data-start="1.91" data-duration="1.86" data-track-index="2" style="top:720px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">S</span><span class="ch">o</span><span class="ch">l</span><span class="ch">o</span></span> <span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">f</span><span class="ch">i</span><span class="ch">d</span><span class="ch">u</span><span class="ch">c</span><span class="ch">i</span><span class="ch">a</span></span></div></div>
-  <div id="s12-l3" class="clip line" data-start="2.69" data-duration="1.08" data-track-index="2" style="top:828px;font-size:89px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">e</span></span> <span class="w"><span class="ch">r</span><span class="ch">a</span><span class="ch">p</span><span class="ch">p</span><span class="ch">o</span><span class="ch">r</span><span class="ch">t</span><span class="ch">o</span></span> <span class="w"><span class="ch">u</span><span class="ch">m</span><span class="ch">a</span><span class="ch">n</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
-  </div></div>
+  <div id="s12-l2" class="clip line" data-start="1.91" data-duration="2.01" data-track-index="2" style="top:720px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">S</span><span class="ch">o</span><span class="ch">l</span><span class="ch">o</span></span> <span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">f</span><span class="ch">i</span><span class="ch">d</span><span class="ch">u</span><span class="ch">c</span><span class="ch">i</span><span class="ch">a</span></span></div></div>
+  <div id="s12-l3" class="clip line" data-start="2.69" data-duration="1.23" data-track-index="2" style="top:828px;font-size:89px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">e</span></span> <span class="w"><span class="ch">r</span><span class="ch">a</span><span class="ch">p</span><span class="ch">p</span><span class="ch">o</span><span class="ch">r</span><span class="ch">t</span><span class="ch">o</span></span> <span class="w"><span class="ch">u</span><span class="ch">m</span><span class="ch">a</span><span class="ch">n</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
+  </div></div></div>
   <div id="s12-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s12-flash",{opacity:0.7},{opacity:0,duration:.25,ease:"power2.out"},0);
+    tl.fromTo("#s12-flash",{opacity:0.12},{opacity:0,duration:.2,ease:"power2.out"},0);
+    tl.fromTo("#s12-travel",{x:1000,filter:"blur(10px)"},{x:0,filter:"blur(0px)",duration:.42,ease:"power3.out"},0);
+    tl.to("#s12-travel",{y:-900,filter:"blur(10px)",duration:.3,ease:"power3.in"},3.62);
+
     tl.fromTo("#s12-bg",{scale:1.08},{scale:1,duration:3.92,ease:"none"},0);
     tl.fromTo("#s12-blob",{x:0,y:0},{x:500,y:-300,duration:3.92,ease:"sine.inOut"},0);
     tl.fromTo("#s12-cam",{scale:1,rotation:-0.6},{scale:1.05,rotation:0,duration:3.92,ease:"none"},0);
@@ -178,10 +181,8 @@ tl.set("#s12-conn path",{strokeDashoffset:360},1.55);
 tl.to("#s12-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},1.56);
 tl.to("#s12-stack",{y:386,duration:.4,ease:"power3.out"},1.86);
 tl.fromTo("#s12-l2 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},1.91);
-tl.to("#s12-l2 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},3.57);
 tl.to("#s12-stack",{y:333,duration:.4,ease:"power3.out"},2.64);
 tl.fromTo("#s12-l3 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},2.69);
-tl.to("#s12-l3 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},3.57);
     window.__timelines["s12"] = tl;
   </script>
 </template>

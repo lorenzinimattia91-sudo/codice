@@ -136,7 +136,7 @@
   </style>
   <div id="root" data-composition-id="s13" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div id="s13-bg"></div><div id="s13-blob"></div>
-  <div id="s13-cam" class="cam"><div id="s13-stack" class="stack">
+  <div id="s13-travel" class="cam"><div id="s13-cam" class="cam"><div id="s13-stack" class="stack">
   <div class="gbox" style="height:880px"><div class="ginner">
   <div class="gfx-free">
     <div id="s13-shop" class="shop"><img id="s13-shopimg" src="assets/negozio.jpg" alt="Il negozio Risparmia Facile"></div>
@@ -150,12 +150,14 @@
   <div id="s13-l4" class="clip line" data-start="3.33" data-duration="4.91" data-track-index="2" style="top:1030px;font-size:74px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">V</span><span class="ch">i</span><span class="ch">a</span></span> <span class="w"><span class="ch">G</span><span class="ch">a</span><span class="ch">r</span><span class="ch">i</span><span class="ch">b</span><span class="ch">a</span><span class="ch">l</span><span class="ch">d</span><span class="ch">i</span></span> <span class="w"><span class="ch">8</span><span class="ch">6</span><span class="ch">.</span></span></div></div>
   <div id="s13-l5" class="clip line" data-start="4.66" data-duration="3.58" data-track-index="2" style="top:1118px;font-size:80px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">D</span><span class="ch">i</span></span> <span class="w"><span class="ch">f</span><span class="ch">r</span><span class="ch">o</span><span class="ch">n</span><span class="ch">t</span><span class="ch">e</span></span> <span class="w"><span class="ch">a</span></span> <span class="w"><span class="ch">F</span><span class="ch">r</span><span class="ch">a</span><span class="ch">n</span><span class="ch">z</span><span class="ch">a</span><span class="ch">,</span></span></div></div>
   <div id="s13-l6" class="clip line" data-start="5.45" data-duration="2.79" data-track-index="2" style="top:1214px;font-size:76px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">a</span><span class="ch">c</span><span class="ch">c</span><span class="ch">a</span><span class="ch">n</span><span class="ch">t</span><span class="ch">o</span></span> <span class="w"><span class="ch">a</span></span> <span class="w"><span class="ch">C</span><span class="ch">r</span><span class="ch">e</span><span class="ch">d</span><span class="ch">i</span><span class="ch">p</span><span class="ch">a</span><span class="ch">s</span><span class="ch">s</span><span class="ch">.</span></span></div></div>
-  </div></div>
+  </div></div></div>
   <div id="s13-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#s13-flash",{opacity:0.7},{opacity:0,duration:.25,ease:"power2.out"},0);
+    tl.fromTo("#s13-flash",{opacity:0.12},{opacity:0,duration:.2,ease:"power2.out"},0);
+    tl.fromTo("#s13-travel",{y:900,filter:"blur(10px)"},{y:0,filter:"blur(0px)",duration:.42,ease:"power3.out"},0);
+
     tl.fromTo("#s13-bg",{scale:1.08},{scale:1,duration:8.24,ease:"none"},0);
     tl.fromTo("#s13-blob",{x:0,y:0},{x:500,y:-300,duration:8.24,ease:"sine.inOut"},0);
     tl.fromTo("#s13-cam",{scale:1,rotation:0.6},{scale:1.05,rotation:0,duration:8.24,ease:"none"},0);
