@@ -11,14 +11,28 @@ e il progetto modello `reels/progetti/storia_comparatore/`.
 
 ## Da leggere prima di scrivere (sempre)
 1. `references/negozio.md`: chi è il negozio, cosa fa, come parla, dati verificati e NON verificati.
-2. `references/voce-dei-clienti.md`: recensioni Google VERE (18, media 5,0), le parole esatte dei clienti.
+2. `references/voce-dei-clienti.md`: recensioni Google VERE (18 su Google, 17 trascritte; media 5,0), le parole esatte dei clienti.
 3. `references/dolori-consumatori.md`: cosa vive davvero la gente con bollette, fibra, telefonia, Sky e DAZN,
    e quali fatti si possono usare (con la data della fonte).
-4. `references/formule.md`: arco narrativo, ganci, svolte, CTA, frasi vietate.
-5. `reels/presets/STORYTELLING.md`: lo stile del Reel approvato ("perfetto", 8/12/2026).
+4. `references/storie-vere.md`: **casi veri raccontati online**, ognuno col suo dettaglio unico. È la fonte
+   principale dei copioni: si parte da qui.
+5. `references/formule.md`: arco narrativo, ganci, svolte, CTA, frasi vietate.
+6. `reels/presets/STORYTELLING.md`: lo stile del Reel approvato ("perfetto", 8/12/2026).
+
+## Regola dell'ORIGINALITÀ (richiesta esplicita dell'utente)
+Le scene generiche (scatoloni, musichetta del call center, numero sconosciuto, "arriva la busta") le usano tutti:
+da sole NON bastano. Ogni copione deve avere:
+1. **Un caso vero** da `storie-vere.md` (o raccontato da Mattia) come spina dorsale.
+2. **Un dettaglio unico** che nessun altro Reel ha: un oggetto (il cavetto da 30 €, il civico che non c'è),
+   una frase vera sentita al telefono ("la pratica è in lavorazione"), una cifra precisa (9,99 → 29,99).
+3. **Una struttura non scontata**, a scelta: conto alla rovescia (giorno 1, giorno 7…), il punto di vista di
+   un'altra persona (il figlio, la vicina), il suono prima dell'immagine (il palazzo che esulta), la lista
+   (pezzo per pezzo), il finale rovesciato, la frase ripetuta.
+4. **Una frase che resta in testa** (es. "Non chiedevamo la luna.").
+Test: se togli il nome del negozio, la storia deve essere comunque interessante da guardare.
 
 ## Procedimento
-1. **Scegli UN dolore solo** (una scena di vita vera) da `dolori-consumatori.md`. Una storia = un problema.
+1. **Scegli UN caso vero** da `storie-vere.md` e il dolore collegato in `dolori-consumatori.md`. Una storia = un problema.
    Varia i servizi tra un copione e l'altro: luce/gas, fibra, SIM, Sky/DAZN, truffe, burocrazia.
 2. **Scegli l'archetipo** da `formule.md` (es. "la busta", "il trasloco senza internet", "la chiamata delle
    20:30", "la nonna e il venditore alla porta", "la partita che si blocca").
@@ -52,6 +66,7 @@ Salva i copioni in `reels/copioni/AAAA-MM-GG_titolo.md` e mandali all'utente.
 - Italiano parlato, livornese-friendly ma senza dialetto forzato.
 
 ## Checklist finale
+- [ ] Parte da un caso vero e ha un dettaglio unico (oggetto, frase, cifra) e una struttura non scontata.
 - [ ] Un solo dolore, raccontato come scena che lo spettatore riconosce nei primi 3 secondi.
 - [ ] Almeno 2 dettagli concreti (ora, oggetto, cifra, frase sentita al telefono).
 - [ ] Escalation: tentativi falliti che peggiorano, poi la resa.
