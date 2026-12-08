@@ -61,7 +61,7 @@ SCENE = [
         [("Un cliente contento", "s", None), ("è la sua *pubblicità.*", "i", ORANGE_W)],
         [("Per questo non vende.", "s", None), ("*Consiglia.*", "b", GREEN)],
         [("Anche quando ti dice:", "s", None), ("*«Non cambiare.»*", "i", VIOLET)]]),
-    dict(id="s12", bg="black", gfx="stars", pages=[
+    dict(id="s12", bg="black", gfx="stars", gh=920, pages=[
         [("Su Google:", "s", None), ("*5 stelle.*", "b", GOLD)],
         [("Solo *fiducia*", "i", GOLD), ("e rapporto umano.", "i", None)]]),
     dict(id="s13", bg="teal", gfx="shop", gh=880, pages=[
@@ -70,6 +70,13 @@ SCENE = [
         [("Via Garibaldi 86.", "s", None), ("Di fronte a Franza,", "i", None), ("accanto a Credipass.", "i", None)]]),
 ]
 
+CTA_HOLD = 3.4   # secondi di CTA finale (WhatsApp) dopo l'ultima frase
+CTA_H = 330
+WA_ICON = ('<svg viewBox="0 0 64 64" width="62" height="62"><path d="M32 4C16.5 4 4 16.3 4 31.6c0 5.4 1.6 10.5 4.4 14.8L4 60l14-4.3'
+           'c4.1 2.2 8.9 3.5 14 3.5 15.5 0 28-12.3 28-27.6S47.5 4 32 4z" fill="#fff"/><path d="M24.3 18.5c-.6-1.4-1.3-1.4-1.9-1.4h-1.6'
+           'c-.6 0-1.5.2-2.2 1-.8.8-2.9 2.8-2.9 6.9s3 8 3.4 8.6c.4.6 5.8 9.2 14.4 12.6 7.1 2.8 8.6 2.2 10.1 2.1 1.6-.1 5-2 5.7-4 .7-2 .7-3.6.5-4'
+           '-.2-.4-.8-.6-1.6-1-.9-.4-5-2.5-5.8-2.7-.8-.3-1.3-.4-1.9.4-.6.8-2.2 2.7-2.7 3.3-.5.6-1 .6-1.8.2-.9-.4-3.6-1.3-6.8-4.2-2.5-2.2-4.2-5-4.7-5.8'
+           '-.5-.9 0-1.3.4-1.7.4-.4.9-1 1.3-1.5.4-.5.6-.9.9-1.4.3-.6.1-1.1-.1-1.5-.2-.4-1.9-4.6-2.6-6.2z" fill="#25D366"/></svg>')
 WPS = 4.2
 LINE_GAP = 0.08
 PAGE_HOLD = 0.3
@@ -286,7 +293,7 @@ def g_consult(sid, L, dark):
   <div class="gfx-free">
     <div id="{sid}-nocall" class="nocall"><span>☏</span><i></i></div>
     <div id="{sid}-badge" class="badge">
-      <svg viewBox="0 0 200 220" width="120" height="132"><circle cx="100" cy="62" r="44" fill="{NEON}"/><path d="M20 215c0-60 36-92 80-92s80 32 80 92z" fill="{NEON}"/></svg>
+      <img class="ownph" src="assets/proprietario.jpg" alt="Il proprietario">
       <div><b>Il proprietario</b><span>Consulente energia</span><em id="{sid}-chk">✓ non è un venditore</em></div>
     </div>
     <div id="{sid}-mini" class="minicta">📍 a Livorno, in via Garibaldi</div>
@@ -324,10 +331,11 @@ def g_stars(sid, L, dark):
   <div id="{sid}-rev" class="gfx rev">
     <div class="rev-h">Recensioni Google</div>
     <div class="rev-s"><b>5,0</b><div class="stars">{stars}</div></div>
-    <div class="rev-q">Leggi le recensioni dei clienti</div>
-    <div class="rev-q">su Google Maps: Risparmia Facile Livorno</div>
-  </div>'''
+  </div>
+  <div id="{sid}-phone" class="phone"><video id="{sid}-revvid" class="clip" data-start="0.35" data-duration="3.6" data-track-index="3"
+       src="assets/recensioni.mp4" muted playsinline></video></div>'''
     js = f'tl.fromTo("#{sid}-rev",{{y:60,opacity:0}},{{y:0,opacity:1,duration:.5,ease:"power3.out"}},0.05);\n'
+    js += f'tl.fromTo("#{sid}-phone",{{y:500,opacity:0,rotation:8}},{{y:0,opacity:1,rotation:0,duration:.55,ease:"power3.out"}},0.2);\n'
     for i in range(5):
         js += f'tl.fromTo("#{sid}-st{i}",{{scale:0,color:"#444"}},{{scale:1,color:"{GOLD}",duration:.3,ease:"back.out(3)"}},{T(L,1,.05 + i * .12)});\n'
     return h, js
@@ -448,6 +456,7 @@ CSS = f'''
     .nocall i {{ position:absolute; left:20px; top:122px; width:220px; height:16px; border-radius:8px; background:{RED}; transform:rotate(-40deg); display:block; }}
     .badge {{ position:absolute; left:300px; top:420px; width:700px; height:270px; border-radius:30px; background:#121A14; border:3px solid {NEON};
               box-shadow:0 0 40px rgba(57,255,20,.25); display:flex; align-items:center; gap:30px; padding:0 36px; color:#fff; }}
+    .ownph {{ width:170px; height:170px; border-radius:50%; object-fit:cover; border:4px solid {NEON}; flex:none; }}
     .badge b {{ display:block; font:900 46px Inter; }} .badge span {{ display:block; font:700 30px Inter; opacity:.7; }}
     .badge em {{ display:block; font:800 30px Inter; color:{NEON}; font-style:normal; margin-top:12px; }}
     /* scale */
@@ -461,7 +470,15 @@ CSS = f'''
     .heart {{ position:absolute; left:800px; top:330px; font:900 110px Inter; color:{RED}; }}
     .say {{ position:absolute; left:120px; top:640px; background:#fff; color:{VIOLET}; font:italic 700 40px 'Playfair Display Italic',serif; padding:22px 32px; border-radius:30px 30px 30px 6px; box-shadow:0 20px 50px rgba(0,0,0,.15); }}
     /* stars */
-    .rev {{ background:#fff; color:#111; }}
+    .rev {{ background:#fff; color:#111; padding:26px 40px; }}
+    .cta {{ position:absolute; left:0; width:{W}px; text-align:center; color:#fff; font-family:Inter,sans-serif; }}
+    .cta-t {{ font:900 76px Inter; letter-spacing:-.03em; }}
+    .cta-o {{ font:italic 600 44px 'Playfair Display Italic',serif; margin-top:10px; opacity:.95; }}
+    .wa {{ display:inline-flex; align-items:center; gap:20px; margin-top:34px; padding:22px 44px 22px 30px; border-radius:70px; background:#25D366;
+           box-shadow:0 14px 40px rgba(37,211,102,.45); font:900 62px Inter; letter-spacing:-.01em; color:#fff; }}
+    .phone {{ position:absolute; left:{W // 2 - 160}px; top:600px; width:320px; height:620px; border-radius:46px; border:12px solid #0E0E10;
+              background:#fff; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 0 2px #333; }}
+    .phone video {{ width:100%; height:100%; object-fit:cover; object-position:50% 0; display:block; }}
     .rev-h {{ font:800 30px Inter; color:#555; }} .rev-s {{ display:flex; align-items:center; gap:24px; margin:14px 0 18px; }}
     .rev-s b {{ font:900 96px Inter; letter-spacing:-.04em; }} .stars i {{ font-style:normal; font-size:66px; color:#444; display:inline-block; }}
     .rev-q {{ font:italic 600 30px 'Playfair Display Italic',serif; color:#333; margin-top:14px; line-height:1.25; }}
@@ -538,7 +555,8 @@ def build_scene(sc, scene_t0, voice, vi):
             vi[0] += n
         layout.append((rows, t + PAGE_HOLD))
         t = t + PAGE_HOLD + 0.1
-    dur = round(t + 0.05 + (1.3 if last else 0), 2)
+    cta_t = t
+    dur = round(t + 0.05 + (CTA_HOLD if last else 0), 2)
     gh, gjs = GFX[sc["gfx"]](sid, L, dark) if has_g else ("", "")
     lines_html, js, li = [], [], 0
     # --- stack: il contenuto si allunga verso il basso e scorre su per tenere al centro l'ultimo arrivato
@@ -584,6 +602,19 @@ def build_scene(sc, scene_t0, voice, vi):
                     js.append(f'tl.to("#{lid} .in",{{opacity:0,x:-420,filter:"blur(12px)",duration:.25,ease:"power2.in"}},{p_end - 0.22:.2f});')
                 else:
                     js.append(f'tl.to("#{lid} .in",{{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"}},{p_end - 0.2:.2f});')
+    if last:  # CTA finale: la camera scende sotto l'indirizzo
+        rows_last = layout[-1][0]
+        y_cta = rows_last[-1][5] + rows_last[-1][6] + 50
+        lines_html.append(f'''  <div id="{sid}-cta" class="cta" style="top:{y_cta}px">
+    <div class="cta-t">Passa a trovarci</div>
+    <div class="cta-o">oppure manda la bolletta su WhatsApp</div>
+    <div id="{sid}-wa" class="wa">{WA_ICON}<span>329 418 8563</span></div>
+  </div>''')
+        content = base_h + sum(r[6] for r in rows_last) + 50 + CTA_H
+        js.append(f'tl.to("#{sid}-stack",{{y:{stack_y(content)},duration:.6,ease:"power3.inOut"}},{cta_t:.2f});')
+        js.append(f'tl.fromTo("#{sid}-cta",{{opacity:0,y:80}},{{opacity:1,y:0,duration:.5,ease:"power3.out"}},{cta_t + .25:.2f});')
+        js.append(f'tl.fromTo("#{sid}-wa",{{scale:.6,opacity:0}},{{scale:1,opacity:1,duration:.45,ease:"back.out(2.2)"}},{cta_t + .6:.2f});')
+        js.append(f'tl.to("#{sid}-wa",{{scale:1.06,duration:.35,ease:"sine.inOut",yoyo:true,repeat:3}},{cta_t + 1.2:.2f});')
     gbox = ""
     if has_g:
         gbox = f'''  <div class="gbox" style="height:{gh_s}px"><div class="ginner">{gh}</div></div>
@@ -656,7 +687,7 @@ def main():
     # logo piccolo e discreto in alto (non nelle scene con ticker, logo grande o foto del negozio)
     st = {x["scene"]: (x["start"], x["start"] + x["dur"]) for x in timing}
     wm_html, wm_js = [], []
-    for k, (a, b) in enumerate([(st["s02"][0], st["s07"][1]), (st["s10"][0], st["s12"][1])]):
+    for k, (a, b) in enumerate([(st["s02"][0], st["s07"][1]), (st["s10"][0], st["s11"][1])]):
         wm_html.append(f'      <div id="wm{k}" class="clip wm" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="5">'
                        f'<img src="assets/logo.png" alt="Risparmia Facile"></div>')
         wm_js.append(f'tl.fromTo("#wm{k}",{{opacity:0,y:-20}},{{opacity:.92,y:0,duration:.5,ease:"power2.out"}},{a + .3:.2f});')

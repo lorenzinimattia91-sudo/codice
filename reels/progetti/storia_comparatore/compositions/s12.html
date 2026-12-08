@@ -108,6 +108,7 @@
     .nocall i { position:absolute; left:20px; top:122px; width:220px; height:16px; border-radius:8px; background:#E3262F; transform:rotate(-40deg); display:block; }
     .badge { position:absolute; left:300px; top:420px; width:700px; height:270px; border-radius:30px; background:#121A14; border:3px solid #39FF14;
               box-shadow:0 0 40px rgba(57,255,20,.25); display:flex; align-items:center; gap:30px; padding:0 36px; color:#fff; }
+    .ownph { width:170px; height:170px; border-radius:50%; object-fit:cover; border:4px solid #39FF14; flex:none; }
     .badge b { display:block; font:900 46px Inter; } .badge span { display:block; font:700 30px Inter; opacity:.7; }
     .badge em { display:block; font:800 30px Inter; color:#39FF14; font-style:normal; margin-top:12px; }
     /* scale */
@@ -121,7 +122,15 @@
     .heart { position:absolute; left:800px; top:330px; font:900 110px Inter; color:#E3262F; }
     .say { position:absolute; left:120px; top:640px; background:#fff; color:#7B3BEA; font:italic 700 40px 'Playfair Display Italic',serif; padding:22px 32px; border-radius:30px 30px 30px 6px; box-shadow:0 20px 50px rgba(0,0,0,.15); }
     /* stars */
-    .rev { background:#fff; color:#111; }
+    .rev { background:#fff; color:#111; padding:26px 40px; }
+    .cta { position:absolute; left:0; width:1080px; text-align:center; color:#fff; font-family:Inter,sans-serif; }
+    .cta-t { font:900 76px Inter; letter-spacing:-.03em; }
+    .cta-o { font:italic 600 44px 'Playfair Display Italic',serif; margin-top:10px; opacity:.95; }
+    .wa { display:inline-flex; align-items:center; gap:20px; margin-top:34px; padding:22px 44px 22px 30px; border-radius:70px; background:#25D366;
+           box-shadow:0 14px 40px rgba(37,211,102,.45); font:900 62px Inter; letter-spacing:-.01em; color:#fff; }
+    .phone { position:absolute; left:380px; top:600px; width:320px; height:620px; border-radius:46px; border:12px solid #0E0E10;
+              background:#fff; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 0 2px #333; }
+    .phone video { width:100%; height:100%; object-fit:cover; object-position:50% 0; display:block; }
     .rev-h { font:800 30px Inter; color:#555; } .rev-s { display:flex; align-items:center; gap:24px; margin:14px 0 18px; }
     .rev-s b { font:900 96px Inter; letter-spacing:-.04em; } .stars i { font-style:normal; font-size:66px; color:#444; display:inline-block; }
     .rev-q { font:italic 600 30px 'Playfair Display Italic',serif; color:#333; margin-top:14px; line-height:1.25; }
@@ -137,19 +146,19 @@
   <div id="root" data-composition-id="s12" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div id="s12-bg"></div><div id="s12-blob"></div>
   <div id="s12-travel" class="cam"><div id="s12-cam" class="cam"><div id="s12-stack" class="stack">
-  <div class="gbox" style="height:570px"><div class="ginner">
+  <div class="gbox" style="height:920px"><div class="ginner">
   <div id="s12-rev" class="gfx rev">
     <div class="rev-h">Recensioni Google</div>
     <div class="rev-s"><b>5,0</b><div class="stars"><i id="s12-st0">★</i><i id="s12-st1">★</i><i id="s12-st2">★</i><i id="s12-st3">★</i><i id="s12-st4">★</i></div></div>
-    <div class="rev-q">Leggi le recensioni dei clienti</div>
-    <div class="rev-q">su Google Maps: Risparmia Facile Livorno</div>
-  </div></div></div>
-  <svg id="s12-conn" class="conn" style="top:570px" width="1080" height="150" viewBox="0 0 1080 150"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 130, 540 146"
+  </div>
+  <div id="s12-phone" class="phone"><video id="s12-revvid" class="clip" data-start="0.35" data-duration="3.6" data-track-index="3"
+       src="assets/recensioni.mp4" muted playsinline></video></div></div></div>
+  <svg id="s12-conn" class="conn" style="top:920px" width="1080" height="150" viewBox="0 0 1080 150"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 130, 540 146"
        fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>
-  <div id="s12-l0" class="clip line" data-start="0.45" data-duration="1.36" data-track-index="2" style="top:720px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">S</span><span class="ch">u</span></span> <span class="w"><span class="ch">G</span><span class="ch">o</span><span class="ch">o</span><span class="ch">g</span><span class="ch">l</span><span class="ch">e</span><span class="ch">:</span></span></div></div>
-  <div id="s12-l1" class="clip line" data-start="0.41" data-duration="1.40" data-track-index="2" style="top:811px;font-size:129px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">5</span></span> <span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">s</span><span class="ch">t</span><span class="ch">e</span><span class="ch">l</span><span class="ch">l</span><span class="ch">e</span><span class="ch">.</span></span></div></div>
-  <div id="s12-l2" class="clip line" data-start="1.91" data-duration="2.01" data-track-index="2" style="top:720px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">S</span><span class="ch">o</span><span class="ch">l</span><span class="ch">o</span></span> <span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">f</span><span class="ch">i</span><span class="ch">d</span><span class="ch">u</span><span class="ch">c</span><span class="ch">i</span><span class="ch">a</span></span></div></div>
-  <div id="s12-l3" class="clip line" data-start="2.69" data-duration="1.23" data-track-index="2" style="top:828px;font-size:89px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">e</span></span> <span class="w"><span class="ch">r</span><span class="ch">a</span><span class="ch">p</span><span class="ch">p</span><span class="ch">o</span><span class="ch">r</span><span class="ch">t</span><span class="ch">o</span></span> <span class="w"><span class="ch">u</span><span class="ch">m</span><span class="ch">a</span><span class="ch">n</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
+  <div id="s12-l0" class="clip line" data-start="0.45" data-duration="1.36" data-track-index="2" style="top:1070px;font-size:76px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">S</span><span class="ch">u</span></span> <span class="w"><span class="ch">G</span><span class="ch">o</span><span class="ch">o</span><span class="ch">g</span><span class="ch">l</span><span class="ch">e</span><span class="ch">:</span></span></div></div>
+  <div id="s12-l1" class="clip line" data-start="0.41" data-duration="1.40" data-track-index="2" style="top:1161px;font-size:129px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#FFFFFF"><div class="in"><span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">5</span></span> <span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">s</span><span class="ch">t</span><span class="ch">e</span><span class="ch">l</span><span class="ch">l</span><span class="ch">e</span><span class="ch">.</span></span></div></div>
+  <div id="s12-l2" class="clip line" data-start="1.91" data-duration="2.01" data-track-index="2" style="top:1070px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">S</span><span class="ch">o</span><span class="ch">l</span><span class="ch">o</span></span> <span class="w" style="color:#FFC23B;text-shadow:0 0 26px rgba(255,194,59,.6)"><span class="ch">f</span><span class="ch">i</span><span class="ch">d</span><span class="ch">u</span><span class="ch">c</span><span class="ch">i</span><span class="ch">a</span></span></div></div>
+  <div id="s12-l3" class="clip line" data-start="2.69" data-duration="1.23" data-track-index="2" style="top:1178px;font-size:89px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#FFFFFF"><div class="in"><span class="w"><span class="ch">e</span></span> <span class="w"><span class="ch">r</span><span class="ch">a</span><span class="ch">p</span><span class="ch">p</span><span class="ch">o</span><span class="ch">r</span><span class="ch">t</span><span class="ch">o</span></span> <span class="w"><span class="ch">u</span><span class="ch">m</span><span class="ch">a</span><span class="ch">n</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
   </div></div></div>
   <div id="s12-flash"></div>
   </div>
@@ -163,25 +172,26 @@
     tl.fromTo("#s12-blob",{x:0,y:0},{x:500,y:-300,duration:3.92,ease:"sine.inOut"},0);
     tl.fromTo("#s12-cam",{scale:1,rotation:-0.6},{scale:1.05,rotation:0,duration:3.92,ease:"none"},0);
 tl.fromTo("#s12-rev",{y:60,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out"},0.05);
+tl.fromTo("#s12-phone",{y:500,opacity:0,rotation:8},{y:0,opacity:1,rotation:0,duration:.55,ease:"power3.out"},0.2);
 tl.fromTo("#s12-st0",{scale:0,color:"#444"},{scale:1,color:"#FFC23B",duration:.3,ease:"back.out(3)"},0.46);
 tl.fromTo("#s12-st1",{scale:0,color:"#444"},{scale:1,color:"#FFC23B",duration:.3,ease:"back.out(3)"},0.58);
 tl.fromTo("#s12-st2",{scale:0,color:"#444"},{scale:1,color:"#FFC23B",duration:.3,ease:"back.out(3)"},0.7);
 tl.fromTo("#s12-st3",{scale:0,color:"#444"},{scale:1,color:"#FFC23B",duration:.3,ease:"back.out(3)"},0.82);
 tl.fromTo("#s12-st4",{scale:0,color:"#444"},{scale:1,color:"#FFC23B",duration:.3,ease:"back.out(3)"},0.94);
 
-tl.fromTo("#s12-stack",{y:440},{y:440,duration:.01},0);
+tl.fromTo("#s12-stack",{y:265},{y:265,duration:.01},0);
 tl.fromTo("#s12-conn path",{strokeDashoffset:360},{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.10);
-tl.to("#s12-stack",{y:394,duration:.4,ease:"power3.out"},0.40);
+tl.to("#s12-stack",{y:220,duration:.4,ease:"power3.out"},0.40);
 tl.fromTo("#s12-l0 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},0.45);
 tl.to("#s12-l0 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},1.61);
-tl.to("#s12-stack",{y:322,duration:.4,ease:"power3.out"},0.36);
+tl.to("#s12-stack",{y:148,duration:.4,ease:"power3.out"},0.36);
 tl.fromTo("#s12-l1 .ch",{opacity:0,scale:2.2,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(0px)",duration:.2,ease:"power4.in",stagger:.03},0.41);
 tl.to("#s12-l1 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},1.61);
 tl.set("#s12-conn path",{strokeDashoffset:360},1.55);
 tl.to("#s12-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},1.56);
-tl.to("#s12-stack",{y:386,duration:.4,ease:"power3.out"},1.86);
+tl.to("#s12-stack",{y:211,duration:.4,ease:"power3.out"},1.86);
 tl.fromTo("#s12-l2 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},1.91);
-tl.to("#s12-stack",{y:333,duration:.4,ease:"power3.out"},2.64);
+tl.to("#s12-stack",{y:158,duration:.4,ease:"power3.out"},2.64);
 tl.fromTo("#s12-l3 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},2.69);
     window.__timelines["s12"] = tl;
   </script>
