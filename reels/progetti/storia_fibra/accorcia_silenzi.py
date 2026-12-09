@@ -3,8 +3,9 @@ Ogni pausa > MIN_GAP s scende al 60% della sua durata (mai sotto KEEP_MIN s).
 Le pause di SUSPENSE (dopo "…", "?" o prima delle parole di svolta) restano quasi intere (SUSP_RATIO)."""
 import numpy as np, subprocess, json, re, difflib
 from faster_whisper import WhisperModel
-SRC, MIN_GAP, RATIO, KEEP_MIN, SR = "assets/voce_lunga.wav", 0.25, 0.6, 0.26, 48000
-SUSP_RATIO = 0.9
+SRC, MIN_GAP, RATIO, KEEP_MIN, SR = "assets/voce_lunga.wav", 0.25, 0.5, 0.22, 48000
+SUSP_RATIO = 0.85
+MAX_KEEP, MAX_SUSP = 0.45, 0.75  # tetto: nessuna pausa oltre questi secondi (regola: niente silenzi lunghi)
 SVOLTA = {"oggi", "questo", "poi", "ma", "quindi", "giorno"}  # pausa prima di queste parole = suspense
 nm = lambda s: re.sub(r"[^\wàèéìòù]", "", s.lower())
 S = open("copione_voce.txt").read().split()
@@ -58,7 +59,7 @@ while i < n:
         d = (j - i) * 0.01
         if d > MIN_GAP and i > 0 and j < n:
             mid = (i + j) / 2 * 0.01
-            keep = d * SUSP_RATIO if suspense(mid) else max(KEEP_MIN, d * RATIO)
+            keep = min(MAX_SUSP, d * SUSP_RATIO) if suspense(mid) else min(MAX_KEEP, max(KEEP_MIN, d * RATIO))
             cuts.append((mid - (d - keep) / 2, mid + (d - keep) / 2))
         i = j
     else:
