@@ -118,7 +118,9 @@ def tts_elevenlabs(chunks, vdir, a, prof, tmp):
 
 # Nota: un'istruzione lunga in italiano viene LETTA ad alta voce. Usare una frase breve in inglese
 # che finisce con ":" (formato consigliato da Google), poi il testo.
-GEMINI_STYLE = "Say in Italian, like a warm professional voice actor telling a true story, brisk pace:\n"
+GEMINI_STYLE = ("Sei un narratore italiano madrelingua, pronuncia italiana perfetta, nessun accento straniero. "
+                "Racconta come un doppiatore che narra una storia vera a un amico: voce calda, umana, naturale, espressiva, "
+                "intonazione narrativa, pause brevi sui puntini, enfasi sulle parole forti. Testo:\n")
 
 
 def tts_gemini(chunks, vdir, a, prof, tmp):

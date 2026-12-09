@@ -24,6 +24,23 @@ Applica SEMPRE anche la skill **`reel-virali`** (gancio a tre livelli, "ma/quind
 motivo per condividere, formato con la faccia o senza faccia). Per ogni copione indica il formato: **SENZA FACCIA**
 (voce Algieba + grafiche) oppure **CON LA FACCIA** (Mattia in camera).
 
+## SEQUENZA OBBLIGATORIA DI LAVORO (3 approvazioni, richiesta dell'utente 9/12/2026)
+1. **Copione** → scritto per intero IN CHAT → l'utente approva o modifica.
+2. **Voce** → 2-3 campioni (regola voce in `voice-clone`), poi voce completa → l'utente approva o modifica.
+3. **Scene e animazioni** → descrizione in chat scena per scena (cosa si vede, cosa si muove, testo a schermo,
+   durata) → l'utente approva o modifica.
+4. Solo dopo le 3 approvazioni: montaggio, check, render, consegna.
+Non saltare mai un passaggio, neanche per stare nei tempi.
+
+## REGOLE D'ORO (richieste dell'utente 9/12/2026)
+1. **Il testo si approva in CHAT**: il copione completo va mostrato nel messaggio all'utente (non solo come file) e
+   si aspetta l'approvazione o le modifiche PRIMA di generare voce e video.
+2. **Racconto, non lista**: una storia che fa immaginare e immedesimare (luoghi, oggetti, gesti, tempo che passa,
+   un momento di attesa), non una sequenza di frasi-titolo. Durata 50-60 s se serve.
+3. **Anti-IA**: niente frasi fatte da intelligenza artificiale (triadi ritmiche "X. Y. Z.", "non è solo… è…",
+   "immagina…", "in un mondo dove…", slogan vuoti). Italiano parlato, frasi di lunghezza diversa, dettagli
+   specifici e un po' imperfetti come li racconterebbe una persona.
+
 ## Regola dell'ORIGINALITÀ (richiesta esplicita dell'utente)
 Le scene generiche (scatoloni, musichetta del call center, numero sconosciuto, "arriva la busta") le usano tutti:
 da sole NON bastano. Ogni copione deve avere:

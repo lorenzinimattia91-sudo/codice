@@ -8,6 +8,9 @@ description: Montaggio di Reel / TikTok / Shorts verticali 9:16 per l'utente. Us
 Parla con l'utente in **italiano**. L'utente lavora da **telefono Android**: risposte brevi, niente gergo,
 consegna sempre il video finito con `SendUserFile` (status `normal`, display `render`).
 
+## SEQUENZA OBBLIGATORIA (Reel storytelling)
+Copione in chat → approvazione → campioni voce e voce → approvazione → descrizione scene/animazioni in chat → approvazione → montaggio e render. Dettagli in `storytelling-negozio/SKILL.md`.
+
 ## Preset di stile dell'utente (LEGGILI SEMPRE PRIMA DI MONTARE)
 | Tipologia | Quando | File |
 |---|---|---|

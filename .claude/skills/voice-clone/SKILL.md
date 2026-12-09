@@ -5,6 +5,16 @@ description: Clona la voce dell'utente (timbro, cadenza, tono, pause) partendo d
 
 # Voice Clone
 
+## REGOLA OBBLIGATORIA SULLA VOCE (must have, richiesta dell'utente 9/12/2026)
+- La voce deve essere **calda, umana, naturale, espressiva, con intonazione narrativa e italiano perfetto**
+  (nessun accento straniero). Se un campione non è così, si scarta.
+- L'**istruzione di stile per Gemini va SEMPRE scritta in italiano** (un'istruzione in inglese ha prodotto l'accento
+  inglese). Default in `speak.py` → `GEMINI_STYLE`.
+- **Prima di generare la voce di un Reel nuovo: 2-3 campioni brevi** (stesso testo, stili/voci diverse) da far
+  ascoltare all'utente; si genera la voce completa solo con quella scelta.
+- Gemini a volte legge ad alta voce l'istruzione: controllare sempre con la trascrizione e tagliare prima della
+  prima parola del copione (`trim_style`).
+
 ## VOCE UFFICIALE (scelta dall'utente l'8/12/2026) — usala SEMPRE per ogni voice-over
 **Gemini TTS, voce `Algieba`, modello `gemini-3.8-flash-tts`, velocità 1.13** (`reels/assets/voice/voce_reel/settings.json`).
 È il default di `speak.py` (basta non passare `--voice`/`--engine`):

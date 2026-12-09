@@ -1,0 +1,102 @@
+[
+ {
+  "scene": "s01",
+  "start": 0.0,
+  "dur": 3.65,
+  "righe": [
+   "Giorno uno.",
+   "«Entro dieci giorni lavorativi",
+   "avrete internet.»"
+  ]
+ },
+ {
+  "scene": "s02",
+  "start": 3.65,
+  "dur": 2.18,
+  "righe": [
+   "Giorno sette.",
+   "Nessuno chiama."
+  ]
+ },
+ {
+  "scene": "s03",
+  "start": 5.83,
+  "dur": 6.34,
+  "righe": [
+   "Giorno dieci.",
+   "Il tecnico arriva",
+   "dalle otto e mezza alle dieci.",
+   "Alle dieci e un quarto…",
+   "sei ancora alla finestra."
+  ]
+ },
+ {
+  "scene": "s04",
+  "start": 12.17,
+  "dur": 3.86,
+  "righe": [
+   "Quindi lavori",
+   "con l'hotspot del telefono.",
+   "Batteria al",
+   "nove per cento."
+  ]
+ },
+ {
+  "scene": "s05",
+  "start": 16.03,
+  "dur": 4.18,
+  "righe": [
+   "Giorno ventiquattro.",
+   "Il call center:",
+   "«Ci risulta che lei",
+   "non voglia più la fibra.»"
+  ]
+ },
+ {
+  "scene": "s06",
+  "start": 20.21,
+  "dur": 2.74,
+  "righe": [
+   "Ma tu non hai",
+   "cambiato idea.",
+   "Hai solo",
+   "aspettato."
+  ]
+ },
+ {
+  "scene": "s07",
+  "start": 22.95,
+  "dur": 4.84,
+  "righe": [
+   "È una storia vera.",
+   "Lei l'ha scritta così:",
+   "«Non chiedevamo la luna.",
+   "Chiedevamo",
+   "una connessione.»"
+  ]
+ },
+ {
+  "scene": "s08",
+  "start": 27.79,
+  "dur": 4.46,
+  "righe": [
+   "Ma c'è chi la pratica",
+   "la segue per te.",
+   "Dal giorno uno.",
+   "Una persona.",
+   "Non un call center."
+  ]
+ },
+ {
+  "scene": "s09",
+  "start": 32.25,
+  "dur": 8.78,
+  "righe": [
+   "Risparmia Facile.",
+   "Via Garibaldi 86,",
+   "Livorno.",
+   "Mandalo a chi",
+   "sta per traslocare."
+  ]
+ }
+]
