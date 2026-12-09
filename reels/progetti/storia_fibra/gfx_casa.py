@@ -18,10 +18,10 @@ def g_keys(sid, L, dark):
   </div>'''
     js = (f'tl.set("#{sid}-hand",{{opacity:1}},0);\n'
           f'tl.fromTo("#{sid}-keys",{{y:-360,rotation:-40}},{{y:0,rotation:8,duration:.7,ease:"bounce.out"}},0.15);\n'
-          f'tl.to(["#{sid}-hand","#{sid}-keys"],{{opacity:0,y:-60,duration:.3,ease:"power2.in"}},{T(L,1,-.35)});\n'
-          f'tl.fromTo("#{sid}-wall",{{opacity:0}},{{opacity:1,duration:.25}},{T(L,1,-.2)});\n'
-          f'tl.fromTo("#{sid}-roll",{{x:-40}},{{x:560,duration:.9,ease:"power1.inOut"}},{T(L,1)});\n'
-          f'tl.fromTo("#{sid}-paint",{{width:0}},{{width:640,duration:.9,ease:"power1.inOut"}},{T(L,1)});\n'
+          f'tl.to(["#{sid}-hand","#{sid}-keys"],{{opacity:0,y:-60,duration:.3,ease:"power2.in"}},{T(L,2,-.35)});\n'
+          f'tl.fromTo("#{sid}-wall",{{opacity:0}},{{opacity:1,duration:.25}},{T(L,2,-.2)});\n'
+          f'tl.fromTo("#{sid}-roll",{{x:-40}},{{x:560,duration:.9,ease:"power1.inOut"}},{T(L,2)});\n'
+          f'tl.fromTo("#{sid}-paint",{{width:0}},{{width:640,duration:.9,ease:"power1.inOut"}},{T(L,2)});\n'
           f'tl.fromTo("#{sid}-sofa",{{y:-500,opacity:0}},{{y:0,opacity:1,duration:.55,ease:"bounce.out"}},{T(L,3,.1)});\n')
     return h, js
 
@@ -55,10 +55,10 @@ def g_promise(sid, L, dark):
     <div id="{sid}-i1" class="picon" style="left:250px">💻<small>smart working</small></div>
     <div id="{sid}-i2" class="picon" style="left:590px">🔔<small>allarme</small></div>
   </div>'''
-    js = (f'tl.fromTo("#{sid}-p1",{{scale:2.4,opacity:0,rotation:-14}},{{scale:1,opacity:1,rotation:-4,duration:.26,ease:"power4.in"}},{T(L,2,.3)});\n'
-          f'tl.fromTo("#{sid}-p2",{{scale:2.4,opacity:0,rotation:12}},{{scale:1,opacity:1,rotation:3,duration:.26,ease:"power4.in"}},{T(L,3,.2)});\n'
-          f'tl.to(["#{sid}-p1","#{sid}-p2"],{{opacity:0,y:-40,duration:.3}},{T(L,4,-.3)});\n'
-          + _pop(f"#{sid}-i1", T(L, 5)) + _pop(f"#{sid}-i2", T(L, 6)))
+    js = (f'tl.fromTo("#{sid}-p1",{{scale:2.4,opacity:0,rotation:-14}},{{scale:1,opacity:1,rotation:-4,duration:.26,ease:"power4.in"}},{T(L,3,.1)});\n'
+          f'tl.fromTo("#{sid}-p2",{{scale:2.4,opacity:0,rotation:12}},{{scale:1,opacity:1,rotation:3,duration:.26,ease:"power4.in"}},{T(L,4,.1)});\n'
+          f'tl.to(["#{sid}-p1","#{sid}-p2"],{{opacity:0,y:-40,duration:.3}},{T(L,5,-.3)});\n'
+          + _pop(f"#{sid}-i1", T(L, 6)) + _pop(f"#{sid}-i2", T(L, 7)))
     return h, js
 
 
@@ -71,8 +71,8 @@ def g_sign(sid, L, dark):
     <div id="{sid}-tag" class="stag">L'OFFERTA SCADE OGGI</div>
   </div>'''
     js = (_pop(f"#{sid}-doc", 0.1) +
-          f'tl.fromTo("#{sid}-tag",{{scale:0,rotation:-20}},{{scale:1,rotation:-8,duration:.3,ease:"back.out(2.5)"}},{T(L,2)});\n'
-          f'tl.to("#{sid}-tag",{{opacity:.35,duration:.12,yoyo:true,repeat:5}},{T(L,2,.4)});\n'
+          f'tl.fromTo("#{sid}-tag",{{scale:0,rotation:-20}},{{scale:1,rotation:-8,duration:.3,ease:"back.out(2.5)"}},{T(L,3)});\n'
+          f'tl.to("#{sid}-tag",{{opacity:.35,duration:.12,yoyo:true,repeat:5}},{T(L,3,.4)});\n'
           f'tl.to("#{sid}-sig",{{strokeDashoffset:0,duration:.6,ease:"power1.inOut"}},{T(L,4,-.05)});\n')
     return h, js
 
@@ -150,8 +150,8 @@ def g_timer(sid, L, dark):
     js = (_pop(f"#{sid}-ph", 0.1) +
           f'tl.fromTo("#{sid}-ph .t-eq i",{{scaleY:.3}},{{scaleY:1,duration:.25,stagger:.06,yoyo:true,repeat:{int((T(L,6) + 1) / .25)},ease:"sine.inOut"}},0.3);\n' +
           count(T(L, 1), T(L, 2, -.05), 18) +
-          f'tl.fromTo("#{sid}-drop",{{scale:2,opacity:0}},{{scale:1,opacity:1,duration:.22,ease:"power4.in"}},{T(L,2,.35)});\n'
-          f'tl.to("#{sid}-ph",{{keyframes:{{x:[0,-14,12,-8,0]}},duration:.3}},{T(L,2,.4)});\n'
+          f'tl.fromTo("#{sid}-drop",{{scale:2,opacity:0}},{{scale:1,opacity:1,duration:.22,ease:"power4.in"}},{T(L,2,.15)});\n'
+          f'tl.to("#{sid}-ph",{{keyframes:{{x:[0,-14,12,-8,0]}},duration:.3}},{T(L,2,.2)});\n'
           f'tl.to("#{sid}-drop",{{opacity:0,duration:.2}},{T(L,3,-.1)});\n'
           f'tl.set("#{sid}-tm",{{textContent:"00:00"}},{T(L,3)});\n' +
           count(T(L, 4), T(L, 5, -.05), 12) +
@@ -188,7 +188,7 @@ def g_invoice(sid, L, dark):
           f'tl.fromTo("#{sid}-inv",{{y:200,opacity:0}},{{y:0,opacity:1,duration:.45,ease:"power3.out"}},{T(L,0,.7)});\n'
           f'tl.to("#{sid}-env",{{opacity:0,y:200,duration:.3}},{T(L,0,.8)});\n'
           f'tl.fromTo("#{sid}-act",{{backgroundColor:"rgba(227,38,47,0)",scale:1}},{{backgroundColor:"rgba(227,38,47,.15)",scale:1.12,duration:.3,ease:"back.out(2)"}},{T(L,1)});\n'
-          f'tl.fromTo("#{sid}-q",{{scale:0,rotation:-20}},{{scale:1,rotation:8,duration:.35,ease:"back.out(3)"}},{T(L,3,.2)});\n')
+          f'tl.fromTo("#{sid}-q",{{scale:0,rotation:-20}},{{scale:1,rotation:8,duration:.35,ease:"back.out(3)"}},{T(L,4,.1)});\n')
     return h, js
 
 
@@ -238,7 +238,7 @@ def g_where(sid, L, dark):
     </div>
   </div>'''
     js = (f'tl.fromTo("#{sid}-shop",{{scale:1.2,opacity:0}},{{scale:1,opacity:1,duration:.8,ease:"power3.out"}},0.05);\n'
-          + _pop(f"#{sid}-c1", T(L, 2, .2)) + _pop(f"#{sid}-c2", T(L, 5, .2)) + _pop(f"#{sid}-c3", T(L, 9, .1)))
+          + _pop(f"#{sid}-c1", T(L, 2, .2)) + _pop(f"#{sid}-c2", T(L, 6)) + _pop(f"#{sid}-c3", T(L, 9, .1)))
     return h, js
 
 
