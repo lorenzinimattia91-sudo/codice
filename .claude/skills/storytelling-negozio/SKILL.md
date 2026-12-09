@@ -32,6 +32,11 @@ motivo per condividere, formato con la faccia o senza faccia). Per ogni copione 
 4. Solo dopo le 3 approvazioni: montaggio, check, render, consegna.
 Non saltare mai un passaggio, neanche per stare nei tempi.
 
+## APPRENDERE DALLO STILE DI MATTIA (obbligatorio)
+Prima di scrivere leggi `references/stile-mattia.md` (il suo metodo di racconto e il registro delle correzioni).
+Ogni volta che l'utente scrive lui una storia, dà un canovaccio o corregge un copione, **aggiungi subito** in quel
+file cosa ha cambiato e perché, e da lì in avanti scrivi così.
+
 ## REGOLE D'ORO (richieste dell'utente 9/12/2026)
 1. **Il testo si approva in CHAT**: il copione completo va mostrato nel messaggio all'utente (non solo come file) e
    si aspetta l'approvazione o le modifiche PRIMA di generare voce e video.
