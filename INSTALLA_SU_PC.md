@@ -101,9 +101,21 @@ node ../../../.claude/skills/hyperframes/scripts/plugin-cli.mjs render -o finale
 
 Le regole complete per i nuovi Reel sono in `reels/presets/STORYTELLING.md`, sezione "VERSIONE APPROVATA".
 
+### 8. Copioni storytelling (scrittura, prima del video)
+
+Chiedi a Claude: "Scrivimi 3 storytelling per il negozio" oppure "riscrivi questo copione con il metodo virale".
+Claude usa due skill:
+- `storytelling-negozio`: chi è il negozio, recensioni vere, oltre 60 storie vere di consumatori
+  (`references/storie-vere.md`), dolori per luce/gas, fibra, SIM, Sky/DAZN, SPID; regole su cosa non dire.
+- `reel-virali`: come scrivere gancio, sequenza "ma/quindi", rilanci, finale e CTA; formati CON la faccia e SENZA
+  faccia; come leggere le statistiche. Fonti in `references/fonti.md`.
+I copioni vengono salvati in `reels/copioni/` e vanno approvati da Mattia prima di fare il video.
+
 ## Contenuto
 
 - `.claude/skills/`: tutte le skill, tra cui hyperframes, reel-editor, voice-clone, avatar-local, ffmpeg-skill, media-use e tts.
+- `.claude/skills/storytelling-negozio/` e `.claude/skills/reel-virali/`: scrittura dei copioni.
+- `reels/copioni/`: i copioni già scritti, da approvare.
 - `reels/presets/`: lo stile **STORYTELLING** e i preset faceless.
 - `reels/progetti/storia_comparatore/`: il Reel del comparatore. `build.py` contiene scene e grafiche, `voce.words.json` i tempi delle parole.
 - `CLAUDE.md` / `.claude/settings.json`, se presenti: le regole del progetto.
