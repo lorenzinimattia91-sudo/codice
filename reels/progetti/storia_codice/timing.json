@@ -1,0 +1,223 @@
+[
+ {
+  "scene": "s01",
+  "start": 0.0,
+  "dur": 4.93,
+  "L": [
+   0.0,
+   1.0,
+   1.92,
+   3.43
+  ],
+  "righe": [
+   "La domenica a pranzo",
+   "da tua madre.",
+   "Le lasagne, la tovaglia buona,",
+   "la tv accesa sul quiz."
+  ]
+ },
+ {
+  "scene": "s02",
+  "start": 4.93,
+  "dur": 3.72,
+  "L": [
+   5.38,
+   6.25,
+   6.84
+  ],
+  "righe": [
+   "Squilla il telefono di casa.",
+   "Lei risponde",
+   "con la sua solita gentilezza."
+  ]
+ },
+ {
+  "scene": "s03",
+  "start": 8.65,
+  "dur": 7.64,
+  "L": [
+   9.1,
+   10.02,
+   11.38,
+   12.11,
+   13.84,
+   14.44
+  ],
+  "righe": [
+   "«Signora, il suo fornitore",
+   "della luce è fallito.",
+   "Se non passa con noi,",
+   "rischia che le stacchino la corrente.»",
+   "Lei si spaventa.",
+   "E quella voce è così sicura…"
+  ]
+ },
+ {
+  "scene": "s04",
+  "start": 16.29,
+  "dur": 8.78,
+  "L": [
+   16.74,
+   17.56,
+   18.19,
+   20.14,
+   21.03,
+   21.65,
+   23.05
+  ],
+  "righe": [
+   "«Le arriva un codice per messaggio,",
+   "me lo legge?",
+   "Serve solo a bloccarle il prezzo.»",
+   "Lei legge il codice.",
+   "Un minuto.",
+   "Riattacca quasi contenta:",
+   "«Ho sistemato una cosa importante.»"
+  ]
+ },
+ {
+  "scene": "s05",
+  "start": 25.07,
+  "dur": 1.22,
+  "L": [
+   25.32
+  ],
+  "righe": [
+   "Tu non ne sai niente."
+  ]
+ },
+ {
+  "scene": "s06",
+  "start": 26.29,
+  "dur": 8.68,
+  "L": [
+   26.74,
+   26.98,
+   28.07,
+   29.86,
+   30.75,
+   32.33,
+   33.02
+  ],
+  "righe": [
+   "Due mesi dopo,",
+   "sul mobile dell'ingresso,",
+   "sotto le chiavi, c'è una busta.",
+   "La bolletta del gas.",
+   "Di solito sono trentotto euro.",
+   "Questa è di",
+   "474€."
+  ]
+ },
+ {
+  "scene": "s07",
+  "start": 34.97,
+  "dur": 5.24,
+  "L": [
+   35.42,
+   35.96,
+   37.6,
+   38.4,
+   39.0
+  ],
+  "righe": [
+   "Il vecchio fornitore",
+   "non era fallito per niente.",
+   "E con quel codice",
+   "lei ha firmato",
+   "un contratto nuovo."
+  ]
+ },
+ {
+  "scene": "s08",
+  "start": 40.21,
+  "dur": 9.74,
+  "L": [
+   40.66,
+   41.11,
+   42.78,
+   43.22,
+   45.17,
+   46.34,
+   47.98
+  ],
+  "righe": [
+   "Chiami il numero verde.",
+   "Venti minuti di attesa.",
+   "Poi una voce:",
+   "«Risulta confermato con il codice.",
+   "È tutto regolare.»",
+   "Per tornare indietro ci sono le penali.",
+   "E intanto la bolletta va pagata."
+  ]
+ },
+ {
+  "scene": "s09",
+  "start": 49.95,
+  "dur": 6.26,
+  "L": [
+   50.4,
+   50.89,
+   51.83,
+   52.76,
+   53.92,
+   55.08
+  ],
+  "righe": [
+   "Lei abbassa gli occhi:",
+   "«Scusami…",
+   "mi sembrava una persona",
+   "così per bene.»",
+   "Ed è questa la cosa",
+   "che fa più male."
+  ]
+ },
+ {
+  "scene": "s10",
+  "start": 56.21,
+  "dur": 13.98,
+  "L": [
+   56.66,
+   57.28,
+   58.24,
+   59.56,
+   61.05,
+   62.39,
+   64.62,
+   65.74,
+   67.43,
+   69.22
+  ],
+  "righe": [
+   "A Livorno c'è un posto",
+   "dove nessuno ti chiama",
+   "per metterti paura.",
+   "Dove i contratti si firmano seduti,",
+   "guardandosi in faccia,",
+   "dopo averli letti riga per riga.",
+   "Dove se una bolletta non torna",
+   "la porti, la leggete insieme,",
+   "e il titolare si attacca al telefono",
+   "al posto tuo."
+  ]
+ },
+ {
+  "scene": "s11",
+  "start": 70.19,
+  "dur": 9.3,
+  "L": [
+   70.64,
+   71.11,
+   72.43,
+   73.68,
+   74.75
+  ],
+  "righe": [
+   "Risparmia Facile,",
+   "via Garibaldi ottantasei,",
+   "di fronte a Franza.",
+   "Mandalo ai tuoi genitori.",
+   "Prima che squilli il telefono."
+  ]
+ }
+]

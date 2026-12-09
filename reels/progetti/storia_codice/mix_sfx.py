@@ -65,10 +65,27 @@ def pages():
     return norm(x, .7)
 LIBMAP = {"stamp": "impact-bass-1.mp3", "pop": "pop.mp3", "ding": "chime.mp3", "hit": "impact-bass-2.mp3", "click": "click.mp3",
           "error": "error.mp3", "impact": "impact-bass-1.mp3", "impact2": "impact-bass-2.mp3", "ping": "ping.mp3",
-          "whoosh": "whoosh-short.mp3", "riser": "riser.mp3", "chime": "chime.mp3", "dreamup": "sparkle.mp3"}
+          "whoosh": "whoosh-short.mp3", "riser": "riser.mp3", "chime": "chime.mp3", "dreamup": "sparkle.mp3", "notif": "notification.mp3"}
+def clink():
+    x = sil(1.0)
+    for st, f in [(.0, 2600), (.35, 3100), (.7, 2900)]:
+        tt = t_(.25); c = (np.sin(2*np.pi*f*tt) + .5*np.sin(2*np.pi*f*2.7*tt)) * np.exp(-tt*25); i = int(st*SR); x[i:i+len(c)] += c.astype(np.float32)
+    return norm(x, .7)
+def tvbuzz(): return norm(env(bp(noise(1.6), 300, 2500), .2, .5), .4)
+def tics():
+    x = sil(1.2); c = env(bp(noise(.03), 1500, 6000), .001, .02)
+    for k in range(6): i = int(k * .17 * SR); x[i:i+len(c)] += c
+    return norm(x, .7)
+def hangup(): return norm(cat(env(noise(.04), .001, .03), sil(.05), thud()[:int(.25*SR)]), .8)
+def counter(): return tick(10, .08)
+def phonefx(): return norm(env(bp(noise(3.0), 400, 3000) * .3, .3, .6), .3)
+def halfring():
+    tt = t_(.6); b = (np.sin(2*np.pi*1000*tt) + np.sin(2*np.pi*1250*tt)) * (np.sign(np.sin(2*np.pi*20*tt)) * .5 + .5)
+    return norm(env(b.astype(np.float32), .01, .2), .6)
 SYN = {"keys": keys, "roller": roller, "thud": thud, "mall": mall, "tick": tick, "scribble": scribble, "ring": ring, "clock": clock,
        "birds": birds, "van": van, "holdA": lambda: hold(2.4), "holdB": lambda: hold(2.0), "busy": busy, "chirp": chirp,
-       "tear": tear, "pages": pages}
+       "tear": tear, "pages": pages, "clink": clink, "tvbuzz": tvbuzz, "tics": tics, "hangup": hangup,
+       "counter": counter, "phonefx": phonefx, "halfring": halfring, "holdL": lambda: hold(3.0)}
 cache = {}
 for c in cfg["cues"]:
     n = c["n"]

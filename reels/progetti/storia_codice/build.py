@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reel faceless "Dieci giorni lavorativi" (fibra) (preset faceless-ai) -> index.html + compositions/*.html
+"""Reel faceless "Il codice" (luce e gas) (preset faceless-ai) -> index.html + compositions/*.html
 Modifica SCENE e rilancia:  python3 build.py
 Testo: *parola* = parola chiave colorata col colore della riga.
 Stili riga: s = bastoni (Inter 700), i = corsivo con grazie (Playfair Italic), b = bastoni pesante con "slam".
@@ -22,64 +22,54 @@ BG = {
 }
 
 SCENE = [
-    dict(id="s01", bg="white", gfx="keys", pages=[
-        [("La consegna delle chiavi", "s", None), ("*al rogito.*", "i", ORANGE_W)],
-        [("Una bella imbiancata…", "i", None), ("e via col *divano nuovo.*", "s", ORANGE_W)]],
-         sfx=[(0, .2, "keys", .5), (2, 0, "roller", .45), (3, .45, "thud", .6)]),
-    dict(id="s02", bg="night", gfx="dream", pages=[
-        [("Passi dal negozio di telefonia", "s", None), ("del centro commerciale,", "s", None), ("per la *fibra.*", "i", GOLD)],
-        [("E già ti vedi lì,", "i", None), ("su quel divano, con tua moglie,", "s", None)],
-        [("a guardare la vostra", "s", None), ("serie preferita *su Netflix.*", "i", GOLD)]],
-         sfx=[(0, 0, "mall", .35), (3, -.2, "dreamup", .4)]),
-    dict(id="s03", bg="white", gfx="promise", gh=420, pages=[
-        [("Le promesse", "s", None), ("sembrano *certezze.*", "i", ORANGE_W)],
-        [("«Oggi è lunedì.", "i", None), ("Entro due giorni ti chiama il tecnico,", "s", None), ("entro venerdì *hai internet.*»", "s", GREEN)],
-        [("E mica serve solo per le serie:", "i", None), ("c'è lo smart working,", "s", None), ("c'è l'allarme *da configurare.*", "s", ORANGE_W)]],
-         sfx=[(3, .3, "stamp", .55), (4, .3, "stamp", .55), (6, .05, "pop", .4), (7, .05, "pop", .4)]),
-    dict(id="s04", bg="black", gfx="sign", gh=620, pages=[
-        [("Il negoziante ti rassicura.", "s", None), ("E *spinge:*", "b", RED)],
-        [("«Guardi che l'offerta", "i", None), ("*scade oggi.»*", "b", RED), ("*Firmi.*", "b", GOLD)]],
-         sfx=[(3, 0, "tick", .45), (4, 0, "scribble", .6)]),
-    dict(id="s05", bg="teal", gfx="ring", gh=620, pages=[
-        [("Il giorno dopo", "s", None), ("il tecnico *chiama davvero.*", "i", GREEN)],
-        [("Appuntamento", "s", None), ("*sabato mattina.*", "b", ORANGE), ("Fila tutto liscio.", "i", None)]],
-         sfx=[(1, 0, "ring", .7), (4, .3, "ding", .5)]),
-    dict(id="s06", bg="night", gfx="wait", gh=700, pages=[
-        [("Sabato alle otto", "s", None), ("sei già in piedi.", "i", None), ("Il tecnico", "s", None), ("*non arriva.*", "b", RED)]],
-         sfx=[(0, 0, "clock", .5), (0, .1, "birds", .35), (2, -.3, "van", .45), (3, .05, "hit", .7)]),
-    dict(id="s07", bg="night", gfx="timer", gh=580, pages=[
-        [("Chiami il call center.", "s", None), ("Diciotto minuti di *attesa…*", "s", ORANGE), ("e *cade la linea.*", "b", RED)],
-        [("Richiami.", "i", None), ("Altri *dodici minuti.*", "s", ORANGE)],
-        [("Nuovo appuntamento:", "s", None), ("*fra dieci giorni.*", "b", RED)]],
-         sfx=[(1, 0, "holdA", .5), (2, .15, "busy", .6), (4, 0, "holdB", .45)]),
-    dict(id="s08", bg="black", gfx="modem", gh=560, pages=[
-        [("Arriva, monta il modem,", "s", None), ("se ne va.", "i", None)],
-        [("Il giorno dopo", "s", None), ("*non funziona più.*", "b", RED)]],
-         sfx=[(0, .55, "click", .6), (0, .9, "chirp", .35), (3, 0, "error", .55)]),
-    dict(id="s09", bg="white", gfx="invoice", gh=620, pages=[
-        [("Intanto arriva la fattura:", "s", None), ("*quaranta euro*", "b", RED), ("di attivazione.", "s", None)],
-        [("Al negozio", "i", None), ("nessuno te l'aveva *detto.*", "s", RED)]],
-         sfx=[(0, .5, "tear", .55), (1, 0, "impact", .6), (4, .1, "pop", .4)]),
-    dict(id="s10", bg="teal", gfx="again", gh=620, pages=[
-        [("Altri *quindici giorni.*", "s", ORANGE), ("Torna il tecnico.", "i", None), ("*Adesso va.*", "b", GREEN)]],
-         sfx=[(0, .2, "pages", .45), (2, 0, "ping", .45)]),
-    dict(id="s11", bg="black", gfx="contract", gh=560, pages=[
-        [("Poi rileggi il contratto…", "i", None), ("e c'è pure *un vincolo.*", "s", RED), ("*Di quattro anni.*", "b", RED)],
-        [("*Un mese* per avere la linea.", "s", GOLD), ("Ora funziona, d'accordo.", "i", None), ("*Ma* l'amaro in bocca resta.", "s", GOLD)]],
-         sfx=[(0, .3, "whoosh", .45), (2, .05, "impact2", .65)]),
-    dict(id="s12", bg="warm", gfx="where", gh=650, pages=[
-        [("A Livorno c'è un posto", "s", None), ("dove *non ti vendono illusioni.*", "i", GOLD)],
-        [("Dove ti dicono prima", "s", None), ("*quanto paghi*", "b", NEON), ("e per quanto tempo *ti leghi.*", "s", GOLD)],
-        [("Dove confronti più di sei soluzioni,", "s", None), ("di *sei operatori diversi,*", "s", NEON), ("in un unico negozio.", "i", None)],
-        [("E dove, se qualcosa va storto,", "s", None), ("il titolare", "b", GOLD), ("ti segue *fino alla fine.*", "i", NEON)]],
-         sfx=[(0, -2.2, "riser", .5), (2, .25, "pop", .5), (6, .05, "pop", .5), (9, .15, "pop", .5)]),
-    dict(id="s13", bg="teal", gfx="final", gh=590, pages=[
+    dict(id="s01", bg="white", gfx="table", gh=560, pages=[
+        [("La domenica a pranzo", "s", None), ("da *tua madre.*", "i", ORANGE_W)],
+        [("Le lasagne, la tovaglia buona,", "s", None), ("la tv accesa *sul quiz.*", "i", ORANGE_W)]],
+         sfx=[(0, .3, "clink", .4), (3, 0, "tvbuzz", .3)]),
+    dict(id="s02", bg="teal", gfx="phone", gh=520, pages=[
+        [("*Squilla* il telefono di casa.", "s", GOLD), ("Lei risponde", "s", None), ("con la sua solita *gentilezza.*", "i", GOLD)]],
+         sfx=[(0, .1, "ring", .6), (1, 0, "click", .4)]),
+    dict(id="s03", bg="night", gfx="caller", gh=520, pages=[
+        [("«Signora, il suo fornitore", "i", None), ("della luce *è fallito.*", "b", RED)],
+        [("Se non passa con noi,", "s", None), ("rischia che le stacchino *la corrente.*»", "s", RED)],
+        [("Lei *si spaventa.*", "s", RED), ("E quella voce è così sicura…", "i", None)]],
+         sfx=[(0, 0, "phonefx", .35), (1, .25, "stamp", .5), (3, .6, "click", .5), (4, 0, "thud", .4)]),
+    dict(id="s04", bg="night", gfx="otp", gh=510, pages=[
+        [("«Le arriva un codice per messaggio,", "s", None), ("me lo legge?", "i", None), ("Serve solo a *bloccarle il prezzo.»*", "s", GOLD)],
+        [("Lei *legge il codice.*", "s", ORANGE), ("Un minuto.", "i", None), ("Riattacca quasi contenta:", "s", None), ("«Ho sistemato *una cosa importante.»*", "i", GREEN)]],
+         sfx=[(0, .4, "notif", .45), (3, .15, "tics", .45), (5, -.1, "hangup", .5), (6, 0, "ding", .4)]),
+    dict(id="s05", bg="black", pages=[
+        [("Tu *non ne sai niente.*", "b", GOLD)]],
+         sfx=[(0, .6, "thud", .35)]),
+    dict(id="s06", bg="white", gfx="bill2", gh=520, pages=[
+        [("Due mesi dopo,", "s", None), ("sul mobile dell'ingresso,", "s", None), ("sotto le chiavi, *c'è una busta.*", "i", ORANGE_W)],
+        [("La bolletta del gas.", "s", None), ("Di solito sono *trentotto euro.*", "s", GREEN), ("Questa è di", "s", None), ("*474€.*", "b", RED)]],
+         sfx=[(2, .1, "keys", .4), (3, -.2, "tear", .45), (5, 0, "counter", .45), (6, 0, "impact", .6)]),
+    dict(id="s07", bg="black", gfx="newc", gh=530, pages=[
+        [("Il vecchio fornitore", "s", None), ("*non era fallito* per niente.", "s", GOLD)],
+        [("E con quel codice", "i", None), ("lei ha firmato", "s", None), ("*un contratto nuovo.*", "b", RED)]],
+         sfx=[(2, .1, "whoosh", .5), (4, 0, "stamp", .45)]),
+    dict(id="s08", bg="night", gfx="hold", gh=560, pages=[
+        [("Chiami il numero verde.", "s", None), ("*Venti minuti* di attesa.", "s", ORANGE)],
+        [("Poi una voce:", "i", None), ("«Risulta confermato con il codice.", "s", None), ("*È tutto regolare.»*", "b", RED)],
+        [("Per tornare indietro *ci sono le penali.*", "s", RED), ("E intanto la bolletta *va pagata.*", "s", RED)]],
+         sfx=[(1, 0, "holdL", .45), (5, .3, "pop", .4), (6, .3, "pop", .4)]),
+    dict(id="s09", bg="black", gfx="sad", gh=420, pages=[
+        [("Lei abbassa gli occhi:", "s", None), ("«Scusami…", "i", None), ("mi sembrava una persona", "i", None), ("*così per bene.»*", "i", GOLD)],
+        [("Ed è questa la cosa", "s", None), ("*che fa più male.*", "b", GOLD)]],
+         sfx=[]),
+    dict(id="s10", bg="warm", gfx="where2", gh=620, pages=[
+        [("A Livorno c'è un posto", "s", None), ("dove nessuno ti chiama", "s", None), ("per *metterti paura.*", "i", GOLD)],
+        [("Dove i contratti si firmano seduti,", "s", None), ("guardandosi *in faccia,*", "i", NEON), ("dopo averli letti *riga per riga.*", "s", NEON)],
+        [("Dove se una bolletta non torna", "s", None), ("la porti, la leggete insieme,", "i", None), ("e *il titolare* si attacca al telefono", "s", GOLD), ("*al posto tuo.*", "b", NEON)]],
+         sfx=[(0, -2.2, "riser", .5), (1, .2, "pop", .45), (4, .05, "pop", .45), (8, .05, "pop", .45)]),
+    dict(id="s11", bg="teal", gfx="final2", gh=550, pages=[
         [("*Risparmia Facile,*", "b", NEON), ("via Garibaldi ottantasei,", "s", None), ("di fronte a Franza.", "i", None)],
-        [("Mandalo a chi deve mettere", "s", None), ("*internet a casa.*", "b", GOLD)]],
-         sfx=[(0, .1, "chime", .5), (3, .05, "whoosh", .5)]),
+        [("Mandalo *ai tuoi genitori.*", "s", GOLD), ("Prima che squilli *il telefono.*", "i", GOLD)]],
+         sfx=[(0, .1, "chime", .45), (3, .05, "whoosh", .45), (4, .4, "halfring", .4)]),
 ]
 
-CTA_HOLD = 1.3   # secondi di CTA finale (WhatsApp) dopo l'ultima frase
+CTA_HOLD = 3.0   # secondi di CTA finale (WhatsApp) dopo l'ultima frase
 CTA_H = 330
 WA_ICON = ('<svg viewBox="0 0 64 64" width="62" height="62"><path d="M32 4C16.5 4 4 16.3 4 31.6c0 5.4 1.6 10.5 4.4 14.8L4 60l14-4.3'
            'c4.1 2.2 8.9 3.5 14 3.5 15.5 0 28-12.3 28-27.6S47.5 4 32 4z" fill="#fff"/><path d="M24.3 18.5c-.6-1.4-1.3-1.4-1.9-1.4h-1.6'
@@ -495,6 +485,7 @@ def g_pin(sid, L, dark):
 
 
 exec(open("gfx_casa.py").read())
+exec(open("gfx_codice.py").read())
 
 GFX = {"mail": g_mail, "bill": g_bill, "calls": g_calls, "chat": g_chat, "neon": g_neon, "target": g_target,
        "calendar": g_calendar, "crisis": g_crisis, "logo": g_logo, "shop": g_shop, "consult": g_consult, "scale": g_scale,
@@ -878,7 +869,7 @@ def main():
     # logo piccolo e discreto in alto (non nelle scene con ticker, logo grande o foto del negozio)
     st = {x["scene"]: (x["start"], x["start"] + x["dur"]) for x in timing}
     wm_html, wm_js = [], []
-    for k, (a, b) in enumerate([(st["s02"][0], st["s05"][1]), (st["s07"][0], st["s11"][1])]):
+    for k, (a, b) in enumerate([(st["s02"][0], st["s04"][1]), (st["s06"][0], st["s09"][1])]):
         wm_html.append(f'      <div id="wm{k}" class="clip wm" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="5">'
                        f'<img src="assets/logo.png" alt="Risparmia Facile"></div>')
         wm_js.append(f'tl.fromTo("#wm{k}",{{opacity:0,y:-20}},{{opacity:.92,y:0,duration:.5,ease:"power2.out"}},{a + .3:.2f});')
@@ -886,7 +877,7 @@ def main():
     audio = ""
     if os.path.exists("assets/voce.wav"):
         audio = f'      <audio id="voce" src="assets/voce.wav" data-start="0" data-duration="{total}" data-track-index="3" data-volume="1"></audio>\n'
-    json.dump(dict(total=total, cues=sfx_cues, svolta=st["s12"][0]), open("sfx.json", "w"), indent=1)
+    json.dump(dict(total=total, cues=sfx_cues, svolta=st["s10"][0]), open("sfx.json", "w"), indent=1)
     if os.path.exists("assets/sfx.wav"):  # effetti + musica (mixati da mix_sfx.py)
         audio += f'      <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="{total}" data-track-index="4" data-volume="1"></audio>\n'
     if False and os.path.exists("assets/voce_cta.wav"):  # la voce legge la CTA finale quando la camera ci arriva
