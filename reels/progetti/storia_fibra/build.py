@@ -22,39 +22,64 @@ BG = {
 }
 
 SCENE = [
-    dict(id="s01", bg="white", gfx="day", ga=dict(n=1, prev=1, note="Pratica aperta"), pages=[
-        [("Giorno *uno.*", "b", ORANGE_W)],
-        [("«Entro dieci giorni lavorativi", "i", None), ("avrete *internet.*»", "s", GREEN)]]),
-    dict(id="s02", bg="black", gfx="day", ga=dict(n=7, prev=1, note="Chiamate ricevute: 0"), pages=[
-        [("Giorno *sette.*", "b", ORANGE)],
-        [("Nessuno *chiama.*", "i", RED)]]),
-    dict(id="s03", bg="teal", gfx="clock", gh=660, pages=[
-        [("Giorno *dieci.*", "b", ORANGE)],
-        [("Il tecnico arriva", "s", None), ("dalle *otto e mezza alle dieci.*", "s", ORANGE)],
-        [("Alle dieci e un quarto…", "i", None), ("sei ancora *alla finestra.*", "s", ORANGE)]]),
-    dict(id="s04", bg="black", gfx="battery", pages=[
-        [("*Quindi* lavori", "s", ORANGE), ("con l'hotspot del telefono.", "i", None)],
-        [("Batteria al", "s", None), ("*nove per cento.*", "b", RED)]]),
-    dict(id="s05", bg="night", gfx="cc", pages=[
-        [("Giorno *ventiquattro.*", "b", ORANGE), ("Il call center:", "s", None)],
-        [("«Ci risulta che lei", "i", None), ("non voglia *più la fibra.*»", "s", RED)]]),
-    dict(id="s06", bg="black", pages=[
-        [("*Ma* tu non hai", "s", GOLD), ("cambiato idea.", "i", None)],
-        [("Hai solo", "s", None), ("*aspettato.*", "b", GOLD)]]),
-    dict(id="s07", bg="white", gfx="quote", pages=[
-        [("È una *storia vera.*", "s", RED), ("Lei l'ha scritta così:", "i", None)],
-        [("«Non chiedevamo *la luna.*", "i", VIOLET), ("Chiedevamo", "s", None), ("*una connessione.*»", "b", ORANGE_W)]]),
-    dict(id="s08", bg="black", gfx="consult", pages=[
-        [("*Ma* c'è chi la pratica", "s", GOLD), ("la segue *per te.*", "i", GREEN)],
-        [("*Dal giorno uno.*", "b", NEON)],
-        [("Una *persona.*", "i", GREEN), ("Non un call center.", "s", None)]]),
-    dict(id="s09", bg="teal", gfx="shop", gh=880, pages=[
-        [("*Risparmia Facile.*", "b", NEON)],
-        [("Via Garibaldi 86,", "s", None), ("Livorno.", "i", None)],
-        [("Mandalo a chi", "s", None), ("sta per *traslocare.*", "i", GOLD)]]),
+    dict(id="s01", bg="white", gfx="keys", pages=[
+        [("La consegna delle chiavi", "s", None), ("*al rogito.*", "i", ORANGE_W)],
+        [("Una bella imbiancata…", "i", None), ("e via col *divano nuovo.*", "s", ORANGE_W)]],
+         sfx=[(0, .25, "keys", .5), (2, 0, "roller", .45), (3, .35, "thud", .6)]),
+    dict(id="s02", bg="night", gfx="dream", pages=[
+        [("Passi dal negozio di telefonia", "s", None), ("del centro commerciale,", "s", None), ("per la *fibra.*", "i", GOLD)],
+        [("E già ti vedi lì,", "i", None), ("su quel divano, con tua moglie,", "s", None)],
+        [("a guardare la vostra", "s", None), ("serie preferita *su Netflix.*", "i", GOLD)]],
+         sfx=[(0, 0, "mall", .35), (3, -.2, "dreamup", .4)]),
+    dict(id="s03", bg="white", gfx="promise", gh=420, pages=[
+        [("Le promesse", "s", None), ("sembrano *certezze.*", "i", ORANGE_W)],
+        [("«Oggi è lunedì.", "i", None), ("Entro due giorni ti chiama il tecnico,", "s", None), ("entro venerdì *hai internet.*»", "s", GREEN)],
+        [("E mica serve solo per le serie:", "i", None), ("c'è lo smart working,", "s", None), ("c'è l'allarme *da configurare.*", "s", ORANGE_W)]],
+         sfx=[(2, .45, "stamp", .55), (4, .35, "stamp", .55), (5, 0, "pop", .4), (6, 0, "pop", .4)]),
+    dict(id="s04", bg="black", gfx="sign", gh=620, pages=[
+        [("Il negoziante ti rassicura.", "s", None), ("E *spinge:*", "b", RED)],
+        [("«Guardi che l'offerta", "i", None), ("*scade oggi.»*", "b", RED), ("*Firmi.*", "b", GOLD)]],
+         sfx=[(2, 0, "tick", .45), (4, 0, "scribble", .6)]),
+    dict(id="s05", bg="teal", gfx="ring", gh=620, pages=[
+        [("Il giorno dopo", "s", None), ("il tecnico *chiama davvero.*", "i", GREEN)],
+        [("Appuntamento", "s", None), ("*sabato mattina.*", "b", ORANGE), ("Fila tutto liscio.", "i", None)]],
+         sfx=[(1, -.6, "ring", .7), (4, 0, "ding", .5)]),
+    dict(id="s06", bg="night", gfx="wait", gh=700, pages=[
+        [("Sabato alle otto", "s", None), ("sei già in piedi.", "i", None), ("Il tecnico", "s", None), ("*non arriva.*", "b", RED)]],
+         sfx=[(0, 0, "clock", .5), (0, .1, "birds", .35), (2, -.3, "van", .45), (3, .05, "hit", .7)]),
+    dict(id="s07", bg="night", gfx="timer", gh=580, pages=[
+        [("Chiami il call center.", "s", None), ("Diciotto minuti di *attesa…*", "s", ORANGE), ("e *cade la linea.*", "b", RED)],
+        [("Richiami.", "i", None), ("Altri *dodici minuti.*", "s", ORANGE)],
+        [("Nuovo appuntamento:", "s", None), ("*fra dieci giorni.*", "b", RED)]],
+         sfx=[(0, .4, "holdA", .5), (2, .2, "busy", .6), (3, .1, "holdB", .45)]),
+    dict(id="s08", bg="black", gfx="modem", gh=560, pages=[
+        [("Arriva, monta il modem,", "s", None), ("se ne va.", "i", None)],
+        [("Il giorno dopo", "s", None), ("*non funziona più.*", "b", RED)]],
+         sfx=[(0, .55, "click", .6), (0, .9, "chirp", .35), (3, 0, "error", .55)]),
+    dict(id="s09", bg="white", gfx="invoice", gh=620, pages=[
+        [("Intanto arriva la fattura:", "s", None), ("*quaranta euro*", "b", RED), ("di attivazione.", "s", None)],
+        [("Al negozio", "i", None), ("nessuno te l'aveva *detto.*", "s", RED)]],
+         sfx=[(0, .5, "tear", .55), (1, 0, "impact", .6)]),
+    dict(id="s10", bg="teal", gfx="again", gh=620, pages=[
+        [("Altri *quindici giorni.*", "s", ORANGE), ("Torna il tecnico.", "i", None), ("*Adesso va.*", "b", GREEN)]],
+         sfx=[(0, .2, "pages", .45), (2, 0, "ping", .45)]),
+    dict(id="s11", bg="black", gfx="contract", gh=560, pages=[
+        [("Poi rileggi il contratto…", "i", None), ("e c'è pure *un vincolo.*", "s", RED), ("*Di quattro anni.*", "b", RED)],
+        [("*Un mese* per avere la linea.", "s", GOLD), ("Ora funziona, d'accordo.", "i", None), ("*Ma* l'amaro in bocca resta.", "s", GOLD)]],
+         sfx=[(0, .3, "whoosh", .45), (2, 0, "impact2", .65)]),
+    dict(id="s12", bg="warm", gfx="where", gh=650, pages=[
+        [("A Livorno c'è un posto", "s", None), ("dove *non ti vendono illusioni.*", "i", GOLD)],
+        [("Dove ti dicono prima", "s", None), ("*quanto paghi*", "b", NEON), ("e per quanto tempo *ti leghi.*", "s", GOLD)],
+        [("Dove confronti più di sei soluzioni,", "s", None), ("di *sei operatori diversi,*", "s", NEON), ("in un unico negozio.", "i", None)],
+        [("E dove, se qualcosa va storto,", "s", None), ("il titolare", "b", GOLD), ("ti segue *fino alla fine.*", "i", NEON)]],
+         sfx=[(0, -2.2, "riser", .5), (2, .2, "pop", .5), (5, .2, "pop", .5), (9, .1, "pop", .5)]),
+    dict(id="s13", bg="teal", gfx="final", gh=590, pages=[
+        [("*Risparmia Facile,*", "b", NEON), ("via Garibaldi ottantasei,", "s", None), ("di fronte a Franza.", "i", None)],
+        [("Mandalo a chi deve mettere", "s", None), ("*internet a casa.*", "b", GOLD)]],
+         sfx=[(0, 0, "chime", .5), (3, 0, "whoosh", .5)]),
 ]
 
-CTA_HOLD = 4.4   # secondi di CTA finale (WhatsApp) dopo l'ultima frase
+CTA_HOLD = 1.3   # secondi di CTA finale (WhatsApp) dopo l'ultima frase
 CTA_H = 330
 WA_ICON = ('<svg viewBox="0 0 64 64" width="62" height="62"><path d="M32 4C16.5 4 4 16.3 4 31.6c0 5.4 1.6 10.5 4.4 14.8L4 60l14-4.3'
            'c4.1 2.2 8.9 3.5 14 3.5 15.5 0 28-12.3 28-27.6S47.5 4 32 4z" fill="#fff"/><path d="M24.3 18.5c-.6-1.4-1.3-1.4-1.9-1.4h-1.6'
@@ -469,9 +494,11 @@ def g_pin(sid, L, dark):
     return h, js
 
 
+exec(open("gfx_casa.py").read())
+
 GFX = {"mail": g_mail, "bill": g_bill, "calls": g_calls, "chat": g_chat, "neon": g_neon, "target": g_target,
        "calendar": g_calendar, "crisis": g_crisis, "logo": g_logo, "shop": g_shop, "consult": g_consult, "scale": g_scale,
-       "stars": g_stars, "pin": g_pin, "day": g_day, "clock": g_clock, "battery": g_battery, "cc": g_cc, "quote": g_quote}
+       "stars": g_stars, "pin": g_pin, "day": g_day, "clock": g_clock, "battery": g_battery, "cc": g_cc, "quote": g_quote, **GFX_CASA}
 
 CSS = f'''
     .line {{ position:absolute; left:0; width:{W}px; text-align:center; line-height:1.1; white-space:nowrap; }}
@@ -652,6 +679,7 @@ CSS = f'''
     .pinlab span {{ display:block; font:800 40px Inter; margin-top:8px; }}
     .pinlab em {{ display:block; font:italic 600 34px 'Playfair Display Italic',serif; opacity:.85; margin-top:8px; }}
 '''
+CSS += CSS_CASA
 
 
 def load_voice_times():
@@ -769,7 +797,7 @@ def build_scene(sc, scene_t0, voice, vi):
         y_cta = rows_last[-1][5] + rows_last[-1][6] + 50
         lines_html.append(f'''  <div id="{sid}-cta" class="cta" style="top:{y_cta}px">
     <div class="cta-t">Passa a trovarci</div>
-    <div class="cta-o">oppure manda la bolletta su WhatsApp</div>
+    <div class="cta-o">oppure scrivici su WhatsApp</div>
     <div id="{sid}-wa" class="wa">{WA_ICON}<span>329 418 8563</span></div>
   </div>''')
         content = base_h + sum(r[6] for r in rows_last) + 50 + CTA_H
@@ -835,21 +863,22 @@ def main():
     os.makedirs("compositions", exist_ok=True)
     voice = load_voice_times()
     vi = [0]
-    hosts, t, timing = [], 0.0, []
+    hosts, t, timing, sfx_cues = [], 0.0, [], []
     for sc in SCENE:
         dur, src, L = build_scene(sc, t, voice, vi)
         open(f"compositions/{sc['id']}.html", "w").write(src)
         hosts.append(f'      <div id="{sc["id"]}" data-composition-id="{sc["id"]}" data-composition-src="compositions/{sc["id"]}.html" '
                      f'data-start="{t:.2f}" data-duration="{dur:.2f}" data-track-index="1" data-track-kind="graphics" '
                      f'data-width="{W}" data-height="{H}"></div>')
-        timing.append({"scene": sc["id"], "start": round(t, 2), "dur": dur,
+        sfx_cues.extend([dict(t=round(t + L[min(i, len(L) - 1)] + off, 2), n=n, v=v) for i, off, n, v in sc.get("sfx", [])])
+        timing.append({"scene": sc["id"], "start": round(t, 2), "dur": dur, "L": [round(t + x, 2) for x in L],
                        "righe": [plain(l[0]) for p in sc["pages"] for l in p]})
         t += dur
     total = round(t, 2)
     # logo piccolo e discreto in alto (non nelle scene con ticker, logo grande o foto del negozio)
     st = {x["scene"]: (x["start"], x["start"] + x["dur"]) for x in timing}
     wm_html, wm_js = [], []
-    for k, (a, b) in enumerate([(st["s02"][0], st["s03"][1]), (st["s05"][0], st["s07"][1])]):
+    for k, (a, b) in enumerate([(st["s02"][0], st["s05"][1]), (st["s07"][0], st["s11"][1])]):
         wm_html.append(f'      <div id="wm{k}" class="clip wm" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="5">'
                        f'<img src="assets/logo.png" alt="Risparmia Facile"></div>')
         wm_js.append(f'tl.fromTo("#wm{k}",{{opacity:0,y:-20}},{{opacity:.92,y:0,duration:.5,ease:"power2.out"}},{a + .3:.2f});')
@@ -857,10 +886,13 @@ def main():
     audio = ""
     if os.path.exists("assets/voce.wav"):
         audio = f'      <audio id="voce" src="assets/voce.wav" data-start="0" data-duration="{total}" data-track-index="3" data-volume="1"></audio>\n'
-    if os.path.exists("assets/voce_cta.wav"):  # la voce legge la CTA finale quando la camera ci arriva
+    json.dump(dict(total=total, cues=sfx_cues, svolta=st["s12"][0]), open("sfx.json", "w"), indent=1)
+    if os.path.exists("assets/sfx.wav"):  # effetti + musica (mixati da mix_sfx.py)
+        audio += f'      <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="{total}" data-track-index="4" data-volume="1"></audio>\n'
+    if False and os.path.exists("assets/voce_cta.wav"):  # la voce legge la CTA finale quando la camera ci arriva
         cta_at = timing[-1]["start"] + timing[-1]["dur"] - CTA_HOLD - 0.05 + 0.03
         audio += f'      <audio id="voce-cta" src="assets/voce_cta.wav" data-start="{cta_at:.2f}" data-duration="{total - cta_at:.2f}" data-track-index="6" data-volume="1"></audio>\n'
-    if os.path.exists("assets/musica.mp3"):
+    if not os.path.exists("assets/sfx.wav") and os.path.exists("assets/musica.mp3"):
         audio += f'      <audio id="musica" src="assets/musica.mp3" data-start="0" data-duration="{total}" data-track-index="4" data-volume="0.12" data-fade-out="2"></audio>\n'
     idx = f'''<!doctype html>
 <html lang="it">

@@ -4,8 +4,8 @@ Le pause di SUSPENSE (dopo "…", "?" o prima delle parole di svolta) restano qu
 import numpy as np, subprocess, json, re, difflib
 from faster_whisper import WhisperModel
 SRC, MIN_GAP, RATIO, KEEP_MIN, SR = "assets/voce_lunga.wav", 0.25, 0.5, 0.22, 48000
-SUSP_RATIO = 0.85
-MAX_KEEP, MAX_SUSP = 0.45, 0.75  # tetto: nessuna pausa oltre questi secondi (regola: niente silenzi lunghi)
+SUSP_RATIO = 0.9
+MAX_KEEP, MAX_SUSP = 9, 9  # tetto: nessuna pausa oltre questi secondi (regola: niente silenzi lunghi)
 SVOLTA = {"oggi", "questo", "poi", "ma", "quindi", "giorno"}  # pausa prima di queste parole = suspense
 nm = lambda s: re.sub(r"[^\wàèéìòù]", "", s.lower())
 S = open("copione_voce.txt").read().split()

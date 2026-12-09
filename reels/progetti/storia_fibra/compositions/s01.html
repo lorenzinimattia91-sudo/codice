@@ -190,44 +190,130 @@
     .pinlab span { display:block; font:800 40px Inter; margin-top:8px; }
     .pinlab em { display:block; font:italic 600 34px 'Playfair Display Italic',serif; opacity:.85; margin-top:8px; }
 
+    .khand { position:absolute; left:340px; top:560px; opacity:0; }
+    .kkeys { position:absolute; left:480px; top:420px; }
+    .kwall { position:absolute; left:220px; top:350px; width:640px; height:420px; border-radius:24px; background:#C9C3B6; overflow:hidden; opacity:0; }
+    .kwall i { position:absolute; left:0; top:0; height:100%; width:0; background:#FFFFFF; }
+    .kroll { position:absolute; left:0; top:40px; width:90px; height:340px; }
+    .kroll b { display:block; width:90px; height:120px; border-radius:20px; background:#fff; border:6px solid #F07A1A; }
+    .kroll s { display:block; margin:0 auto; width:12px; height:200px; background:#555; }
+    .ksofa { position:absolute; left:280px; top:610px; width:520px; height:200px; opacity:0; }
+    .ksofa b { position:absolute; left:40px; top:0; width:440px; height:110px; border-radius:30px 30px 10px 10px; background:#3E6FD8; }
+    .ksofa s { position:absolute; left:20px; top:90px; width:480px; height:80px; border-radius:20px; background:#2F5BBF; }
+    .ksofa i { position:absolute; top:50px; width:70px; height:120px; border-radius:24px; background:#284FA6; } .ksofa .a1 { left:0; } .ksofa .a2 { right:0; }
+    .dshop { position:absolute; left:280px; top:380px; width:520px; padding:30px; border-radius:26px; background:#fff; color:#111; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.4); }
+    .dshop b { display:block; font:900 64px Inter; color:#E3262F; letter-spacing:.06em; } .dshop span { display:block; font:italic 600 36px 'Playfair Display Italic',serif; }
+    .dcloud { position:absolute; left:210px; top:340px; width:660px; height:520px; border-radius:260px; background:rgba(255,255,255,.12); border:4px dashed rgba(255,255,255,.5); }
+    .tv { position:absolute; left:170px; top:50px; width:320px; height:200px; border-radius:14px; border:10px solid #222; background:#111; }
+    .scr { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; }
+    .scr b { font:900 48px Inter; color:#fff; letter-spacing:.04em; } .scr span { font:700 24px Inter; opacity:0; }
+    .dsofa { position:absolute; left:150px; top:380px; width:360px; height:90px; border-radius:24px; background:#3E6FD8; }
+    .dppl { position:absolute; left:200px; top:268px; }
+    .dheart { position:absolute; left:310px; top:270px; font:900 60px Inter; color:#FF5C8A; }
+    .pstamp { position:absolute; left:210px; width:660px; padding:18px; text-align:center; border:9px solid #E3262F; border-radius:20px; color:#E3262F; font:900 66px Inter; letter-spacing:.02em; background:rgba(255,255,255,.9); opacity:0; }
+    .pstamp small { display:block; font:700 34px Inter; color:#333; }
+    .picon { position:absolute; top:430px; width:240px; height:240px; border-radius:30px; background:#fff; box-shadow:0 20px 50px rgba(0,0,0,.18); text-align:center; font-size:110px; line-height:170px; opacity:0; }
+    .picon small { display:block; font:800 30px Inter; line-height:1; color:#333; }
+    .sdoc { position:absolute; left:280px; top:340px; width:520px; height:560px; border-radius:16px; background:#fff; padding:40px; color:#111; }
+    .sdoc b { display:block; font:900 40px Inter; margin-bottom:30px; } .sdoc i { display:block; height:16px; margin:16px 0; background:#DDD; border-radius:8px; }
+    .sline { position:absolute; left:40px; right:40px; bottom:70px; border-top:4px solid #111; font:700 26px Inter; padding-top:6px; }
+    .ssig { position:absolute; left:60px; bottom:80px; }
+    .stag { position:absolute; left:580px; top:360px; padding:16px 24px; background:#E3262F; color:#fff; font:900 40px Inter; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+    .rph { position:absolute; left:350px; top:340px; width:380px; height:520px; border-radius:56px; border:14px solid #2A2D31; background:#111316; color:#fff; text-align:center; padding-top:90px; }
+    .rph .rcall { font-size:120px; } .rph b { display:block; font:900 54px Inter; margin-top:20px; } .rph span { display:block; font:700 30px Inter; color:#7FD8A9; }
+    .rcal { position:absolute; left:550px; top:400px; width:380px; height:380px; border-radius:30px; background:#fff; color:#111; text-align:center; overflow:hidden; opacity:0; }
+    .rc-top { height:80px; background:#F07A1A; color:#fff; font:900 34px Inter; letter-spacing:.1em; line-height:80px; }
+    .rcal b { display:block; font:900 76px Inter; margin-top:40px; } .rcal span { font:italic 600 44px 'Playfair Display Italic',serif; }
+    .rok { position:absolute; right:24px; bottom:20px; width:80px; height:80px; border-radius:50%; background:#1FA34A; color:#fff; font:900 50px/80px Inter; }
+    .van { position:absolute; left:460px; top:820px; font-size:140px; transform:scaleX(-1); }
+    .xmark2 { position:absolute; left:390px; top:560px; }
+    .tph { position:absolute; left:310px; top:340px; width:460px; height:540px; border-radius:56px; border:14px solid #2A2D31; background:#111316; color:#fff; text-align:center; padding-top:60px; }
+    .t-ic { font:900 90px Inter; } .tph small { display:block; font:700 30px Inter; color:#9AA; margin-top:10px; }
+    .tph b { display:block; font:900 130px Inter; letter-spacing:-.03em; margin-top:10px; }
+    .t-eq { display:flex; justify-content:center; gap:14px; margin-top:20px; height:70px; align-items:flex-end; } .t-eq i { width:16px; height:70px; border-radius:8px; background:#F07A1A; transform-origin:50% 100%; }
+    .tdrop { position:absolute; left:240px; top:560px; width:600px; text-align:center; padding:14px; background:#E3262F; color:#fff; font:900 64px Inter; border-radius:16px; opacity:0; }
+    .tnew { position:absolute; left:240px; top:520px; width:600px; text-align:center; padding:26px; background:#fff; color:#111; font:800 40px Inter; border-radius:24px; opacity:0; }
+    .tnew b { display:block; font:900 90px Inter; color:#E3262F; }
+    .modem { position:absolute; left:320px; top:520px; width:440px; height:200px; }
+    .mbody { position:absolute; left:0; bottom:0; width:440px; height:150px; border-radius:24px; background:#F2F2F2; display:flex; align-items:center; gap:30px; padding:0 40px; }
+    .mbody span { font:900 44px Inter; color:#555; letter-spacing:.1em; } .led { width:44px; height:44px; border-radius:50%; background:#333; }
+    .mant { position:absolute; bottom:140px; width:14px; height:110px; border-radius:7px; background:#DDD; } .mant.a { left:70px; transform:rotate(-12deg); } .mant.b { right:70px; transform:rotate(12deg); }
+    .mtag { position:absolute; left:340px; top:380px; width:400px; text-align:center; padding:14px; border-radius:40px; background:#F07A1A; color:#fff; font:900 44px Inter; opacity:0; }
+    .ienv { position:absolute; left:280px; top:620px; width:520px; height:300px; background:#E9DDC4; border-radius:14px; perspective:600px; }
+    .iflap { position:absolute; left:0; top:0; width:0; height:0; border-left:260px solid transparent; border-right:260px solid transparent; border-top:170px solid #D8C8A6; transform-origin:50% 0; }
+    .inv { position:absolute; left:240px; top:350px; width:600px; padding:40px; border-radius:16px; background:#fff; color:#111; box-shadow:0 30px 80px rgba(0,0,0,.25); opacity:0; }
+    .inv b { display:block; font:900 52px Inter; margin-bottom:20px; }
+    .ir { display:flex; justify-content:space-between; align-items:center; padding:16px 14px; font:700 38px Inter; border-radius:12px; }
+    .ir i { display:block; width:30%; height:18px; background:#DDD; border-radius:9px; } .ir em { font:900 46px Inter; color:#E3262F; font-style:normal; }
+    .iq { position:absolute; left:740px; top:300px; font:900 120px Inter; color:#E3262F; }
+    .aok { position:absolute; left:280px; top:800px; width:520px; text-align:center; padding:20px; border-radius:40px; background:#1FA34A; color:#fff; font:900 52px Inter; }
+    .cdoc { position:absolute; left:240px; top:340px; width:600px; padding:40px; border-radius:16px; background:#fff; color:#111; }
+    .cdoc b { display:block; font:900 40px Inter; margin-bottom:20px; } .cdoc i { display:block; height:12px; margin:12px 0; background:#DDD; border-radius:6px; }
+    .csmall { font:600 22px Inter; color:#999; margin:12px 0; }
+    .clens { position:absolute; left:280px; top:500px; width:230px; height:230px; border-radius:50%; border:16px solid #333; background:rgba(255,255,255,.15); box-shadow:0 10px 40px rgba(0,0,0,.4); }
+    .cbig { position:absolute; left:220px; top:420px; width:640px; text-align:center; font:900 70px Inter; color:#fff; opacity:0; }
+    .cbig b { display:block; font:900 190px Inter; color:#E3262F; letter-spacing:-.04em; line-height:1; }
+    .csum { position:absolute; left:220px; top:440px; width:640px; text-align:center; font:900 160px Inter; color:#FFC23B; opacity:0; line-height:1; }
+    .csum small { display:block; font:italic 600 52px 'Playfair Display Italic',serif; color:#fff; margin-top:16px; }
+    .wshop { position:absolute; left:210px; top:330px; width:660px; height:330px; border-radius:26px; overflow:hidden; border:6px solid #fff; }
+    .wshop img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+    .wchips { position:absolute; left:160px; top:690px; width:760px; display:flex; flex-direction:column; gap:14px; }
+    .wchip { padding:16px 24px; border-radius:20px; background:rgba(255,255,255,.95); color:#111; font:800 32px Inter; opacity:0; display:flex; align-items:center; gap:16px; }
+    .wchip.own img { width:64px; height:64px; border-radius:50%; object-fit:cover; }
+    .flogo { top:380px; }
+    .fpin { position:absolute; left:160px; top:640px; width:760px; text-align:center; padding:18px; border-radius:40px; background:#fff; color:#111; font:800 38px Inter; opacity:0; }
+    .fsend { position:absolute; left:470px; top:760px; width:140px; height:140px; border-radius:50%; background:#FFC23B; color:#111; font:900 80px/140px Inter; text-align:center; opacity:0; }
+
   </style>
   <div id="root" data-composition-id="s01" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div id="s01-bg"></div><div id="s01-blob"></div>
   <div id="s01-travel" class="cam"><div id="s01-cam" class="cam"><div id="s01-stack" class="stack">
   <div class="gbox" style="height:570px"><div class="ginner">
   <div class="gfx-free">
-    <div id="s01-dc" class="daycard"><div class="dc-top">GIORNO</div><div class="dc-n"><span id="s01-num">1</span></div>
-      <div class="dc-bar"><i id="s01-bar" style="width:10%"></i></div><div class="dc-l">10 giorni lavorativi promessi</div></div>
-    <div id="s01-note" class="dnote">Pratica aperta</div>
+    <svg id="s01-hand" class="khand" viewBox="0 0 400 260" width="400" height="260"><path d="M20 200 C90 150 150 140 230 150 L340 140 C370 138 372 170 342 174 L260 182 C300 190 300 214 270 216 L120 228 C80 232 50 236 20 240 Z" fill="#E8C4A0" stroke="#111" stroke-width="5"/></svg>
+    <div id="s01-keys" class="kkeys"><svg viewBox="0 0 200 200" width="200" height="200"><circle cx="70" cy="60" r="34" fill="none" stroke="#C99A2E" stroke-width="12"/>
+      <path d="M96 82 L170 156 L150 176 L140 166 L130 176 L120 166 L104 150" fill="#E2B33C" stroke="#8A6A1A" stroke-width="4"/>
+      <path d="M60 92 L40 170 L62 176 L66 160 L80 162 L84 146" fill="#BFC5CC" stroke="#6E757C" stroke-width="4"/></svg></div>
+    <div id="s01-wall" class="kwall"><i id="s01-paint"></i><div id="s01-roll" class="kroll"><b></b><s></s></div></div>
+    <div id="s01-sofa" class="ksofa"><b></b><i class="a1"></i><i class="a2"></i><s></s></div>
   </div></div></div>
   <svg id="s01-conn" class="conn" style="top:570px" width="1080" height="150" viewBox="0 0 1080 150"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 130, 540 146"
        fill="none" stroke="rgba(0,0,0,.45)" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>
-  <div id="s01-l0" class="clip line" data-start="0.00" data-duration="0.86" data-track-index="2" style="top:720px;font-size:106px;font-family:Inter, sans-serif;font-weight:900;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w"><span class="ch">G</span><span class="ch">i</span><span class="ch">o</span><span class="ch">r</span><span class="ch">n</span><span class="ch">o</span></span> <span class="w" style="color:#C9580A"><span class="ch">u</span><span class="ch">n</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
-  <div id="s01-l1" class="clip line" data-start="0.96" data-duration="2.69" data-track-index="2" style="top:720px;font-size:50px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w"><span class="ch">«</span><span class="ch">E</span><span class="ch">n</span><span class="ch">t</span><span class="ch">r</span><span class="ch">o</span></span> <span class="w"><span class="ch">d</span><span class="ch">i</span><span class="ch">e</span><span class="ch">c</span><span class="ch">i</span></span> <span class="w"><span class="ch">g</span><span class="ch">i</span><span class="ch">o</span><span class="ch">r</span><span class="ch">n</span><span class="ch">i</span></span> <span class="w"><span class="ch">l</span><span class="ch">a</span><span class="ch">v</span><span class="ch">o</span><span class="ch">r</span><span class="ch">a</span><span class="ch">t</span><span class="ch">i</span><span class="ch">v</span><span class="ch">i</span></span></div></div>
-  <div id="s01-l2" class="clip line" data-start="2.32" data-duration="1.33" data-track-index="2" style="top:780px;font-size:74px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w"><span class="ch">a</span><span class="ch">v</span><span class="ch">r</span><span class="ch">e</span><span class="ch">t</span><span class="ch">e</span></span> <span class="w" style="color:#1FA34A"><span class="ch">i</span><span class="ch">n</span><span class="ch">t</span><span class="ch">e</span><span class="ch">r</span><span class="ch">n</span><span class="ch">e</span><span class="ch">t</span><span class="ch">.</span></span><span class="w"><span class="ch">»</span></span></div></div>
+  <div id="s01-l0" class="clip line" data-start="0.00" data-duration="2.30" data-track-index="2" style="top:720px;font-size:53px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w"><span class="ch">L</span><span class="ch">a</span></span> <span class="w"><span class="ch">c</span><span class="ch">o</span><span class="ch">n</span><span class="ch">s</span><span class="ch">e</span><span class="ch">g</span><span class="ch">n</span><span class="ch">a</span></span> <span class="w"><span class="ch">d</span><span class="ch">e</span><span class="ch">l</span><span class="ch">l</span><span class="ch">e</span></span> <span class="w"><span class="ch">c</span><span class="ch">h</span><span class="ch">i</span><span class="ch">a</span><span class="ch">v</span><span class="ch">i</span></span></div></div>
+  <div id="s01-l1" class="clip line" data-start="1.58" data-duration="0.72" data-track-index="2" style="top:783px;font-size:90px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w" style="color:#C9580A"><span class="ch">a</span><span class="ch">l</span></span> <span class="w" style="color:#C9580A"><span class="ch">r</span><span class="ch">o</span><span class="ch">g</span><span class="ch">i</span><span class="ch">t</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
+  <div id="s01-l2" class="clip line" data-start="2.40" data-duration="2.33" data-track-index="2" style="top:720px;font-size:72px;font-family:'Playfair Display Italic', serif;font-weight:600;font-style:italic;letter-spacing:-0.01em;color:#111111"><div class="in"><span class="w"><span class="ch">U</span><span class="ch">n</span><span class="ch">a</span></span> <span class="w"><span class="ch">b</span><span class="ch">e</span><span class="ch">l</span><span class="ch">l</span><span class="ch">a</span></span> <span class="w"><span class="ch">i</span><span class="ch">m</span><span class="ch">b</span><span class="ch">i</span><span class="ch">a</span><span class="ch">n</span><span class="ch">c</span><span class="ch">a</span><span class="ch">t</span><span class="ch">a</span><span class="ch">…</span></span></div></div>
+  <div id="s01-l3" class="clip line" data-start="3.16" data-duration="1.57" data-track-index="2" style="top:806px;font-size:55px;font-family:Inter, sans-serif;font-weight:700;font-style:normal;letter-spacing:-0.035em;color:#111111"><div class="in"><span class="w"><span class="ch">e</span></span> <span class="w"><span class="ch">v</span><span class="ch">i</span><span class="ch">a</span></span> <span class="w"><span class="ch">c</span><span class="ch">o</span><span class="ch">l</span></span> <span class="w" style="color:#C9580A"><span class="ch">d</span><span class="ch">i</span><span class="ch">v</span><span class="ch">a</span><span class="ch">n</span><span class="ch">o</span></span> <span class="w" style="color:#C9580A"><span class="ch">n</span><span class="ch">u</span><span class="ch">o</span><span class="ch">v</span><span class="ch">o</span><span class="ch">.</span></span></div></div>
   </div></div></div>
   <div id="s01-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s01-flash",{opacity:0},{opacity:0,duration:.2,ease:"power2.out"},0);
-    tl.to("#s01-travel",{y:-900,filter:"blur(10px)",duration:.3,ease:"power3.in"},3.35);
+    tl.to("#s01-travel",{y:-900,filter:"blur(10px)",duration:.3,ease:"power3.in"},4.43);
 
-    tl.fromTo("#s01-bg",{scale:1.08},{scale:1,duration:3.65,ease:"none"},0);
-    tl.fromTo("#s01-blob",{x:0,y:0},{x:500,y:-300,duration:3.65,ease:"sine.inOut"},0);
-    tl.fromTo("#s01-cam",{scale:1,rotation:0.6},{scale:1.05,rotation:0,duration:3.65,ease:"none"},0);
-tl.fromTo("#s01-dc",{y:70,opacity:0,rotation:-3},{y:0,opacity:1,rotation:-1.5,duration:.5,ease:"back.out(1.5)"},0.02);
-tl.fromTo("#s01-note",{scale:.6,opacity:0},{scale:1,opacity:1,duration:.35,ease:"back.out(2)"},0.91);
+    tl.fromTo("#s01-bg",{scale:1.08},{scale:1,duration:4.73,ease:"none"},0);
+    tl.fromTo("#s01-blob",{x:0,y:0},{x:500,y:-300,duration:4.73,ease:"sine.inOut"},0);
+    tl.fromTo("#s01-cam",{scale:1,rotation:0.6},{scale:1.05,rotation:0,duration:4.73,ease:"none"},0);
+tl.set("#s01-hand",{opacity:1},0);
+tl.fromTo("#s01-keys",{y:-360,rotation:-40},{y:0,rotation:8,duration:.7,ease:"bounce.out"},0.15);
+tl.to(["#s01-hand","#s01-keys"],{opacity:0,y:-60,duration:.3,ease:"power2.in"},1.23);
+tl.fromTo("#s01-wall",{opacity:0},{opacity:1,duration:.25},1.38);
+tl.fromTo("#s01-roll",{x:-40},{x:560,duration:.9,ease:"power1.inOut"},1.58);
+tl.fromTo("#s01-paint",{width:0},{width:640,duration:.9,ease:"power1.inOut"},1.58);
+tl.fromTo("#s01-sofa",{y:-500,opacity:0},{y:0,opacity:1,duration:.55,ease:"bounce.out"},3.26);
 
 tl.fromTo("#s01-stack",{y:440},{y:440,duration:.01},0);
 tl.fromTo("#s01-conn path",{strokeDashoffset:360},{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.00);
-tl.to("#s01-l0 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},0.66);
-tl.set("#s01-conn path",{strokeDashoffset:360},0.60);
-tl.to("#s01-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},0.61);
-tl.to("#s01-stack",{y:410,duration:.4,ease:"power3.out"},0.91);
-tl.fromTo("#s01-l1 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.026},0.96);
-tl.to("#s01-stack",{y:366,duration:.4,ease:"power3.out"},2.27);
-tl.fromTo("#s01-l2 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.029},2.32);
+tl.to("#s01-l0 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},2.10);
+tl.to("#s01-stack",{y:354,duration:.4,ease:"power3.out"},1.53);
+tl.fromTo("#s01-l1 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},1.58);
+tl.to("#s01-l1 .in",{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"},2.10);
+tl.set("#s01-conn path",{strokeDashoffset:360},2.04);
+tl.to("#s01-conn path",{strokeDashoffset:0,duration:.5,ease:"power2.out"},2.05);
+tl.to("#s01-stack",{y:397,duration:.4,ease:"power3.out"},2.35);
+tl.fromTo("#s01-l2 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.030},2.40);
+tl.to("#s01-stack",{y:364,duration:.4,ease:"power3.out"},3.11);
+tl.fromTo("#s01-l3 .ch",{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"},{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",duration:.34,ease:"back.out(1.6)",stagger:0.035},3.16);
     window.__timelines["s01"] = tl;
   </script>
 </template>

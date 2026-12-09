@@ -2,101 +2,266 @@
  {
   "scene": "s01",
   "start": 0.0,
-  "dur": 3.65,
+  "dur": 4.73,
+  "L": [
+   0.0,
+   1.58,
+   2.4,
+   3.16
+  ],
   "righe": [
-   "Giorno uno.",
-   "«Entro dieci giorni lavorativi",
-   "avrete internet.»"
+   "La consegna delle chiavi",
+   "al rogito.",
+   "Una bella imbiancata…",
+   "e via col divano nuovo."
   ]
  },
  {
   "scene": "s02",
-  "start": 3.65,
-  "dur": 2.18,
+  "start": 4.73,
+  "dur": 7.86,
+  "L": [
+   5.18,
+   5.78,
+   6.74,
+   7.64,
+   8.36,
+   10.4,
+   10.92
+  ],
   "righe": [
-   "Giorno sette.",
-   "Nessuno chiama."
+   "Passi dal negozio di telefonia",
+   "del centro commerciale,",
+   "per la fibra.",
+   "E già ti vedi lì,",
+   "su quel divano, con tua moglie,",
+   "a guardare la vostra",
+   "serie preferita su Netflix."
   ]
  },
  {
   "scene": "s03",
-  "start": 5.83,
-  "dur": 6.34,
+  "start": 12.59,
+  "dur": 10.54,
+  "L": [
+   13.04,
+   13.04,
+   14.44,
+   15.07,
+   16.85,
+   18.52,
+   20.13,
+   21.29
+  ],
   "righe": [
-   "Giorno dieci.",
-   "Il tecnico arriva",
-   "dalle otto e mezza alle dieci.",
-   "Alle dieci e un quarto…",
-   "sei ancora alla finestra."
+   "Le promesse",
+   "sembrano certezze.",
+   "«Oggi è lunedì.",
+   "Entro due giorni ti chiama il tecnico,",
+   "entro venerdì hai internet.»",
+   "E mica serve solo per le serie:",
+   "c'è lo smart working,",
+   "c'è l'allarme da configurare."
   ]
  },
  {
   "scene": "s04",
-  "start": 12.17,
-  "dur": 3.86,
+  "start": 23.13,
+  "dur": 4.56,
+  "L": [
+   23.58,
+   24.22,
+   25.36,
+   25.96,
+   26.85
+  ],
   "righe": [
-   "Quindi lavori",
-   "con l'hotspot del telefono.",
-   "Batteria al",
-   "nove per cento."
+   "Il negoziante ti rassicura.",
+   "E spinge:",
+   "«Guardi che l'offerta",
+   "scade oggi.»",
+   "Firmi."
   ]
  },
  {
   "scene": "s05",
-  "start": 16.03,
-  "dur": 4.18,
+  "start": 27.69,
+  "dur": 4.52,
+  "L": [
+   28.14,
+   28.04,
+   29.52,
+   29.86,
+   30.81
+  ],
   "righe": [
-   "Giorno ventiquattro.",
-   "Il call center:",
-   "«Ci risulta che lei",
-   "non voglia più la fibra.»"
+   "Il giorno dopo",
+   "il tecnico chiama davvero.",
+   "Appuntamento",
+   "sabato mattina.",
+   "Fila tutto liscio."
   ]
  },
  {
   "scene": "s06",
-  "start": 20.21,
-  "dur": 2.74,
+  "start": 32.21,
+  "dur": 3.22,
+  "L": [
+   32.66,
+   32.85,
+   33.77,
+   34.38
+  ],
   "righe": [
-   "Ma tu non hai",
-   "cambiato idea.",
-   "Hai solo",
-   "aspettato."
+   "Sabato alle otto",
+   "sei già in piedi.",
+   "Il tecnico",
+   "non arriva."
   ]
  },
  {
   "scene": "s07",
-  "start": 22.95,
-  "dur": 4.84,
+  "start": 35.43,
+  "dur": 8.18,
+  "L": [
+   35.88,
+   36.39,
+   37.66,
+   39.14,
+   39.4,
+   41.28,
+   42.04
+  ],
   "righe": [
-   "È una storia vera.",
-   "Lei l'ha scritta così:",
-   "«Non chiedevamo la luna.",
-   "Chiedevamo",
-   "una connessione.»"
+   "Chiami il call center.",
+   "Diciotto minuti di attesa…",
+   "e cade la linea.",
+   "Richiami.",
+   "Altri dodici minuti.",
+   "Nuovo appuntamento:",
+   "fra dieci giorni."
   ]
  },
  {
   "scene": "s08",
-  "start": 27.79,
-  "dur": 4.46,
+  "start": 43.61,
+  "dur": 3.34,
+  "L": [
+   44.06,
+   44.53,
+   45.36,
+   45.8
+  ],
   "righe": [
-   "Ma c'è chi la pratica",
-   "la segue per te.",
-   "Dal giorno uno.",
-   "Una persona.",
-   "Non un call center."
+   "Arriva, monta il modem,",
+   "se ne va.",
+   "Il giorno dopo",
+   "non funziona più."
   ]
  },
  {
   "scene": "s09",
-  "start": 32.25,
-  "dur": 8.78,
+  "start": 46.95,
+  "dur": 4.6,
+  "L": [
+   47.4,
+   47.91,
+   48.76,
+   49.9,
+   50.2
+  ],
   "righe": [
-   "Risparmia Facile.",
-   "Via Garibaldi 86,",
-   "Livorno.",
-   "Mandalo a chi",
-   "sta per traslocare."
+   "Intanto arriva la fattura:",
+   "quaranta euro",
+   "di attivazione.",
+   "Al negozio",
+   "nessuno te l'aveva detto."
+  ]
+ },
+ {
+  "scene": "s10",
+  "start": 51.55,
+  "dur": 3.38,
+  "L": [
+   52.0,
+   52.68,
+   53.85
+  ],
+  "righe": [
+   "Altri quindici giorni.",
+   "Torna il tecnico.",
+   "Adesso va."
+  ]
+ },
+ {
+  "scene": "s11",
+  "start": 54.93,
+  "dur": 9.4,
+  "L": [
+   55.38,
+   56.68,
+   58.25,
+   59.83,
+   61.29,
+   62.61
+  ],
+  "righe": [
+   "Poi rileggi il contratto…",
+   "e c'è pure un vincolo.",
+   "Di quattro anni.",
+   "Un mese per avere la linea.",
+   "Ora funziona, d'accordo.",
+   "Ma l'amaro in bocca resta."
+  ]
+ },
+ {
+  "scene": "s12",
+  "start": 64.33,
+  "dur": 13.48,
+  "L": [
+   64.78,
+   65.82,
+   67.46,
+   68.04,
+   68.78,
+   70.64,
+   72.04,
+   73.3,
+   74.78,
+   75.82,
+   76.24
+  ],
+  "righe": [
+   "A Livorno c'è un posto",
+   "dove non ti vendono illusioni.",
+   "Dove ti dicono prima",
+   "quanto paghi",
+   "e per quanto tempo ti leghi.",
+   "Dove confronti più di sei soluzioni,",
+   "di sei operatori diversi,",
+   "in un unico negozio.",
+   "E dove, se qualcosa va storto,",
+   "il titolare",
+   "ti segue fino alla fine."
+  ]
+ },
+ {
+  "scene": "s13",
+  "start": 77.81,
+  "dur": 7.24,
+  "L": [
+   78.26,
+   78.89,
+   80.08,
+   81.62,
+   82.64
+  ],
+  "righe": [
+   "Risparmia Facile,",
+   "via Garibaldi ottantasei,",
+   "di fronte a Franza.",
+   "Mandalo a chi deve mettere",
+   "internet a casa."
   ]
  }
 ]
