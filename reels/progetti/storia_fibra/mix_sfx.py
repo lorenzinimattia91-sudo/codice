@@ -1,6 +1,8 @@
 """Mixa effetti sonori + musica in assets/sfx.wav seguendo sfx.json (scritto da build.py)."""
 import json, subprocess, numpy as np
 SR = 48000
+SFX_GAIN = 0.28   # effetti appena percettibili: non devono mai coprire la voce
+MUSIC = 0.045    # musica di sottofondo quasi impercettibile
 LIB = "/home/user/codice/.claude/skills/media-use/audio/assets/sfx/"
 cfg = json.load(open("sfx.json")); N = int((cfg["total"] + .5) * SR)
 out = np.zeros(N, np.float32)
@@ -78,10 +80,10 @@ for c in cfg["cues"]:
             cache[n] = norm(x)
         else:
             cache[n] = SYN[n]()
-    x = cache[n] * c["v"]; i = max(int(c["t"] * SR), 0); j = min(i + len(x), N); out[i:j] += x[:j - i]
+    x = cache[n] * c["v"] * SFX_GAIN; i = max(int(c["t"] * SR), 0); j = min(i + len(x), N); out[i:j] += x[:j - i]
 # musica: bassa nella storia, si apre alla svolta del negozio, sfuma alla fine
 m = load("assets/musica.mp3"); m = np.tile(m, N // len(m) + 1)[:N]
-g = np.full(N, .10, np.float32); s0 = int(cfg["svolta"] * SR); g[s0:] = .18; g[max(s0 - SR, 0):s0] = np.linspace(.10, .18, s0 - max(s0 - SR, 0))
+g = np.full(N, MUSIC, np.float32); s0 = int(cfg["svolta"] * SR); g[s0:] = MUSIC * 1.3; g[max(s0 - SR, 0):s0] = np.linspace(MUSIC, MUSIC * 1.3, s0 - max(s0 - SR, 0))
 g[-2 * SR:] *= np.linspace(1, 0, 2 * SR)
 out += m * g
 out = np.clip(out, -1, 1)
