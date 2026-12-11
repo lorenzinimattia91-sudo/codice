@@ -37,3 +37,11 @@ Questo file raccoglie come scrive Mattia quando scrive lui o dà un canovaccio, 
 - 9/12/2026 — "Mattia" → **"il titolare"** nel finale (in voce narrante esterna non usare il nome proprio).
 - 9/12/2026 — Chiusura → **"Mandalo a chi deve mettere internet a casa."**: il destinatario della condivisione
   è chi ha il bisogno concreto del servizio, non una categoria di vita (chi trasloca).
+- 11/12/2026 — **Apertura**: meglio partire dalla storia ("voglio raccontarvi la storia di…") che dal risparmio
+  ("496 € in meno all'anno"): la storia da raccontare tiene fino alla fine, il prezzo fa scorrere chi non è
+  interessato. Il numero va nel punto della storia in cui arriva.
+- 11/12/2026 — **Mai saltare l'introduzione di un argomento nuovo** (dalle bollette alla SIM serve la frase che
+  lo introduce), altrimenti chi guarda si perde.
+- 11/12/2026 — Storia "Il codice" (telemarketing ai genitori, luce e gas) approvata così com'era: stesso schema
+  (momento di vita → telefonata/pressione → falso inizio → discesa con numeri → colpo al cuore → "A Livorno c'è
+  un posto dove…" → "Mandalo a…").

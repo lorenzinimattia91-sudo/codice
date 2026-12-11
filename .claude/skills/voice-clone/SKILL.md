@@ -12,6 +12,8 @@ description: Clona la voce dell'utente (timbro, cadenza, tono, pause) partendo d
   inglese). Default in `speak.py` → `GEMINI_STYLE`.
 - **Prima di generare la voce di un Reel nuovo: 2-3 campioni brevi** (stesso testo, stili/voci diverse) da far
   ascoltare all'utente; si genera la voce completa solo con quella scelta.
+- **Voce approvata = intoccabile**: nelle correzioni del Reel non si rigenera e non si accelera. Una sola
+  generazione per tutto il testo (spezzare in parti con toni diversi ha tolto espressività: l'utente ha scelto la v1).
 - **Regola dei silenzi**: suspense SOLO dove serve (dopo "…", prima delle svolte "ma/poi"); tutte le altre pause
   vanno accorciate, perché troppi silenzi rendono il Reel lento e la gente scorre via. Con `accorcia_silenzi.py`:
   pause normali al 50% (minimo 0,22 s), pause di suspense al 90%.

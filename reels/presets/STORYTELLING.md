@@ -86,3 +86,19 @@ Checklist da rispettare in ogni nuovo Reel storytelling:
    "Passa a trovarci, oppure manda la bolletta su WhatsApp" + bottone verde WhatsApp **329 418 8563**,
    letta anche dalla voce (`assets/voce_cta.wav`), ~3,4 s di tenuta.
 9. Musica soft generata (`assets/musica.mp3`, volume 0,12) sotto la voce.
+
+## REGOLE AGGIUNTE (9-11/12/2026, Reel "La casa nuova" e "Il codice" approvati)
+Progetti modello: `reels/progetti/storia_fibra/` e `reels/progetti/storia_codice/`
+(`build.py` + `gfx_casa.py`/`gfx_codice.py` + `mix_sfx.py`).
+- **Sequenza a 3 approvazioni**: copione in chat → voce → scene/animazioni/suoni in chat → montaggio.
+- **Voce**: Algieba con il prompt italiano "doppiatore che racconta una storia vera a un amico" (v1). Una sola
+  generazione per tutto il testo: non spezzare in parti con toni diversi (perde espressività). Una volta approvata,
+  la voce **non si rigenera e non si accelera** nelle correzioni.
+- **Silenzi**: pochi. Suspense solo su "…" e prima delle svolte; pause normali al 50% (min 0,22 s).
+- **Suoni**: si devono sentire appena, mai coprire la voce (`SFX_GAIN = 0.12`). **Musica** di sottofondo leggera
+  ma presente (`MUSIC ≈ 0.11-0.14` sul file musica.mp3 a -16 dB). Suoni nei momenti giusti: telefono che squilla,
+  musica d'attesa, linea che cade, notifiche, timbri, ecc.
+- **Sincronia**: ogni grafica e ogni suono partono sulla parola che li nomina (indice riga giusto in `T(L, i)`).
+- Durata: fino a 85 s se la storia regge.
+- Correzioni solo audio: **rimixa e rimonta l'audio sul video già renderizzato** (minuti) invece di rifare il render.
+- Numeri lunghi a schermo in cifre ("474€") anche se la voce li dice per esteso.
