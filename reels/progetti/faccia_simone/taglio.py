@@ -1,3 +1,4 @@
+import os
 """Taglia e riordina il grezzo (reels/input/faccia1/grezzo.mp4) secondo il copione di montaggio approvato,
 toglie i silenzi tra le parole e velocizza. Scrive taglio.mp4 e taglio.words.json (parole con i tempi nuovi)."""
 import json, subprocess
@@ -11,6 +12,7 @@ BLOCKS = [("hook", [(157, 162)]), ("aggancio", [(0, 27)]), ("ingresso", [(28, 46
           ("rimborso", [(106, 117), (123, 131), (134, 144)]),
           ("sim", [(163, 166), (170, 174), (185, 192), (200, 238)]), ("chiusura", [(239, 281)])]
 pieces, words_out, t_new = [], [], 0.0
+CUTS = []
 for name, ranges in BLOCKS:
     for a, b in ranges:
         idx = list(range(a, b + 1))
@@ -58,7 +60,9 @@ for s0, e0, ids, name in segs:
     for i in ids:
         words_out.append(dict(w=W[i][0], s=round(t_new + (max(W[i][1], s0) - s0) / SPEED, 3), e=round(t_new + (min(W[i][2], e0) - s0) / SPEED, 3), blk=name))
     t_new += (e0 - s0) / SPEED
-import os
+    CUTS.append(round(t_new, 3))
+json.dump(CUTS, open('taglio.cuts.json', 'w'))
+if os.environ.get('SOLO_PIANO'): raise SystemExit
 os.makedirs("pezzi", exist_ok=True)
 lst = []
 for k, (s0, e0, _, _) in enumerate(segs):
