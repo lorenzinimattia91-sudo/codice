@@ -118,9 +118,18 @@ I copioni vengono salvati in `reels/copioni/` e vanno approvati da Mattia prima 
 - `reels/copioni/`: i copioni già scritti, da approvare.
 - `reels/presets/`: lo stile **STORYTELLING** e i preset faceless.
 - `reels/progetti/storia_comparatore/`: il Reel del comparatore. `build.py` contiene scene e grafiche, `voce.words.json` i tempi delle parole.
+- `reels/progetti/storia_fibra/` ("La casa nuova") e `reels/progetti/storia_codice/` ("Il codice"): Reel senza faccia
+  approvati, con grafiche (`gfx_casa.py`, `gfx_codice.py`) e mix suoni/musica (`mix_sfx.py`).
+- `reels/progetti/faccia_simone/`: Reel con la faccia approvato. `taglio.py` taglia il grezzo e velocizza,
+  `build.py` monta grafiche, scene a tutto schermo e sottotitoli. Il video grezzo va rimesso in `reels/input/faccia1/grezzo.mp4`.
 - `CLAUDE.md` / `.claude/settings.json`, se presenti: le regole del progetto.
 
 ## Regole del progetto
+
+- **Sequenza a 3 approvazioni** per ogni Reel: copione (o copione di montaggio) in chat → voce/audio → scene in chat.
+- Regole di voce, silenzi, suoni, tagli, volto e qualità: `reels/presets/STORYTELLING.md`,
+  `reels/presets/grezzi-parlati/STILE.md`, `.claude/skills/voice-clone/SKILL.md`,
+  `.claude/skills/storytelling-negozio/references/stile-mattia.md`.
 
 - Mai inventare recensioni o testimonianze presentate come vere.
 - Mai citare o denigrare aziende reali.
