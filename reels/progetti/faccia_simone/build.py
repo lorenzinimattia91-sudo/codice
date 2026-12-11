@@ -6,8 +6,8 @@ W, H = 1080, 1920
 YEL, CORAL, RED, GREEN, GOLD = "#FFD21F", "#E8453C", "#E3262F", "#1FA34A", "#FFC23B"
 words = json.load(open("taglio.words.json"))
 cuts = json.load(open("taglio.cuts.json"))
-VID = 68.07
-TOTAL = 70.2
+VID = 77.73
+TOTAL = 79.9
 esc = lambda s: html.escape(s, quote=True)
 
 # ---------------------------------------------------------------- sottotitoli
@@ -41,14 +41,14 @@ core = lambda t: t.strip(".,!?«»:;'").split("'")[-1]
 
 # finestre in cui c'è un titolo grande o una scena con testo proprio: niente sottotitoli
 TITLES = [  # (start, end, riga1, riga2, colore riga2)
-    (3.55, 6.2, "BOLLETTE", "quanta diffidenza", YEL),
-    (9.7, 11.0, "LA STORIA", "di Simone", CORAL),
-    (38.6, 40.9, "GIÀ CHE", "c'eravamo…", YEL),
-    (46.3, 47.6, "NON ERA UN AUMENTO", "erano offerte attivate", CORAL),
-    (53.2, 55.05, "È USCITO", "super soddisfatto", CORAL),
-    (57.6, 59.7, "CONTROLLO GRATUITO", "senza impegno", YEL),
+    (0.0, 3.0, "BOLLETTE", "quanta diffidenza", YEL),
+    (6.3, 8.15, "LA STORIA", "di Simone", CORAL),
+    (44.1, 46.3, "GIÀ CHE", "c'eravamo…", YEL),
+    (53.95, 57.1, "NON ERA UN AUMENTO", "erano offerte attivate", CORAL),
+    (61.4, 63.55, "È USCITO", "super soddisfatto", CORAL),
+    (66.9, 68.8, "CONTROLLO GRATUITO", "senza impegno", YEL),
 ]
-NOSUB = [(0, 3.35)] + [(a, b) for a, b, *_ in TITLES] + [(67.9, TOTAL)]
+NOSUB = [(a, b) for a, b, *_ in TITLES] + [(40.3, 43.9), (72.55, TOTAL)]
 chunks, cur = [], []
 for k, t in enumerate(toks):
     cur.append(t)
@@ -72,49 +72,52 @@ for j, c in enumerate(chunks):
 
 # ---------------------------------------------------------------- zoom della faccia a ogni taglio
 FS = [  # scene a tutto schermo: (id, start, end)
-    ("f1", 11.0, 15.6), ("f2", 20.0, 26.1), ("f3", 33.2, 37.35), ("f4", 40.93, 44.18), ("f5", 47.6, 52.93), ("f6", 59.75, 63.35), ("f7", 67.9, TOTAL)]
+    ("f1", 8.25, 12.98), ("f2", 17.6, 24.15), ("f3", 32.3, 36.36), ("f4", 46.45, 51.6), ("f5", 57.15, 61.14), ("f6", 68.85, 72.55), ("f7", 77.6, TOTAL)]
 zoom_js, z = [], 0
-zoom_js.append('tl.set("#facewrap",{scale:1.28},0);tl.to("#facewrap",{scale:1.18,duration:3.3,ease:"none"},0);')
-for c in [0] + cuts[:-1]:
-    if c < 3.3: continue
+starts = [w["s"] for k, w in enumerate(words) if k == 0 or words[k - 1]["w"][-1] in ".,"]
+pts, last = [], -9
+for c in sorted(set([0.0] + cuts[:-1] + starts)):
+    if c - last >= 2.5 or c in cuts:
+        pts.append(c); last = c
+for c in pts:
     z += 1
-    sc = [1.0, 1.16, 1.06, 1.22][z % 4]
-    zoom_js.append(f'tl.set("#facewrap",{{scale:{sc},x:{[0, -20, 15, -10][z % 4]}}},{c:.2f});')
+    sc = [1.0, 1.12, 1.05, 1.16][z % 4]
+    zoom_js.append(f'tl.set("#facewrap",{{scale:{sc},x:{[0, -18, 12, -8][z % 4]}}},{c:.2f});')
 # punch-in rapidi sulle frasi forti
-for t0 in (44.18, 53.0):
-    zoom_js.append(f'tl.fromTo("#facewrap",{{scale:1.08}},{{scale:1.3,duration:.25,ease:"power3.out"}},{t0:.2f});')
+for t0 in (52.8, 61.4):
+    zoom_js.append(f'tl.fromTo("#facewrap",{{scale:1.04}},{{scale:1.2,duration:.25,ease:"power3.out"}},{t0:.2f});')
 
 # ---------------------------------------------------------------- overlay sopra la faccia
 ov_html, ov_js = [], []
 def ov(id_, a, b, inner, cls="ov"):
     ov_html.append(f'      <div id="{id_}" class="clip {cls}" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="6">{inner}</div>')
 # hook: contatore 496
-ov("hk", 0, 3.35, '<div class="hk-n"><span id="hkn">496</span> €</div><div class="hk-l">in meno all\'anno</div>')
-ov_js.append('tl.fromTo("#hk .hk-n",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.35,ease:"back.out(2)"},0.05);')
-ov_js.append('(function(){const el=document.querySelector("#hkn");const o={v:0};el.textContent="0";tl.to(o,{v:496,duration:1.4,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v);}},0.1);})();')
-ov_js.append('tl.fromTo("#hk .hk-l",{opacity:0,y:20},{opacity:1,y:0,duration:.4},1.2);')
+ov("hk", 40.3, 43.9, '<div class="hk-n"><span id="hkn">496</span> €</div><div class="hk-l">in meno all\'anno</div>')
+ov_js.append('tl.fromTo("#hk .hk-n",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.35,ease:"back.out(2)"},40.35);')
+ov_js.append('(function(){const el=document.querySelector("#hkn");const o={v:0};el.textContent="0";tl.to(o,{v:496,duration:1.5,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v);}},40.4);})();')
+ov_js.append('tl.fromTo("#hk .hk-l",{opacity:0,y:20},{opacity:1,y:0,duration:.4},42.1);')
 # titoli a due righe
 for k, (a, b, r1, r2, col) in enumerate(TITLES):
     ov(f"tt{k}", a, b, f'<div class="t1"{' style="font-size:68px"' if len(r1) > 12 else ""}>{esc(r1)}</div><div class="t2" style="color:{col}">{esc(r2)}</div>', "ov title")
     ov_js.append(f'tl.fromTo("#tt{k}",{{scale:.3,opacity:0}},{{keyframes:[{{scale:1.12,opacity:1,duration:.16}},{{scale:1,duration:.12}}]}},{a:.2f});')
 # bollette che si impilano (15.6-20)
-ov("bills", 15.8, 20.0, "".join(f'<div class="bl" id="bl{k}"><b>BOLLETTA</b><i></i><i></i><em>{"€" * (k + 1)}</em></div>' for k in range(3)), "ov billsov\" data-layout-allow-occlusion=\"true")
+ov("bills", 13.3, 17.6, "".join(f'<div class="bl" id="bl{k}"><b>BOLLETTA</b><i></i><i></i><em>{"€" * (k + 1)}</em></div>' for k in range(3)), "ov billsov\" data-layout-allow-occlusion=\"true")
 for k in range(3):
-    ov_js.append(f'tl.fromTo("#bl{k}",{{y:-300,opacity:0,rotation:{[-8, 6, -3][k]}}},{{y:0,opacity:1,duration:.35,ease:"bounce.out"}},{16.0 + k * .55:.2f});')
+    ov_js.append(f'tl.fromTo("#bl{k}",{{y:-300,opacity:0,rotation:{[-8, 6, -3][k]}}},{{y:0,opacity:1,duration:.35,ease:"bounce.out"}},{13.5 + k * .55:.2f});')
 # tre spunte + moneta rimborso (26.1-33.2)
-for k, (a, txt) in enumerate([(26.4, "Vecchia compagnia contattata"), (28.8, "Problema risolto"), (30.2, "Credito ottenuto")]):
-    ov(f"ck{k}", a, 33.2, f'<span>✓</span>{esc(txt)}', "ov chk")
-    ov_html[-1] = ov_html[-1].replace('class="clip ov chk"', f'class="clip ov chk" style="top:{560 + k * 110}px"')
+for k, (a, txt) in enumerate([(24.4, "Vecchia compagnia contattata"), (27.4, "Problema risolto"), (29.0, "Credito ottenuto")]):
+    ov(f"ck{k}", a, 30.55, f'<span>✓</span>{esc(txt)}', "ov chk")
+    ov_html[-1] = ov_html[-1].replace('class="clip ov chk"', f'class="clip ov chk" style="top:{1040 + k * 86}px"')
     ov_js.append(f'tl.fromTo("#ck{k}",{{x:-500,opacity:0}},{{x:0,opacity:1,duration:.35,ease:"back.out(1.6)"}},{a:.2f});')
-ov("coin", 31.5, 33.2, '<div class="coin">€</div><div class="coinl">RIMBORSO</div>', "ov coinov")
-ov_js.append('tl.fromTo("#coin",{scale:0,rotationY:0},{scale:1,rotationY:360,duration:.6,ease:"back.out(1.8)"},31.5);')
+ov("coin", 30.6, 32.3, '<div class="coin">€</div><div class="coinl">RIMBORSO</div>', "ov coinov")
+ov_js.append('tl.fromTo("#coin",{scale:0,rotationY:0},{scale:1,rotationY:360,duration:.6,ease:"back.out(1.8)"},30.65);')
 # bolla commento (44.2-46.3)
-ov("bub", 44.4, 46.3, '<div class="bh"><b>☺</b> Il solito commento</div><div class="bt">«Mi hanno <u>aumentato il prezzo</u>»</div>', "ov bubble")
-ov_js.append('tl.fromTo("#bub",{y:40,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.35,ease:"back.out(1.8)"},44.4);')
+ov("bub", 51.9, 53.95, '<div class="bh"><b>☺</b> Il solito commento</div><div class="bt">«Mi hanno <u>aumentato il prezzo</u>»</div>', "ov bubble")
+ov_js.append('tl.fromTo("#bub",{y:40,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.35,ease:"back.out(1.8)"},52.0);')
 # firma: logo + whatsapp (63.35-67.9)
-ov("sig", 63.4, 67.9, '<div class="slogo"><img src="assets/logo.png" alt="Risparmia Facile"></div><div id="wa" class="swa">WhatsApp 329 418 8563</div>', "ov sigov")
-ov_js.append('tl.fromTo("#sig .slogo",{y:-60,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},63.4);')
-ov_js.append('tl.fromTo("#wa",{scale:0},{scale:1,duration:.4,ease:"back.out(2.4)"},65.6);')
+ov("sig", 72.6, 77.6, '<div class="slogo"><img src="assets/logo.png" alt="Risparmia Facile"></div><div id="wa" class="swa">WhatsApp 329 418 8563</div>', "ov sigov")
+ov_js.append('tl.fromTo("#sig .slogo",{y:-60,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},72.65);')
+ov_js.append('tl.fromTo("#wa",{scale:0},{scale:1,duration:.4,ease:"back.out(2.4)"},74.0);')
 
 # ---------------------------------------------------------------- scene a tutto schermo
 def comp(cid, dur, body, js, bg):
@@ -206,17 +209,17 @@ SCN["f2"] = ('#101418', f'''  <div class="abs arch" id="f2-ar">{sheets}<div clas
   <div class="abs errl" id="f2-e" style="opacity:0">piccolo errore</div>''',
   ''.join(f'tl.fromTo("#f2-s{k}",{{y:-200,opacity:0}},{{y:0,opacity:1,duration:.3,ease:"back.out(1.4)"}},{.05 + k * .12:.2f});' for k in range(6)) + '\n'
   'tl.fromTo("#f2-l",{x:0,y:40},{keyframes:[{x:280,y:60,duration:.6},{x:540,y:60,duration:.6},{x:40,y:440,duration:.6},{x:300,y:450,duration:.6}],ease:"sine.inOut"},1.0);\n'
-  'tl.set("#f2-r",{x:270,y:640},3.3);tl.to("#f2-r",{opacity:1,duration:.15},3.3);tl.to("#f2-err",{backgroundColor:"' + RED + '",duration:.2},3.3);\n'
-  'tl.fromTo("#f2-e",{scale:.4,opacity:0},{scale:1,opacity:1,duration:.35,ease:"back.out(2)"},4.6);\n'
-  'tl.to("#f2-ar",{keyframes:{x:[0,-10,8,-5,0]},duration:.3},4.7);')
+  'tl.set("#f2-r",{x:270,y:640},4.6);tl.to("#f2-r",{opacity:1,duration:.15},4.6);tl.to("#f2-err",{backgroundColor:"' + RED + '",duration:.2},4.6);\n'
+  'tl.fromTo("#f2-e",{scale:.4,opacity:0},{scale:1,opacity:1,duration:.35,ease:"back.out(2)"},5.35);\n'
+  'tl.to("#f2-ar",{keyframes:{x:[0,-10,8,-5,0]},duration:.3},5.4);')
 # f3 cambio: vecchia offerta -> prezzo fisso, -496 (33.2-37.35)
 SCN["f3"] = ('#06191B', f'''  <div class="abs card old" id="f3-o"><small>Vecchia offerta</small><b>Prezzo variabile</b></div>
   <div class="abs card new" id="f3-n"><small>Nuova offerta</small><b>PREZZO FISSO</b><em>e più conveniente</em><div class="abs lock" id="f3-lk">🔒</div></div>
-  <div class="abs save" id="f3-s" style="opacity:0">−<span id="f3-v">0</span> €<small>all'anno</small></div>''',
+  ''',
   'tl.fromTo("#f3-o",{x:0,opacity:1},{x:-900,rotation:-12,opacity:0,duration:.5,ease:"power3.in"},0.6);\n'
   'tl.fromTo("#f3-n",{x:900,opacity:0},{x:0,opacity:1,duration:.5,ease:"back.out(1.4)"},0.9);\n'
   'tl.fromTo("#f3-lk",{scale:0,rotation:-30},{scale:1,rotation:0,duration:.35,ease:"back.out(2.5)"},1.6);\n'
-  'tl.to("#f3-s",{opacity:1,duration:.2},2.4);(function(){const el=document.querySelector("#f3-v");const o={v:0};tl.to(o,{v:496,duration:1.0,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v);}},2.4);})();')
+  '')
 # f4 app SIM con due offerte attive (40.93-44.18)
 def app(cid, on):
     return (f'''  <div class="abs app" id="{cid}-a"><h4>La tua SIM</h4><h5>Offerte attive</h5>
@@ -225,12 +228,12 @@ def app(cid, on):
     <div class="okp" id="{cid}-ok">✓ Vecchio prezzo ripristinato</div></div>''')
 SCN["f4"] = ('#0B0716', app("f4", True),
   'tl.fromTo("#f4-a",{y:100,opacity:0},{y:0,opacity:1,duration:.4,ease:"power3.out"},0.05);\n'
-  'tl.fromTo(["#f4-w1","#f4-w2"],{scale:1},{scale:1.15,duration:.2,yoyo:true,repeat:3,stagger:.3},1.1);')
+  'tl.fromTo(["#f4-w1","#f4-w2"],{scale:1},{scale:1.15,duration:.2,yoyo:true,repeat:3,stagger:.3},2.7);')
 SCN["f5"] = ('#0B0716', app("f5", False),
   'tl.set("#f5-a",{opacity:1},0);\n'
-  f'tl.to("#f5-w1",{{backgroundColor:"#BBB",duration:.2}},1.9);tl.to("#f5-w1 i",{{x:0,duration:.2}},1.9);\n'
-  f'tl.to("#f5-w2",{{backgroundColor:"#BBB",duration:.2}},2.4);tl.to("#f5-w2 i",{{x:0,duration:.2}},2.4);\n'
-  'tl.fromTo("#f5-ok",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"back.out(1.8)"},3.2);')
+  f'tl.to("#f5-w1",{{backgroundColor:"#BBB",duration:.2}},1.0);tl.to("#f5-w1 i",{{x:0,duration:.2}},1.0);\n'
+  f'tl.to("#f5-w2",{{backgroundColor:"#BBB",duration:.2}},1.45);tl.to("#f5-w2 i",{{x:0,duration:.2}},1.45);\n'
+  'tl.fromTo("#f5-ok",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"back.out(1.8)"},2.6);')
 # f6 dove siamo (59.75-63.35)
 SCN["f6"] = ('#1A0F05', '''  <div class="abs shopimg" id="f6-s" style="height:640px"><img src="assets/negozio.jpg"></div>
   <div class="abs pin" id="f6-p"><b>📍 Via Garibaldi 86</b><span>di fronte a Franza · accanto a Credipass</span></div>''',
@@ -265,39 +268,39 @@ idx = f'''<!doctype html>
       * {{ margin:0; padding:0; box-sizing:border-box; }}
       html, body {{ margin:0; width:{W}px; height:{H}px; overflow:hidden; background:#000; }}
       #root {{ width:100%; height:100%; position:relative; overflow:hidden; font-family:Inter,sans-serif; }}
-      #facewrap {{ position:absolute; inset:0; transform-origin:50% 30%; }}
+      #facewrap {{ position:absolute; inset:0; transform-origin:50% 22%; }}
       #face {{ position:absolute; left:0; top:0; width:{W}px; height:{H}px; object-fit:cover; }}
       .ov {{ position:absolute; left:0; width:{W}px; text-align:center; color:#fff; }}
-      #hk {{ top:980px; }} .hk-n {{ font:900 italic 230px Inter; letter-spacing:-.04em; color:{YEL}; text-shadow:0 10px 40px rgba(0,0,0,.6); line-height:1; }}
+      #hk {{ top:1040px; }} .hk-n {{ font:900 italic 190px Inter; letter-spacing:-.04em; color:{YEL}; text-shadow:0 10px 40px rgba(0,0,0,.6); line-height:1; }}
       .hk-l {{ display:inline-block; font:italic 700 74px 'Playfair Display Italic',serif; color:{CORAL}; background:rgba(255,255,255,.92); padding:0 26px 8px; border-radius:18px; }}
-      .title {{ top:1040px; }} .t1 {{ font:900 italic 84px Inter; letter-spacing:-.02em; text-shadow:0 6px 24px rgba(0,0,0,.7); line-height:1; }}
+      .title {{ top:1110px; }} .t1 {{ font:900 italic 84px Inter; letter-spacing:-.02em; text-shadow:0 6px 24px rgba(0,0,0,.7); line-height:1; }}
       .t2 {{ display:inline-block; font:italic 700 68px 'Playfair Display Italic',serif; margin-top:10px; padding:0 22px 8px; border-radius:16px; background:rgba(15,15,18,.78); }}
-      .sub {{ position:absolute; left:0; top:1225px; width:{W}px; text-align:center; font:600 62px Inter; color:#fff; letter-spacing:-.01em;
+      .sub {{ position:absolute; left:0; top:1310px; width:{W}px; text-align:center; font:600 62px Inter; color:#fff; letter-spacing:-.01em;
               text-shadow:0 0 3px #000, 0 0 3px #000, 0 4px 16px rgba(0,0,0,.8); }}
-      .billsov {{ top:520px; height:500px; }} .bl {{ position:absolute; left:{W - 420}px; width:330px; height:220px; border-radius:16px; background:#fff; color:#111; padding:20px; text-align:left; box-shadow:0 14px 40px rgba(0,0,0,.45); }}
-      #bl0 {{ top:0; }} #bl1 {{ top:90px; left:{W - 440}px; }} #bl2 {{ top:180px; }}
+      .billsov {{ top:1035px; height:240px; }} .bl {{ position:absolute; top:0; width:300px; height:210px; border-radius:16px; background:#fff; color:#111; padding:20px; text-align:left; box-shadow:0 14px 40px rgba(0,0,0,.45); }}
+      #bl0 {{ left:50px; }} #bl1 {{ left:390px; }} #bl2 {{ left:730px; }}
       .bl b {{ font:900 30px Inter; }} .bl i {{ display:block; height:12px; margin:12px 0; background:#DDD; border-radius:6px; width:70%; }}
       .bl em {{ position:absolute; right:20px; bottom:14px; font:900 60px Inter; color:{RED}; font-style:normal; }}
-      .chk {{ left:60px; width:auto; text-align:left; padding:18px 30px 18px 20px; border-radius:20px; background:rgba(255,255,255,.95); color:#111; font:800 40px Inter; display:flex; align-items:center; gap:18px; }}
+      .chk {{ left:60px; width:auto; text-align:left; padding:10px 26px 10px 14px; border-radius:18px; background:rgba(255,255,255,.95); color:#111; font:800 36px Inter; display:flex; align-items:center; gap:18px; }}
       .chk span {{ width:56px; height:56px; border-radius:50%; background:{GREEN}; color:#fff; font:900 36px/56px Inter; text-align:center; }}
-      .coinov {{ top:920px; }} .coin {{ margin:0 auto; width:190px; height:190px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#FFE58A,#E0A100); border:10px solid #B57F00; color:#7A5200; font:900 110px/170px Inter; }}
+      .coinov {{ top:1040px; left:{W - 330}px; width:300px; }} .coin {{ margin:0 auto; width:150px; height:150px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#FFE58A,#E0A100); border:10px solid #B57F00; color:#7A5200; font:900 86px/130px Inter; }}
       .coinl {{ font:900 italic 64px Inter; color:{YEL}; text-shadow:0 4px 20px rgba(0,0,0,.7); margin-top:10px; }}
-      .bubble {{ left:90px; top:930px; width:900px; text-align:left; padding:26px 32px; border-radius:30px; background:rgba(25,25,28,.92); }}
+      .bubble {{ left:90px; top:1060px; width:900px; text-align:left; padding:26px 32px; border-radius:30px; background:rgba(25,25,28,.92); }}
       .bh {{ font:700 32px Inter; opacity:.8; }} .bh b {{ display:inline-block; width:46px; height:46px; border-radius:50%; background:#444; text-align:center; line-height:46px; margin-right:10px; }}
       .bt {{ font:800 50px Inter; margin-top:12px; }} .bt u {{ text-decoration:none; background:{YEL}; color:#111; padding:0 8px; border-radius:8px; }}
-      .sigov {{ top:300px; }} .slogo {{ margin:0 auto; width:600px; padding:22px; border-radius:24px; background:#fff; box-shadow:0 14px 40px rgba(0,0,0,.4); }} .slogo img {{ width:100%; display:block; }}
-      .swa {{ display:inline-block; margin-top:640px; padding:22px 44px; border-radius:60px; background:#25D366; font:900 50px Inter; }}
+      .sigov {{ top:1040px; }} .slogo {{ margin:0 auto; width:560px; padding:22px; border-radius:24px; background:#fff; box-shadow:0 14px 40px rgba(0,0,0,.4); }} .slogo img {{ width:100%; display:block; }}
+      .swa {{ display:inline-block; margin-top:26px; padding:22px 44px; border-radius:60px; background:#25D366; font:900 50px Inter; }}
       .wm {{ position:absolute; right:40px; top:250px; width:230px; padding:8px 12px; background:#fff; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,.3); z-index:20; }}
       .wm img {{ display:block; width:100%; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
-      <div id="facewrap"><video id="face" class="clip" src="taglio.mp4" data-start="0" data-duration="{VID}" data-track-index="1" muted playsinline></video></div>
+      <div id="facewrap"><video id="face" class="clip" src="taglio_hd.mp4" data-start="0" data-duration="{VID}" data-track-index="1" muted playsinline></video></div>
 {chr(10).join(hosts)}
 {chr(10).join(ov_html)}
 {sub_html}
-      <div id="wm" class="clip wm" data-start="0" data-duration="{67.9}" data-track-index="9"><img src="assets/logo.png" alt="Risparmia Facile"></div>
+      <div id="wm" class="clip wm" data-start="0" data-duration="77.6" data-track-index="9"><img src="assets/logo.png" alt="Risparmia Facile"></div>
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
@@ -311,8 +314,9 @@ idx = f'''<!doctype html>
 '''
 open("index.html", "w").write(idx)
 # segnali per il mix dei suoni
-cues = [dict(t=a, n="whoosh", v=.5) for _, a, _ in FS] + [dict(t=a, n="pop", v=.4) for a, *_ in TITLES] + \
-       [dict(t=x, n="pop", v=.35) for x in (26.4, 28.8, 30.2)] + [dict(t=31.5, n="chime", v=.4), dict(t=0.05, n="whoosh", v=.4),
-       dict(t=16.0, n="thud", v=.4), dict(t=24.3, n="impact", v=.45), dict(t=44.4, n="notif", v=.4), dict(t=49.5, n="click", v=.5), dict(t=50.0, n="click", v=.5)]
-json.dump(dict(total=TOTAL, cues=cues, svolta=55.1), open("sfx.json", "w"), indent=1)
+cues = [dict(t=a, n="whoosh", v=.5) for _, a, _ in FS] + [dict(t=a + .02, n="pop", v=.4) for a, *_ in TITLES[1:]] + \
+       [dict(t=x, n="pop", v=.35) for x in (24.4, 27.4, 29.0)] + [dict(t=30.65, n="chime", v=.4), dict(t=13.5, n="thud", v=.4),
+       dict(t=22.2, n="impact", v=.45), dict(t=40.4, n="counter", v=.4), dict(t=42.1, n="impact", v=.4), dict(t=52.0, n="notif", v=.4),
+       dict(t=58.2, n="click", v=.5), dict(t=58.65, n="click", v=.5), dict(t=74.0, n="pop", v=.4)]
+json.dump(dict(total=TOTAL, cues=cues, svolta=63.9), open("sfx.json", "w"), indent=1)
 print("sottotitoli", len(subs), "durata", TOTAL)

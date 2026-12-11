@@ -43,7 +43,7 @@
   <div id="root" data-composition-id="f3" data-width="1080" data-height="1920" data-layout-allow-overlap>
   <div class="abs card old" id="f3-o"><small>Vecchia offerta</small><b>Prezzo variabile</b></div>
   <div class="abs card new" id="f3-n"><small>Nuova offerta</small><b>PREZZO FISSO</b><em>e più conveniente</em><div class="abs lock" id="f3-lk">🔒</div></div>
-  <div class="abs save" id="f3-s" style="opacity:0">−<span id="f3-v">0</span> €<small>all'anno</small></div>
+  
   <div id="f3-fl" class="abs" style="inset:0;background:#FFB13B"></div>
   </div>
   <script>
@@ -52,7 +52,7 @@
 tl.fromTo("#f3-o",{x:0,opacity:1},{x:-900,rotation:-12,opacity:0,duration:.5,ease:"power3.in"},0.6);
 tl.fromTo("#f3-n",{x:900,opacity:0},{x:0,opacity:1,duration:.5,ease:"back.out(1.4)"},0.9);
 tl.fromTo("#f3-lk",{scale:0,rotation:-30},{scale:1,rotation:0,duration:.35,ease:"back.out(2.5)"},1.6);
-tl.to("#f3-s",{opacity:1,duration:.2},2.4);(function(){const el=document.querySelector("#f3-v");const o={v:0};tl.to(o,{v:496,duration:1.0,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v);}},2.4);})();
+
     window.__timelines["f3"] = tl;
   </script>
 </template>

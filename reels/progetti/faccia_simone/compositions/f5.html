@@ -51,9 +51,9 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#f5-fl",{opacity:.55},{opacity:0,duration:.3,ease:"power2.out"},0);
 tl.set("#f5-a",{opacity:1},0);
-tl.to("#f5-w1",{backgroundColor:"#BBB",duration:.2},1.9);tl.to("#f5-w1 i",{x:0,duration:.2},1.9);
-tl.to("#f5-w2",{backgroundColor:"#BBB",duration:.2},2.4);tl.to("#f5-w2 i",{x:0,duration:.2},2.4);
-tl.fromTo("#f5-ok",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"back.out(1.8)"},3.2);
+tl.to("#f5-w1",{backgroundColor:"#BBB",duration:.2},1.0);tl.to("#f5-w1 i",{x:0,duration:.2},1.0);
+tl.to("#f5-w2",{backgroundColor:"#BBB",duration:.2},1.45);tl.to("#f5-w2 i",{x:0,duration:.2},1.45);
+tl.fromTo("#f5-ok",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"back.out(1.8)"},2.6);
     window.__timelines["f5"] = tl;
   </script>
 </template>
