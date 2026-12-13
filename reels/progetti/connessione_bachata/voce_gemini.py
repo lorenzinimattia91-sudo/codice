@@ -4,7 +4,7 @@ import base64, json, subprocess, sys, urllib.request
 VOICE = sys.argv[1] if len(sys.argv) > 1 else "Charon"
 MODEL = "gemini-3.8-flash-tts"
 STYLE = ("Leggi in italiano come un maestro esperto di bachata sensuale: voce profonda, calma, autorevole e ispirata, "
-         "quasi meditativa. Ritmo lento, pause lunghe e naturali tra le frasi, enfasi delicata sulle parole chiave. "
+         "Ritmo scorrevole e sicuro, da parlato naturale (circa tre parole al secondo), pause brevi tra le frasi, enfasi delicata sulle parole chiave. "
          "Nessun tono pubblicitario.\n\n")
 text = open("copione.txt").read()
 body = {"contents": [{"parts": [{"text": STYLE + text}]}],

@@ -1,0 +1,1671 @@
+{
+ "output": "reels/output/connessione_bachata.mp4",
+ "fit": "fill",
+ "transition": {
+  "type": "cut"
+ },
+ "segments": [
+  {
+   "type": "clip",
+   "src": "reels/input/connessione/clip3.mp4",
+   "start": 0,
+   "end": 3.6,
+   "speed": 0.837,
+   "mute": true,
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.9,
+    "brightness": -0.03
+   },
+   "punch_in": 0.0015
+  },
+  {
+   "type": "clip",
+   "src": "reels/input/connessione/clip1.mp4",
+   "start": 0,
+   "end": 4.7,
+   "speed": 1.0,
+   "mute": true,
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.9,
+    "brightness": -0.03
+   },
+   "punch_in": 0.0015
+  },
+  {
+   "type": "gradient",
+   "color": "#000000",
+   "color2": "#3A0508",
+   "duration": 5.2,
+   "grain": true,
+   "flash_in": true
+  },
+  {
+   "type": "gradient",
+   "color": "#000000",
+   "color2": "#2A1A05",
+   "duration": 3.0,
+   "grain": true,
+   "flash_in": true
+  },
+  {
+   "type": "clip",
+   "src": "reels/input/connessione/clip2.mp4",
+   "start": 0,
+   "end": 6.4,
+   "speed": 1.0,
+   "mute": true,
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.9,
+    "brightness": -0.03
+   },
+   "punch_in": 0.0015
+  },
+  {
+   "type": "gradient",
+   "color": "#000000",
+   "color2": "#2A1A05",
+   "duration": 7.1,
+   "grain": true,
+   "flash_in": true
+  },
+  {
+   "type": "clip",
+   "src": "reels/input/connessione/clip4.mp4",
+   "start": 0,
+   "end": 7.0,
+   "speed": 1.0,
+   "mute": true,
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.9,
+    "brightness": -0.03
+   },
+   "punch_in": 0.0015
+  },
+  {
+   "type": "gradient",
+   "color": "#000000",
+   "color2": "#3A0508",
+   "duration": 6.5,
+   "grain": true,
+   "flash_in": true
+  },
+  {
+   "type": "clip",
+   "src": "reels/input/connessione/clip3.mp4",
+   "start": 3.6,
+   "end": 8.8,
+   "speed": 0.578,
+   "mute": true,
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.9,
+    "brightness": -0.03
+   },
+   "punch_in": 0.0015
+  },
+  {
+   "type": "gradient",
+   "color": "#000000",
+   "color2": "#2A1A05",
+   "duration": 4.8,
+   "grain": true,
+   "flash_in": true
+  },
+  {
+   "type": "clip",
+   "src": "reels/input/connessione/clip4.mp4",
+   "start": 13.0,
+   "end": 17.4,
+   "speed": 1.0,
+   "mute": true,
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.9,
+    "brightness": -0.03
+   },
+   "punch_in": 0.0015
+  },
+  {
+   "type": "gradient",
+   "color": "#000000",
+   "color2": "#3A0508",
+   "duration": 2.6,
+   "grain": true,
+   "flash_in": true
+  },
+  {
+   "type": "clip",
+   "src": "reels/input/connessione/clip2.mp4",
+   "start": 6.4,
+   "end": 12.95,
+   "speed": 0.936,
+   "mute": true,
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.9,
+    "brightness": -0.03
+   },
+   "punch_in": 0.0015
+  },
+  {
+   "type": "clip",
+   "src": "reels/input/connessione/clip4.mp4",
+   "start": 17.4,
+   "end": 21.3,
+   "speed": 0.848,
+   "mute": true,
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.9,
+    "brightness": -0.03
+   },
+   "punch_in": 0.0015
+  },
+  {
+   "type": "gradient",
+   "color": "#000000",
+   "color2": "#3A0508",
+   "duration": 3.0,
+   "grain": true,
+   "flash_in": true
+  },
+  {
+   "type": "clip",
+   "src": "reels/input/connessione/clip4.mp4",
+   "start": 7.0,
+   "end": 13.0,
+   "speed": 0.69,
+   "mute": true,
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.9,
+    "brightness": -0.03
+   },
+   "punch_in": 0.0015
+  },
+  {
+   "type": "clip",
+   "src": "reels/input/connessione/clip1.mp4",
+   "start": 4.7,
+   "end": 10.3,
+   "speed": 1.018,
+   "mute": true,
+   "grade": {
+    "contrast": 1.08,
+    "saturation": 0.9,
+    "brightness": -0.03
+   },
+   "punch_in": 0.0015
+  },
+  {
+   "type": "gradient",
+   "color": "#000000",
+   "color2": "#2A1A05",
+   "duration": 2.6,
+   "grain": true,
+   "flash_in": true
+  },
+  {
+   "type": "gradient",
+   "color": "#000000",
+   "color2": "#3A0508",
+   "duration": 4.2,
+   "grain": true,
+   "flash_in": true
+  },
+  {
+   "type": "gradient",
+   "color": "#000000",
+   "color2": "#3A0508",
+   "duration": 6.3,
+   "grain": true,
+   "flash_in": true
+  }
+ ],
+ "texts": [
+  {
+   "start": 0.0,
+   "end": 2.2,
+   "pos": "top",
+   "margin_v": 360,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "LA CONNESSIONE",
+     "font": "Bebas Neue",
+     "size": 150,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 0.85,
+   "end": 2.2,
+   "pos": "top",
+   "margin_v": 540,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "non è il contatto.",
+     "font": "Playfair Display",
+     "size": 84,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 2.25,
+   "end": 4.3,
+   "pos": "top",
+   "margin_v": 360,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "È ciò che accade",
+     "font": "Playfair Display",
+     "size": 88,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 2.85,
+   "end": 4.3,
+   "pos": "top",
+   "margin_v": 470,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "attraverso il contatto.",
+     "font": "Playfair Display",
+     "size": 88,
+     "color": "#FFC23B",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 4.35,
+   "end": 6.6,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Siamo abituati a pensare…",
+     "font": "Playfair Display",
+     "size": 84,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 6.6,
+   "end": 9.0,
+   "pos": "top",
+   "margin_v": 440,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "PASSI",
+     "font": "Bebas Neue",
+     "size": 120,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 7.35,
+   "end": 9.0,
+   "pos": "top",
+   "margin_v": 560,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "FIGURE",
+     "font": "Bebas Neue",
+     "size": 120,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 8.1,
+   "end": 9.0,
+   "pos": "top",
+   "margin_v": 680,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "SEQUENZE",
+     "font": "Bebas Neue",
+     "size": 120,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 9.05,
+   "end": 11.2,
+   "pos": "top",
+   "margin_v": 700,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Ma c'è qualcosa",
+     "font": "Playfair Display",
+     "size": 96,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 9.7,
+   "end": 11.2,
+   "pos": "top",
+   "margin_v": 820,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "che viene prima.",
+     "font": "Playfair Display",
+     "size": 96,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 11.25,
+   "end": 14.2,
+   "pos": "top",
+   "margin_v": 760,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "LA CONNESSIONE",
+     "font": "Bebas Neue",
+     "size": 150,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 12.6,
+   "end": 14.2,
+   "pos": "top",
+   "margin_v": 940,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "E non è una sola.",
+     "font": "Playfair Display",
+     "size": 84,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 14.2,
+   "end": 17.2,
+   "pos": "top",
+   "margin_v": 520,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Connessione con…",
+     "font": "Playfair Display",
+     "size": 80,
+     "color": "#BDBDBD",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 14.8,
+   "end": 17.2,
+   "pos": "top",
+   "margin_v": 680,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "① IL SUOLO",
+     "font": "Bebas Neue",
+     "size": 130,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 15.6,
+   "end": 17.2,
+   "pos": "top",
+   "margin_v": 840,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "② LA MUSICA",
+     "font": "Bebas Neue",
+     "size": 130,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 16.6,
+   "end": 17.2,
+   "pos": "top",
+   "margin_v": 1000,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "③ IL PARTNER",
+     "font": "Bebas Neue",
+     "size": 130,
+     "color": "#E3262F",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 17.25,
+   "end": 19.75,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "TUTTO COMINCIA DA TERRA",
+     "font": "Bebas Neue",
+     "size": 104,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 19.85,
+   "end": 23.6,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "CAMBIO DI PESO",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 20.9,
+   "end": 23.6,
+   "pos": "top",
+   "margin_v": 440,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "PRESSIONE",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 22.0,
+   "end": 23.6,
+   "pos": "top",
+   "margin_v": 550,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "EQUILIBRIO",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 23.65,
+   "end": 30.7,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Il suolo ci restituisce energia",
+     "font": "Playfair Display",
+     "size": 72,
+     "color": "#BDBDBD",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 23.7,
+   "end": 30.7,
+   "pos": "top",
+   "margin_v": 1240,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "SUOLO",
+     "font": "Bebas Neue",
+     "size": 120,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 25.3,
+   "end": 30.7,
+   "pos": "top",
+   "margin_v": 1110,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "↑",
+     "font": "Bebas Neue",
+     "size": 110,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 26.2,
+   "end": 30.7,
+   "pos": "top",
+   "margin_v": 980,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "CORPO",
+     "font": "Bebas Neue",
+     "size": 120,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 27.0,
+   "end": 30.7,
+   "pos": "top",
+   "margin_v": 850,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "↑",
+     "font": "Bebas Neue",
+     "size": 110,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 27.5,
+   "end": 30.7,
+   "pos": "top",
+   "margin_v": 720,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "MOVIMENTO",
+     "font": "Bebas Neue",
+     "size": 120,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 28.4,
+   "end": 30.7,
+   "pos": "top",
+   "margin_v": 590,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "↑",
+     "font": "Bebas Neue",
+     "size": 110,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 29.4,
+   "end": 30.7,
+   "pos": "top",
+   "margin_v": 460,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "COMUNICAZIONE",
+     "font": "Bebas Neue",
+     "size": 120,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 30.75,
+   "end": 32.85,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "E qui accade qualcosa di straordinario.",
+     "font": "Playfair Display",
+     "size": 70,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 32.9,
+   "end": 37.7,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "PUNTI DI CONNESSIONE",
+     "font": "Bebas Neue",
+     "size": 104,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 35.05,
+   "end": 37.7,
+   "pos": "top",
+   "margin_v": 450,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "MANI",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 35.75,
+   "end": 37.7,
+   "pos": "top",
+   "margin_v": 560,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "BRACCIA",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 36.5,
+   "end": 37.7,
+   "pos": "top",
+   "margin_v": 670,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "BUSTO",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 37.1,
+   "end": 37.7,
+   "pos": "top",
+   "margin_v": 780,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "BACINO",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 37.75,
+   "end": 40.3,
+   "pos": "top",
+   "margin_v": 640,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "L'intenzione arriva al partner.",
+     "font": "Playfair Display",
+     "size": 78,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 39.85,
+   "end": 41.2,
+   "pos": "top",
+   "margin_v": 760,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Ma attenzione:",
+     "font": "Playfair Display",
+     "size": 78,
+     "color": "#BDBDBD",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 41.2,
+   "end": 44.2,
+   "pos": "top",
+   "margin_v": 860,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "NON SPINGERE",
+     "font": "Bebas Neue",
+     "size": 130,
+     "color": "#E3262F",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 41.75,
+   "end": 44.2,
+   "pos": "top",
+   "margin_v": 1000,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "NON TIRARE",
+     "font": "Bebas Neue",
+     "size": 130,
+     "color": "#E3262F",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 42.75,
+   "end": 44.2,
+   "pos": "top",
+   "margin_v": 1140,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "NON IMPORRE",
+     "font": "Bebas Neue",
+     "size": 130,
+     "color": "#E3262F",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 44.25,
+   "end": 49.2,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "CREA LE CONDIZIONI",
+     "font": "Bebas Neue",
+     "size": 104,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 46.4,
+   "end": 49.2,
+   "pos": "top",
+   "margin_v": 450,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "percepire",
+     "font": "Playfair Display",
+     "size": 84,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 47.35,
+   "end": 49.2,
+   "pos": "top",
+   "margin_v": 550,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "accogliere",
+     "font": "Playfair Display",
+     "size": 84,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 48.3,
+   "end": 49.2,
+   "pos": "top",
+   "margin_v": 650,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "trasformare",
+     "font": "Playfair Display",
+     "size": 84,
+     "color": "#FFC23B",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 49.25,
+   "end": 51.4,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Chi riceve non è un corpo passivo.",
+     "font": "Playfair Display",
+     "size": 70,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 51.45,
+   "end": 53.2,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "È PARTE ATTIVA DEL DIALOGO",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 53.25,
+   "end": 58.0,
+   "pos": "top",
+   "margin_v": 700,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "E POI… LA MUSICA",
+     "font": "Bebas Neue",
+     "size": 130,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 54.25,
+   "end": 58.0,
+   "pos": "top",
+   "margin_v": 860,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Non basta andare a tempo.",
+     "font": "Playfair Display",
+     "size": 80,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 55.4,
+   "end": 58.0,
+   "pos": "top",
+   "margin_v": 960,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Bisogna ascoltare ciò che suggerisce.",
+     "font": "Playfair Display",
+     "size": 64,
+     "color": "#BDBDBD",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 58.0,
+   "end": 62.4,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "SALIRE",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 58.8,
+   "end": 62.4,
+   "pos": "top",
+   "margin_v": 440,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "SCENDERE",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 59.55,
+   "end": 62.4,
+   "pos": "top",
+   "margin_v": 550,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "SOSPENDERE",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 60.45,
+   "end": 62.4,
+   "pos": "top",
+   "margin_v": 660,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "ACCELERARE",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 61.45,
+   "end": 62.4,
+   "pos": "top",
+   "margin_v": 770,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "RALLENTARE",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 62.45,
+   "end": 65.0,
+   "pos": "top",
+   "margin_v": 700,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "È qui che entra in gioco",
+     "font": "Playfair Display",
+     "size": 80,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 63.4,
+   "end": 65.0,
+   "pos": "top",
+   "margin_v": 820,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "L'EFFETTO FISARMONICA",
+     "font": "Bebas Neue",
+     "size": 124,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 65.0,
+   "end": 68.15,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Il corpo cambia livello",
+     "font": "Playfair Display",
+     "size": 76,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 67.55,
+   "end": 68.15,
+   "pos": "top",
+   "margin_v": 450,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "ALTO  ━━",
+     "font": "Bebas Neue",
+     "size": 110,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 66.9,
+   "end": 68.15,
+   "pos": "top",
+   "margin_v": 570,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "MEDIO  ━━",
+     "font": "Bebas Neue",
+     "size": 110,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 66.2,
+   "end": 68.15,
+   "pos": "top",
+   "margin_v": 690,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "BASSO  ━━",
+     "font": "Bebas Neue",
+     "size": 110,
+     "color": "#E3262F",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 68.15,
+   "end": 70.1,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "si espande · si raccoglie",
+     "font": "Playfair Display",
+     "size": 82,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 70.1,
+   "end": 72.0,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "si allunga · si comprime",
+     "font": "Playfair Display",
+     "size": 82,
+     "color": "#FFC23B",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 72.05,
+   "end": 73.3,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Non per aggiungere figure…",
+     "font": "Playfair Display",
+     "size": 76,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 73.3,
+   "end": 76.6,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "ma per dare forma fisica",
+     "font": "Playfair Display",
+     "size": 76,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 74.6,
+   "end": 76.6,
+   "pos": "top",
+   "margin_v": 440,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "ALLE SFUMATURE DELLA MUSICA",
+     "font": "Bebas Neue",
+     "size": 96,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 76.65,
+   "end": 79.6,
+   "pos": "top",
+   "margin_v": 760,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "E quando tutto questo si integra…",
+     "font": "Playfair Display",
+     "size": 80,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 78.2,
+   "end": 79.6,
+   "pos": "top",
+   "margin_v": 880,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "SUCCEDE QUALCOSA DI DIVERSO",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 79.65,
+   "end": 82.1,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Non più azioni separate.",
+     "font": "Playfair Display",
+     "size": 80,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 82.15,
+   "end": 83.3,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "DIVENTA CONTINUO",
+     "font": "Bebas Neue",
+     "size": 120,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 83.35,
+   "end": 88.3,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "UN'ONDA",
+     "font": "Bebas Neue",
+     "size": 120,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 84.05,
+   "end": 88.3,
+   "pos": "top",
+   "margin_v": 450,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "SUOLO →",
+     "font": "Bebas Neue",
+     "size": 96,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 85.25,
+   "end": 88.3,
+   "pos": "top",
+   "margin_v": 550,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "CORPO →",
+     "font": "Bebas Neue",
+     "size": 96,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 86.5,
+   "end": 88.3,
+   "pos": "top",
+   "margin_v": 650,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "ALTRO CORPO →",
+     "font": "Bebas Neue",
+     "size": 96,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 87.45,
+   "end": 88.3,
+   "pos": "top",
+   "margin_v": 750,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "TRASFORMAZIONE",
+     "font": "Bebas Neue",
+     "size": 96,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 88.35,
+   "end": 91.35,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "La vera connessione",
+     "font": "Playfair Display",
+     "size": 84,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 89.6,
+   "end": 91.35,
+   "pos": "top",
+   "margin_v": 450,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "NON È MUOVERE QUALCUNO",
+     "font": "Bebas Neue",
+     "size": 100,
+     "color": "#E3262F",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 91.4,
+   "end": 93.8,
+   "pos": "top",
+   "margin_v": 330,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "È creare un",
+     "font": "Playfair Display",
+     "size": 84,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 92.3,
+   "end": 93.8,
+   "pos": "top",
+   "margin_v": 440,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "DIALOGO",
+     "font": "Bebas Neue",
+     "size": 150,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 93.85,
+   "end": 96.4,
+   "pos": "top",
+   "margin_v": 700,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "SENTIRE",
+     "font": "Bebas Neue",
+     "size": 130,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 94.8,
+   "end": 96.4,
+   "pos": "top",
+   "margin_v": 840,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "INTERPRETARE",
+     "font": "Bebas Neue",
+     "size": 130,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 95.7,
+   "end": 96.4,
+   "pos": "top",
+   "margin_v": 980,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "DIVENTARE MOVIMENTO",
+     "font": "Bebas Neue",
+     "size": 120,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 96.45,
+   "end": 100.6,
+   "pos": "top",
+   "margin_v": 640,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "La differenza tra",
+     "font": "Playfair Display",
+     "size": 80,
+     "color": "#BDBDBD",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 97.75,
+   "end": 100.6,
+   "pos": "top",
+   "margin_v": 760,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "ESEGUIRE UNA BACHATA",
+     "font": "Bebas Neue",
+     "size": 110,
+     "color": "#BDBDBD",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 98.75,
+   "end": 100.6,
+   "pos": "top",
+   "margin_v": 900,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "e imparare davvero",
+     "font": "Playfair Display",
+     "size": 80,
+     "color": "#FFFFFF",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 99.85,
+   "end": 100.6,
+   "pos": "top",
+   "margin_v": 1010,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "AD ABITARLA",
+     "font": "Bebas Neue",
+     "size": 150,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 100.65,
+   "end": 106.9,
+   "pos": "top",
+   "margin_v": 560,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "SABOR LATINO",
+     "font": "Bebas Neue",
+     "size": 150,
+     "color": "#FFFFFF",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 100.65,
+   "end": 106.9,
+   "pos": "top",
+   "margin_v": 710,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "DANCE EXPERIENCE",
+     "font": "Bebas Neue",
+     "size": 90,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 102.35,
+   "end": 106.9,
+   "pos": "top",
+   "margin_v": 900,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "Non imparare soltanto a ballare.",
+     "font": "Playfair Display",
+     "size": 70,
+     "color": "#BDBDBD",
+     "italic": true
+    }
+   ]
+  },
+  {
+   "start": 103.85,
+   "end": 106.9,
+   "pos": "top",
+   "margin_v": 1000,
+   "anim": "pop",
+   "lines": [
+    {
+     "text": "IMPARA A SENTIRE",
+     "font": "Bebas Neue",
+     "size": 130,
+     "color": "#FFC23B",
+     "italic": false
+    }
+   ]
+  },
+  {
+   "start": 104.8,
+   "end": 106.9,
+   "pos": "top",
+   "margin_v": 1160,
+   "anim": "fade",
+   "lines": [
+    {
+     "text": "saborlatinolivorno.com",
+     "font": "Montserrat",
+     "size": 56,
+     "color": "#BDBDBD",
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "vignette": true,
+ "progress_bar": false,
+ "voiceover": {
+  "src": "reels/progetti/connessione_bachata/assets/voce_final.wav",
+  "start": 0,
+  "volume": 1.0
+ },
+ "music": {
+  "src": ".claude/skills/promo-video/music/inspired-ambient-141686.mp3",
+  "volume": 0.14,
+  "duck": true,
+  "fade_in": 1,
+  "fade_out": 2.5
+ },
+ "sfx_on_flash": true,
+ "sfx_volume": 0.25
+}
