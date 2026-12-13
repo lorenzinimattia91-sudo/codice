@@ -69,3 +69,27 @@ L'utente ha fretta: dai sempre un tempo di consegna realistico e aggiornalo.
   mandare, poi `SendUserFile` e un riassunto breve di cosa c'è e cosa si può migliorare.
 - Video, clip e render non vanno nel repo (.gitignore); committa script, piani, voce e copione sul ramo di lavoro.
 - Chiusura: "Sabor Latino Dance Experience" + saborlatinolivorno.com (+ frase finale del copione).
+
+## 5. Risultati del modello (reel "LA CONNESSIONE", 1:44, dati a 90 minuti dalla pubblicazione)
+Pubblicato in collaborazione con mattia_y_tonia_bachata + altri 3 account; copertina = infografica del triangolo
+SUOLO / MUSICA / PARTNER.
+- 847 visualizzazioni (507 account), tempo medio di visione 15 s, 37 like, 2 commenti, 6 condivisioni,
+  **16 salvataggi**, 3 nuovi follower. Provenienza: Feed 50%, Tab Reels 41%, Esplora 6%.
+- Giudizio dell'utente: **ottima partenza per un reel oltre i 90 s**. Il formato funziona: da rifare uguale.
+- Lezioni:
+  - I salvataggi alti (~2% delle visualizzazioni) confermano che il contenuto "da maestro" che spiega viene
+    conservato: tieni il tono tecnico e le infografiche che riassumono il concetto.
+  - La curva di ritenzione cala molto nei primi 3-5 s, poi resta stabile fino alla fine. Il punto da migliorare
+    è il gancio: animazione già entro 2 s, prima frase brevissima e forte, la grafica più chiara possibile
+    nel primo fotogramma.
+  - Un'infografica pulita funziona bene come copertina.
+  - Le collaborazioni con i ballerini delle clip portano Feed e Tab Reels.
+- File: progetto `reels/progetti/connessione_bachata/` (copione.txt, voce_gemini.py, plan.py, gfx_v2/build.py,
+  merge_v2.py, cut_v3.sh). Il video finale era `reels/output/connessione_bachata_v3.mp4`, non salvato nel repo.
+
+## 6. Procedura rapida per il prossimo reel di ballo
+1. Copione dell'utente (sviluppato, non modificato) → `copione.txt`.
+2. `voce_gemini.py` → taglia le istruzioni lette per sbaglio → silenceremove + atempo → trascrizione base.
+3. Foglio provini degli spezzoni → abbinamento clip ↔ frase → `plan.py` (base con render_reel, transizioni cut).
+4. `gfx_v2/build.py`: una grafica per ogni momento senza clip + apertura di 2-2,5 s tra le prime due clip → render.
+5. `merge_v2.py` → controllo del foglio provini → consegna compressa (~40 MB). Modifiche: solo dove servono.
