@@ -4,10 +4,10 @@ W, H = 1080, 1920
 GOLD, RED, WHITE, GREY = "#FFC23B", "#E3262F", "#FFFFFF", "#BDBDBD"
 # (inizio nel reel, durata, nome grafica, righe [(t_assoluto, testo, stile, colore)])
 CARDS = [
- (2.2, 4.35, "contact", [(2.25, "È ciò che accade", "i", WHITE), (2.85, "ATTRAVERSO IL CONTATTO", "b", GOLD), (4.33, "Quando balliamo Bachata,", "i", WHITE), (5.59, "siamo abituati a pensare…", "i", GREY)]),
+ (2.2, 2.3, "contact", [(2.25, "È ciò che accade", "i", WHITE), (2.85, "ATTRAVERSO IL CONTATTO", "b", GOLD)]),
  (9.0, 5.2, "spark", [(9.05, "Ma c'è qualcosa che viene prima…", "i", WHITE)]),
  (14.2, 3.0, "triad", [(14.2, "Connessione con…", "i", GREY)]),
- (23.6, 7.1, "rise", [(23.65, "Il suolo ci restituisce energia", "i", WHITE), (27.0, "attraversa il corpo, si organizza nel movimento", "s", GREY), (29.4, "COMUNICAZIONE", "b", GOLD)]),
+ (23.6, 7.1, "rise2", [(23.65, "Il suolo ci restituisce", "i", WHITE), (24.85, "ENERGIA", "b", GOLD)]),
  (37.7, 6.5, "noforce", [(37.75, "L'intenzione arriva al partner.", "i", WHITE), (39.85, "Ma attenzione:", "i", GREY)]),
  (53.2, 4.8, "music", [(53.25, "E POI… LA MUSICA", "b", GOLD), (54.25, "Non basta andare a tempo.", "i", WHITE), (55.4, "Bisogna ascoltare ciò che suggerisce.", "s", GREY)]),
  (62.4, 2.6, "accordion", [(62.45, "È qui che entra in gioco", "i", WHITE), (63.4, "L'EFFETTO FISARMONICA", "b", GOLD)]),
@@ -138,6 +138,42 @@ def gfx(kind, c, t0, d):
               f'tl.to("#{c}l",{{opacity:.35,duration:.4}},3.4);'
               f'tl.fromTo("#{c}r",{{x:300,opacity:0}},{{x:0,opacity:1,duration:.5,ease:"power3.out"}},3.4);')
         return svg(inner), js
+    if kind == "rise2":  # 0-2.7 s grafica: suolo che si accende + colonna d'energia; poi clip con particelle e parole chiave
+        inner = (f'<defs><linearGradient id="{c}col" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{GOLD}" stop-opacity=".95"/>'
+                 f'<stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></linearGradient>'
+                 f'<radialGradient id="{c}fl"><stop offset="0" stop-color="{GOLD}" stop-opacity=".8"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient></defs>'
+                 f'<ellipse id="{c}pool" cx="540" cy="565" rx="420" ry="46" fill="url(#{c}fl)"/>'
+                 f'<rect x="90" y="560" width="900" height="8" rx="4" fill="{GOLD}" id="{c}gr"/>'
+                 f'<rect id="{c}colm" x="470" y="40" width="140" height="525" rx="70" fill="url(#{c}col)"/>'
+                 f'{fig(c+"f", 540, 560, 1.25, "#111")}')
+        js = (f'tl.fromTo("#{c}gr",{{scaleX:0,transformOrigin:"540px 564px"}},{{scaleX:1,duration:.4,ease:"power3.out"}},0.0);'
+              f'tl.fromTo("#{c}pool",{{scale:0,opacity:0,transformOrigin:"540px 565px"}},{{scale:1,opacity:1,duration:.5,ease:"power2.out"}},0.2);'
+              f'tl.fromTo("#{c}colm",{{scaleY:0,transformOrigin:"540px 565px"}},{{scaleY:1,duration:1.2,ease:"power2.inOut"}},0.6);'
+              f'tl.fromTo("#{c}f",{{opacity:0}},{{opacity:1,duration:.3}},0.1);')
+        for k in range(10):
+            x = 380 + (k * 53) % 320
+            inner += f'<circle id="{c}p{k}" cx="{x}" cy="560" r="{6 + k % 3 * 3}" fill="{GOLD}" style="filter:drop-shadow(0 0 8px {GOLD})"/>'
+            js += f'tl.fromTo("#{c}p{k}",{{y:0,opacity:1}},{{y:-{380 + k * 17 % 140},opacity:0,duration:1.1,ease:"power1.out",repeat:1}},{A(0.5 + k * 0.1)});'
+        # parte 2: clip (specchiata) con particelle che salgono e parole chiave
+        CL = 2.7
+        part = (f'<video id="{c}vid" class="clip vid" src="assets/clips/clip4.mp4" muted playsinline data-start="{{T0+{CL}}}" '
+                f'data-duration="{7.1 - CL:.2f}" data-media-start="3.0" data-playback-rate="0.9" data-track-index="2"></video>'
+                f'<div id="{c}v" class="clip vwrap" data-start="{{T0+{CL}}}" data-duration="{7.1 - CL:.2f}" data-track-index="3"><div class="vshade"></div>')
+        for k in range(16):
+            x = 80 + (k * 137) % 920
+            part += f'<i id="{c}q{k}" class="spark" style="left:{x}px"></i>'
+        part += (f'<div id="{c}m1" class="kw" style="top:330px">MOVIMENTO</div>'
+                 f'<div id="{c}m2" class="kw" style="top:330px;color:{GOLD}">COMUNICAZIONE</div>'
+                 + "".join(f'<i id="{c}r{k}" class="ripple"></i>' for k in range(3)) + '</div>')
+        js += f'tl.fromTo("#{c}vid",{{opacity:0}},{{opacity:1,duration:.25}},{CL});'
+        for k in range(16):
+            js += f'tl.fromTo("#{c}q{k}",{{y:0,opacity:0}},{{keyframes:{{y:[0,-700,-1300],opacity:[0,1,0]}},duration:{1.6 + k % 4 * .25:.2f},repeat:2,ease:"none"}},{A(CL + k * 0.09)});'
+        js += (f'tl.fromTo("#{c}m1",{{opacity:0,y:40,filter:"blur(10px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:.35}},{A(27.5 - 23.6)});'
+               f'tl.to("#{c}m1",{{opacity:0,y:-60,filter:"blur(12px)",duration:.25}},{A(29.3 - 23.6)});'
+               f'tl.fromTo("#{c}m2",{{opacity:0,scale:1.8,filter:"blur(14px)"}},{{opacity:1,scale:1,filter:"blur(0px)",duration:.3,ease:"power4.in"}},{A(29.4 - 23.6)});')
+        for k in range(3):
+            js += f'tl.fromTo("#{c}r{k}",{{scale:.2,opacity:1}},{{scale:5,opacity:0,duration:1.1,ease:"power2.out"}},{A(29.45 - 23.6 + k * 0.3)});'
+        return svg(inner) + "@@PART@@" + part, js
     if kind == "contact":  # due sagome, le mani si toccano, l'energia passa attraverso il contatto
         inner = (f'<defs><radialGradient id="{c}gl"><stop offset="0" stop-color="{GOLD}" stop-opacity=".95"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient></defs>'
                  f'<line x1="60" y1="560" x2="1020" y2="560" stroke="rgba(255,194,59,.35)" stroke-width="6"/>'
@@ -146,13 +182,13 @@ def gfx(kind, c, t0, d):
                  f'<path id="{c}en" d="M372 560 L400 430 L400 324 L495 380 L585 380 L680 324 L680 430 L708 560" stroke="{GOLD}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="900" stroke-dashoffset="900" style="filter:drop-shadow(0 0 14px {GOLD})"/>')
         for k in range(3):
             inner += f'<circle id="{c}w{k}" cx="540" cy="380" r="40" fill="none" stroke="{GOLD}" stroke-width="5" opacity="0"/>'
-        js = (f'tl.fromTo("#{c}a",{{x:-120,opacity:0}},{{x:0,opacity:1,duration:.5,ease:"power3.out"}},0.0);'
-              f'tl.fromTo("#{c}b",{{x:120,opacity:0}},{{x:0,opacity:1,duration:.5,ease:"power3.out"}},0.0);'
-              f'tl.fromTo("#{c}glow",{{scale:0,opacity:0,transformOrigin:"540px 380px"}},{{scale:1,opacity:1,duration:.4,ease:"back.out(2.5)"}},0.45);'
-              f'tl.to("#{c}en",{{strokeDashoffset:0,duration:1.6,ease:"power1.inOut"}},0.65);'
-              f'tl.to("#{c}b",{{keyframes:{{x:[0,10,-6,0]}},duration:.5}},2.1);')
+        js = (f'tl.fromTo("#{c}a",{{x:-120,opacity:0}},{{x:0,opacity:1,duration:.3,ease:"power3.out"}},0.0);'
+              f'tl.fromTo("#{c}b",{{x:120,opacity:0}},{{x:0,opacity:1,duration:.3,ease:"power3.out"}},0.0);'
+              f'tl.fromTo("#{c}glow",{{scale:0,opacity:0,transformOrigin:"540px 380px"}},{{scale:1,opacity:1,duration:.3,ease:"back.out(2.5)"}},0.3);'
+              f'tl.to("#{c}en",{{strokeDashoffset:0,duration:1.1,ease:"power1.inOut"}},0.4);'
+              f'tl.to("#{c}b",{{keyframes:{{x:[0,10,-6,0]}},duration:.4}},1.4);')
         for k in range(3):
-            js += f'tl.fromTo("#{c}w{k}",{{scale:.3,opacity:1,transformOrigin:"540px 380px"}},{{scale:4,opacity:0,duration:1.2,ease:"power2.out"}},{A(1.2+k*0.5)});'
+            js += f'tl.fromTo("#{c}w{k}",{{scale:.3,opacity:1,transformOrigin:"540px 380px"}},{{scale:4,opacity:0,duration:1.2,ease:"power2.out"}},{A(0.9+k*0.35)});'
         return svg(inner), js
     return "", ""
 
@@ -162,6 +198,10 @@ def main():
     for n, (a, d, kind, lines) in enumerate(CARDS):
         c = f"c{n}"
         gh, gjs = gfx(kind, c, a, d)
+        part = ""
+        if "@@PART@@" in gh:
+            gh, part = gh.split("@@PART@@")
+            part = part.replace("{T0+", "").replace("2.7}", f"{t + 2.7:.2f}")
         rows = ""
         y = 1060
         for k, (lt, tx, st, col) in enumerate(lines):
@@ -176,7 +216,7 @@ def main():
    style="background:radial-gradient(120% 80% at 50% 38%, {bg} 0%, #000 75%)">
   <div class="gwrap">{gh}</div>
   <svg class="conn" width="1080" height="130"><path id="{c}cn" d="M 540 4 C 680 30, 400 70, 560 96 S 520 120, 540 126" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6" stroke-dasharray="14 12" /></svg>
-  {rows}</div>''')
+  {rows}</div>{part}''')
         js_all.append(f'tl.fromTo("#{c} .gwrap",{{scale:1}},{{scale:1.04,duration:{d},ease:"none"}},{t:.2f});')
         js_all.append(f'tl.fromTo("#{c}cn",{{opacity:0}},{{opacity:1,duration:.4}},{t + .2:.2f});')
         js_all.append(gjs.replace("},", "},").replace(f'}},', '},') if False else "")
@@ -191,6 +231,11 @@ def main():
 .sc{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;overflow:hidden}}
 .gwrap{{position:absolute;left:0;top:300px;width:{W}px;height:620px;transform-origin:50% 60%;scale:1.3}}
 .conn{{position:absolute;left:0;top:925px}}
+.vwrap{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;overflow:hidden}} .vid{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:cover}}
+.vshade{{position:absolute;inset:0;background:linear-gradient(#000c 0%,#0006 35%,#0000 55%,#0008 100%)}}
+.spark{{position:absolute;top:1880px;width:10px;height:44px;border-radius:6px;background:linear-gradient(#FFC23B00,#FFC23B);box-shadow:0 0 14px #FFC23B}}
+.kw{{position:absolute;left:0;width:{W}px;text-align:center;font:900 96px Inter;color:#fff;letter-spacing:-.01em;text-shadow:0 6px 30px #000}}
+.ripple{{position:absolute;left:490px;top:780px;width:100px;height:100px;border-radius:50%;border:6px solid #FFC23B}}
 .ln{{position:absolute;left:0;width:{W}px;text-align:center;white-space:nowrap;letter-spacing:-.01em}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{tot:.2f}" data-width="{W}" data-height="{H}">

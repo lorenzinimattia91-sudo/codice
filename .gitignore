@@ -25,3 +25,5 @@ reels/progetti/*/assets/clips/
 reels/progetti/*/gfx_v2/*.mp4
 reels/progetti/*/gfx_v2/renders/
 node_modules/
+reels/progetti/*/gfx_v2/assets/clips/
+reels/progetti/*/gfx_v2/.hyperframes/

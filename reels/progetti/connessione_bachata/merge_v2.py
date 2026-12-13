@@ -2,7 +2,7 @@
 """Versione 2: inserisce gfx_v2/gfx.mp4 nel reel v1 al posto delle schermate di solo testo (audio invariato)."""
 import subprocess, sys
 sys.path.insert(0, "gfx_v2")
-CARDS = [(2.2, 4.35), (9.0, 5.2), (14.2, 3.0), (23.6, 7.1), (37.7, 6.5), (53.2, 4.8), (62.4, 2.6), (76.6, 3.0), (93.8, 2.6), (96.4, 4.2)]
+CARDS = [(2.2, 2.3), (9.0, 5.2), (14.2, 3.0), (23.6, 7.1), (37.7, 6.5), (53.2, 4.8), (62.4, 2.6), (76.6, 3.0), (93.8, 2.6), (96.4, 4.2)]
 V1, GFX, OUT = "../../output/connessione_bachata.mp4", "gfx_v2/gfx.mp4", "../../output/connessione_bachata_v2.mp4"
 f, g, last = [], 0.0, "0:v"
 for k, (a, d) in enumerate(CARDS):
