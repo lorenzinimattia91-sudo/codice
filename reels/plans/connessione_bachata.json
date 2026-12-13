@@ -16,8 +16,7 @@
     "contrast": 1.08,
     "saturation": 0.9,
     "brightness": -0.03
-   },
-   "punch_in": 0.0015
+   }
   },
   {
    "type": "clip",
@@ -30,8 +29,7 @@
     "contrast": 1.08,
     "saturation": 0.9,
     "brightness": -0.03
-   },
-   "punch_in": 0.0015
+   }
   },
   {
    "type": "gradient",
@@ -60,8 +58,7 @@
     "contrast": 1.08,
     "saturation": 0.9,
     "brightness": -0.03
-   },
-   "punch_in": 0.0015
+   }
   },
   {
    "type": "gradient",
@@ -82,8 +79,7 @@
     "contrast": 1.08,
     "saturation": 0.9,
     "brightness": -0.03
-   },
-   "punch_in": 0.0015
+   }
   },
   {
    "type": "gradient",
@@ -104,8 +100,7 @@
     "contrast": 1.08,
     "saturation": 0.9,
     "brightness": -0.03
-   },
-   "punch_in": 0.0015
+   }
   },
   {
    "type": "gradient",
@@ -126,8 +121,7 @@
     "contrast": 1.08,
     "saturation": 0.9,
     "brightness": -0.03
-   },
-   "punch_in": 0.0015
+   }
   },
   {
    "type": "gradient",
@@ -148,8 +142,7 @@
     "contrast": 1.08,
     "saturation": 0.9,
     "brightness": -0.03
-   },
-   "punch_in": 0.0015
+   }
   },
   {
    "type": "clip",
@@ -162,8 +155,7 @@
     "contrast": 1.08,
     "saturation": 0.9,
     "brightness": -0.03
-   },
-   "punch_in": 0.0015
+   }
   },
   {
    "type": "gradient",
@@ -184,8 +176,7 @@
     "contrast": 1.08,
     "saturation": 0.9,
     "brightness": -0.03
-   },
-   "punch_in": 0.0015
+   }
   },
   {
    "type": "clip",
@@ -198,8 +189,7 @@
     "contrast": 1.08,
     "saturation": 0.9,
     "brightness": -0.03
-   },
-   "punch_in": 0.0015
+   }
   },
   {
    "type": "gradient",

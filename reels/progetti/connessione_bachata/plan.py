@@ -7,7 +7,7 @@ segs, texts = [], []
 
 def clip(n, a, b, dur):  # porta il tratto a-b della clip a durare dur (rallenty se serve)
     segs.append({"type": "clip", "src": f"{IN}clip{n}.mp4", "start": a, "end": b, "speed": round((b - a) / dur, 3),
-                 "mute": True, "grade": {"contrast": 1.08, "saturation": 0.9, "brightness": -0.03}, "punch_in": 0.0015})
+                 "mute": True, "grade": {"contrast": 1.08, "saturation": 0.9, "brightness": -0.03}})
 
 def card(dur, c2="#3A0508"):
     segs.append({"type": "gradient", "color": "#000000", "color2": c2, "duration": dur, "grain": True, "flash_in": True})
