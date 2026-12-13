@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "historyId": "e2931340-84e7-4f56-9399-402b23b8b99d",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/PlayfairDisplay-Italic.ttf": {
+      "hash": "a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b",
+      "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/a5/a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b"
+    },
+    "build.py": {
+      "hash": "49fbba365ed0864962535cebfec54230c9f1e5e81bccc66879b98d66d127631b",
+      "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/49/49fbba365ed0864962535cebfec54230c9f1e5e81bccc66879b98d66d127631b"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "7e5af76a1574ea74b2285776f6d1682d66977ba6fe2b3baab4131208dd3cd5ee",
+      "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/7e/7e5af76a1574ea74b2285776f6d1682d66977ba6fe2b3baab4131208dd3cd5ee"
+    },
+    "package.json": {
+      "hash": "deb5d40db857bd5e7d3ab087fce17a12f7e7d61d32c2b7aa02d1778270253b66",
+      "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/de/deb5d40db857bd5e7d3ab087fce17a12f7e7d61d32c2b7aa02d1778270253b66"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  }
+}
