@@ -148,7 +148,7 @@ def main():
         rows = ""
         y = 1060
         for k, (lt, tx, st, col) in enumerate(lines):
-            fs = {"b": 92, "i": 66, "s": 46}[st]
+            fs = int(min({"b": 92, "i": 66, "s": 46}[st], 980 / (len(tx) * {"b": .64, "i": .46, "s": .5}[st])))
             fam = {"b": "Inter", "i": "Playfair Display", "s": "Inter"}[st]
             rows += (f'<div id="{c}l{k}" class="ln" style="top:{y}px;font-family:{fam};font-size:{fs}px;font-weight:{900 if st=="b" else 600};'
                      f'font-style:{"italic" if st=="i" else "normal"};color:{col}">{tx}</div>')
@@ -172,7 +172,7 @@ def main():
 <style>*{{margin:0;padding:0;box-sizing:border-box}} html,body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
 #root{{position:relative;width:{W}px;height:{H}px}}
 .sc{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;overflow:hidden}}
-.gwrap{{position:absolute;left:0;top:300px;width:{W}px;height:620px;transform-origin:50% 50%}}
+.gwrap{{position:absolute;left:0;top:300px;width:{W}px;height:620px;transform-origin:50% 60%;scale:1.3}}
 .conn{{position:absolute;left:0;top:925px}}
 .ln{{position:absolute;left:0;width:{W}px;text-align:center;white-space:nowrap;letter-spacing:-.01em}}
 </style></head><body>

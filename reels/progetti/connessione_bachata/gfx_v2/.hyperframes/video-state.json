@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "e2931340-84e7-4f56-9399-402b23b8b99d",
-  "currentRevision": null,
+  "currentRevision": "885bedaf-f2c8-4a81-9798-d89e250cddfd",
   "pendingChanges": false,
   "files": {
     "assets/fonts/PlayfairDisplay-Italic.ttf": {
@@ -9,23 +9,43 @@
       "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/a5/a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b"
     },
     "build.py": {
-      "hash": "49fbba365ed0864962535cebfec54230c9f1e5e81bccc66879b98d66d127631b",
-      "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/49/49fbba365ed0864962535cebfec54230c9f1e5e81bccc66879b98d66d127631b"
+      "hash": "12fb2b2b903657bd10011aed125a47b46b6bf33c2683bd89512ad024893d97c5",
+      "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/12/12fb2b2b903657bd10011aed125a47b46b6bf33c2683bd89512ad024893d97c5"
     },
     "hyperframes.json": {
       "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
       "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
     },
     "index.html": {
-      "hash": "7e5af76a1574ea74b2285776f6d1682d66977ba6fe2b3baab4131208dd3cd5ee",
-      "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/7e/7e5af76a1574ea74b2285776f6d1682d66977ba6fe2b3baab4131208dd3cd5ee"
+      "hash": "c06ed5943ea73c04c20f9745403e36401ab2d944714ae49c0a2ebd1a8a718c00",
+      "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/c0/c06ed5943ea73c04c20f9745403e36401ab2d944714ae49c0a2ebd1a8a718c00"
     },
     "package.json": {
       "hash": "deb5d40db857bd5e7d3ab087fce17a12f7e7d61d32c2b7aa02d1778270253b66",
       "content": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/de/deb5d40db857bd5e7d3ab087fce17a12f7e7d61d32c2b7aa02d1778270253b66"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "885bedaf-f2c8-4a81-9798-d89e250cddfd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797170200499,
+      "endedAt": 1797170200501,
+      "files": {
+        "build.py": {
+          "before": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/49/49fbba365ed0864962535cebfec54230c9f1e5e81bccc66879b98d66d127631b",
+          "after": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/12/12fb2b2b903657bd10011aed125a47b46b6bf33c2683bd89512ad024893d97c5"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/7e/7e5af76a1574ea74b2285776f6d1682d66977ba6fe2b3baab4131208dd3cd5ee",
+          "after": "/root/.cache/hyperframes/history/e2931340-84e7-4f56-9399-402b23b8b99d/blobs/c0/c06ed5943ea73c04c20f9745403e36401ab2d944714ae49c0a2ebd1a8a718c00"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -35,5 +55,16 @@
     "latest": null,
     "revisions": {},
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "fa7bbe47-2f70-40f0-9a3e-7ca419c28de9",
+      "completedAt": 1797170183267,
+      "output": "/home/user/codice/reels/progetti/connessione_bachata/gfx_v2/gfx.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
