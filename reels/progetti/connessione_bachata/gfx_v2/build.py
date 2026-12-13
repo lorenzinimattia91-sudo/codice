@@ -4,6 +4,7 @@ W, H = 1080, 1920
 GOLD, RED, WHITE, GREY = "#FFC23B", "#E3262F", "#FFFFFF", "#BDBDBD"
 # (inizio nel reel, durata, nome grafica, righe [(t_assoluto, testo, stile, colore)])
 CARDS = [
+ (2.2, 4.35, "contact", [(2.25, "È ciò che accade", "i", WHITE), (2.85, "ATTRAVERSO IL CONTATTO", "b", GOLD), (4.33, "Quando balliamo Bachata,", "i", WHITE), (5.59, "siamo abituati a pensare…", "i", GREY)]),
  (9.0, 5.2, "spark", [(9.05, "Ma c'è qualcosa che viene prima…", "i", WHITE), (11.25, "LA CONNESSIONE", "b", GOLD), (12.6, "E non è una sola.", "i", WHITE)]),
  (14.2, 3.0, "triad", [(14.2, "Connessione con…", "i", GREY)]),
  (23.6, 7.1, "rise", [(23.65, "Il suolo ci restituisce energia", "i", WHITE), (27.0, "attraversa il corpo, si organizza nel movimento", "s", GREY), (29.4, "COMUNICAZIONE", "b", GOLD)]),
@@ -136,6 +137,22 @@ def gfx(kind, c, t0, d):
               f'tl.fromTo("#{c}vs",{{opacity:0}},{{opacity:1,duration:.3}},1.8);'
               f'tl.to("#{c}l",{{opacity:.35,duration:.4}},3.4);'
               f'tl.fromTo("#{c}r",{{x:300,opacity:0}},{{x:0,opacity:1,duration:.5,ease:"power3.out"}},3.4);')
+        return svg(inner), js
+    if kind == "contact":  # due sagome, le mani si toccano, l'energia passa attraverso il contatto
+        inner = (f'<defs><radialGradient id="{c}gl"><stop offset="0" stop-color="{GOLD}" stop-opacity=".95"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient></defs>'
+                 f'<line x1="60" y1="560" x2="1020" y2="560" stroke="rgba(255,194,59,.35)" stroke-width="6"/>'
+                 f'{fig(c+"a", 400, 560)}{fig(c+"b", 680, 560, face=-1)}'
+                 f'<circle id="{c}glow" cx="540" cy="380" r="140" fill="url(#{c}gl)"/>'
+                 f'<path id="{c}en" d="M372 560 L400 430 L400 324 L495 380 L585 380 L680 324 L680 430 L708 560" stroke="{GOLD}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="900" stroke-dashoffset="900" style="filter:drop-shadow(0 0 14px {GOLD})"/>')
+        for k in range(3):
+            inner += f'<circle id="{c}w{k}" cx="540" cy="380" r="40" fill="none" stroke="{GOLD}" stroke-width="5" opacity="0"/>'
+        js = (f'tl.fromTo("#{c}a",{{x:-120,opacity:0}},{{x:0,opacity:1,duration:.5,ease:"power3.out"}},0.0);'
+              f'tl.fromTo("#{c}b",{{x:120,opacity:0}},{{x:0,opacity:1,duration:.5,ease:"power3.out"}},0.0);'
+              f'tl.fromTo("#{c}glow",{{scale:0,opacity:0,transformOrigin:"540px 380px"}},{{scale:1,opacity:1,duration:.4,ease:"back.out(2.5)"}},0.45);'
+              f'tl.to("#{c}en",{{strokeDashoffset:0,duration:1.6,ease:"power1.inOut"}},0.65);'
+              f'tl.to("#{c}b",{{keyframes:{{x:[0,10,-6,0]}},duration:.5}},2.1);')
+        for k in range(3):
+            js += f'tl.fromTo("#{c}w{k}",{{scale:.3,opacity:1,transformOrigin:"540px 380px"}},{{scale:4,opacity:0,duration:1.2,ease:"power2.out"}},{A(1.2+k*0.5)});'
         return svg(inner), js
     return "", ""
 

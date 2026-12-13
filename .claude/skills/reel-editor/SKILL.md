@@ -125,3 +125,7 @@ La skill `video-use` di default usa ElevenLabs Scribe: serve una chiave API da c
 
 ## Storytelling
 Per qualsiasi Reel "storytelling" leggi prima `reels/presets/STORYTELLING.md` (stile dell'utente, regola fissa).
+
+## Reel di ballo (scuola Sabor Latino)
+Per i reel della scuola di ballo segui la skill `reel-ballo` (`.claude/skills/reel-ballo/SKILL.md`): tono da maestro,
+voce Gemini Charon, alternanza spezzoni di ballo / grafiche animate, apertura con animazione tra le prime due clip.
