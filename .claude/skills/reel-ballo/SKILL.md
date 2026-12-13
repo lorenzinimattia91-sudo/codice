@@ -75,13 +75,16 @@ Pubblicato in collaborazione con mattia_y_tonia_bachata + altri 3 account; coper
 SUOLO / MUSICA / PARTNER.
 - 847 visualizzazioni (507 account), tempo medio di visione 15 s, 37 like, 2 commenti, 6 condivisioni,
   **16 salvataggi**, 3 nuovi follower. Provenienza: Feed 50%, Tab Reels 41%, Esplora 6%.
-- Giudizio dell'utente: **ottima partenza per un reel oltre i 90 s**. Il formato funziona: da rifare uguale.
+- Dopo 3,5 ore: **1.853 visualizzazioni (1.286 account), tempo medio 17 s, 75 like, 5 commenti, 12 condivisioni,
+  26 salvataggi, 9 follower**. Collaborazione cresciuta (bachata_sensual_roma + altri 4). Instagram lo segnala come
+  **"Questo reel ha un hook accattivante"**: le persone continuano a guardarlo oltre i primi 3 secondi.
+- Giudizio dell'utente: "continua a girare da dio". **Il formato funziona: da rifare uguale.**
 - Lezioni:
   - I salvataggi alti (~2% delle visualizzazioni) confermano che il contenuto "da maestro" che spiega viene
     conservato: tieni il tono tecnico e le infografiche che riassumono il concetto.
-  - La curva di ritenzione cala molto nei primi 3-5 s, poi resta stabile fino alla fine. Il punto da migliorare
-    è il gancio: animazione già entro 2 s, prima frase brevissima e forte, la grafica più chiara possibile
-    nel primo fotogramma.
+  - L'apertura (prima clip, poi un'animazione di 2,3 s entro il secondo 2, poi la seconda clip) è stata premiata
+    da Instagram come hook: tienila sempre così. La curva cala comunque nei primi 3-5 s: per migliorare ancora,
+    prima frase brevissima e grafica chiarissima nel primo fotogramma.
   - Un'infografica pulita funziona bene come copertina.
   - Le collaborazioni con i ballerini delle clip portano Feed e Tab Reels.
 - File: progetto `reels/progetti/connessione_bachata/` (copione.txt, voce_gemini.py, plan.py, gfx_v2/build.py,
