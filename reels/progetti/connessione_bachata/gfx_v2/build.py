@@ -5,7 +5,7 @@ GOLD, RED, WHITE, GREY = "#FFC23B", "#E3262F", "#FFFFFF", "#BDBDBD"
 # (inizio nel reel, durata, nome grafica, righe [(t_assoluto, testo, stile, colore)])
 CARDS = [
  (2.2, 4.35, "contact", [(2.25, "È ciò che accade", "i", WHITE), (2.85, "ATTRAVERSO IL CONTATTO", "b", GOLD), (4.33, "Quando balliamo Bachata,", "i", WHITE), (5.59, "siamo abituati a pensare…", "i", GREY)]),
- (9.0, 5.2, "spark", [(9.05, "Ma c'è qualcosa che viene prima…", "i", WHITE), (11.25, "LA CONNESSIONE", "b", GOLD), (12.6, "E non è una sola.", "i", WHITE)]),
+ (9.0, 5.2, "spark", [(9.05, "Ma c'è qualcosa che viene prima…", "i", WHITE)]),
  (14.2, 3.0, "triad", [(14.2, "Connessione con…", "i", GREY)]),
  (23.6, 7.1, "rise", [(23.65, "Il suolo ci restituisce energia", "i", WHITE), (27.0, "attraversa il corpo, si organizza nel movimento", "s", GREY), (29.4, "COMUNICAZIONE", "b", GOLD)]),
  (37.7, 6.5, "noforce", [(37.75, "L'intenzione arriva al partner.", "i", WHITE), (39.85, "Ma attenzione:", "i", GREY)]),
