@@ -58,13 +58,15 @@
   },
   "renders": {
     "latest": {
-      "id": "fa7bbe47-2f70-40f0-9a3e-7ca419c28de9",
-      "completedAt": 1797170183267,
+      "id": "bc7fa81e-9473-4adb-a263-deb99063a487",
+      "completedAt": 1797170302235,
       "output": "/home/user/codice/reels/progetti/connessione_bachata/gfx_v2/gfx.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "885bedaf-f2c8-4a81-9798-d89e250cddfd"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "885bedaf-f2c8-4a81-9798-d89e250cddfd"
+    ]
   },
   "pendingArtifactCleanup": []
 }
