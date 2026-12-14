@@ -78,6 +78,10 @@ SUOLO / MUSICA / PARTNER.
 - Dopo 3,5 ore: **1.853 visualizzazioni (1.286 account), tempo medio 17 s, 75 like, 5 commenti, 12 condivisioni,
   26 salvataggi, 9 follower**. Collaborazione cresciuta (bachata_sensual_roma + altri 4). Instagram lo segnala come
   **"Questo reel ha un hook accattivante"**: le persone continuano a guardarlo oltre i primi 3 secondi.
+- Dopo 5 ore (alle 02:10, crescita ancora lineare e senza fermarsi): **2.326 visualizzazioni (1.661 account), tempo medio
+  19 s, 105 like, 6 commenti, 16 condivisioni, 36 salvataggi, 16 follower**. Valori rispetto ai reel simili, nell'ordine
+  di importanza che Instagram dà alla copertura: percentuale di salti 52,8% (inferiore = bene), condivisioni 1,5%
+  (superiore), "Mi piace" 5,8% (superiore), salvataggi 2,0% (superiore), repost 0,9% (superiore).
 - Giudizio dell'utente: "continua a girare da dio". **Il formato funziona: da rifare uguale.**
 - Lezioni:
   - I salvataggi alti (~2% delle visualizzazioni) confermano che il contenuto "da maestro" che spiega viene
