@@ -82,6 +82,11 @@ SUOLO / MUSICA / PARTNER.
   19 s, 105 like, 6 commenti, 16 condivisioni, 36 salvataggi, 16 follower**. Valori rispetto ai reel simili, nell'ordine
   di importanza che Instagram dà alla copertura: percentuale di salti 52,8% (inferiore = bene), condivisioni 1,5%
   (superiore), "Mi piace" 5,8% (superiore), salvataggi 2,0% (superiore), repost 0,9% (superiore).
+- Dopo 14 ore (10:45 del giorno dopo): **3.241 visualizzazioni (1.870 account, ~1,7 visualizzazioni a testa: lo
+  riguardano), 143 like, 7 commenti, 21 condivisioni, 50 salvataggi, 17 follower**, tempo medio stabile a 19 s.
+  Percentuale di salti scesa a **42,9%**; condivisioni 1,1%, like 5,6%, salvataggi 2,0%, repost 0,8%, tutti sopra la
+  media. Circa 2.700 visualizzazioni (~85%) arrivano da **non follower**: la spinta verso i non follower è cresciuta
+  fino a ~8-9 ore dalla pubblicazione (pubblicato alle 21) e poi si è stabilizzata (plateau notturno, normale).
 - Giudizio dell'utente: "continua a girare da dio". **Il formato funziona: da rifare uguale.**
 - Lezioni:
   - I salvataggi alti (~2% delle visualizzazioni) confermano che il contenuto "da maestro" che spiega viene
@@ -90,6 +95,8 @@ SUOLO / MUSICA / PARTNER.
     da Instagram come hook: tienila sempre così. La curva cala comunque nei primi 3-5 s: per migliorare ancora,
     prima frase brevissima e grafica chiarissima nel primo fotogramma.
   - Un'infografica pulita funziona bene come copertina.
+  - Pubblicare alle 21 ha funzionato: la spinta dura ~8-9 ore. Dopo il plateau rilancialo con storia + sticker,
+    commento fissato con una domanda, e dopo 2-3 giorni un estratto corto (30-45 s) di un solo concetto.
   - Le collaborazioni con i ballerini delle clip portano Feed e Tab Reels.
 - File: progetto `reels/progetti/connessione_bachata/` (copione.txt, voce_gemini.py, plan.py, gfx_v2/build.py,
   merge_v2.py, cut_v3.sh). Il video finale era `reels/output/connessione_bachata_v3.mp4`, non salvato nel repo.
