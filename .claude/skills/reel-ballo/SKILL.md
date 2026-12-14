@@ -91,6 +91,11 @@ SUOLO / MUSICA / PARTNER.
   **3.097 account** (+1.200 in 3 ore), 175 like, 9 commenti, 22 condivisioni, 64 salvataggi, 20 follower.
   Percentuale di salti 55,5% (risale perché il pubblico è più freddo, ma resta sotto la media), condivisioni 1,8% (in salita).
   Lezione: con salvataggi e condivisioni alti il plateau notturno NON è la fine. Non ripubblicarlo né modificarlo.
+- Dopo ~25 ore (22:24 del giorno dopo): **6.952 visualizzazioni, 5.471 account, tempo medio 17 s, 264 like,
+  13 commenti, 34 condivisioni, 93 salvataggi, 24 follower**. La seconda spinta è durata tutto il giorno, in modo
+  lineare (~300 visualizzazioni all'ora). Salti 59,0%, condivisioni 1,5%, like 4,6% e salvataggi 1,6%: tutti meglio
+  della media. Solo i repost (0,6%) sono scesi sotto la media. Con il pubblico più ampio i tassi calano un po'
+  e il tempo medio scende: è fisiologico.
 - Giudizio dell'utente: "continua a girare da dio". **Il formato funziona: da rifare uguale.**
 - Lezioni:
   - I salvataggi alti (~2% delle visualizzazioni) confermano che il contenuto "da maestro" che spiega viene
