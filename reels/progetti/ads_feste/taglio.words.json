@@ -1,0 +1,1255 @@
+[
+{
+"w": "comunicazioni,",
+"s": 0.742,
+"e": 1.392,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "chiusura",
+"s": 1.6,
+"e": 1.867,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "per",
+"s": 1.867,
+"e": 2.033,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "le",
+"s": 2.033,
+"e": 2.15,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "festività,",
+"s": 2.15,
+"e": 3.042,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "offerte",
+"s": 3.417,
+"e": 3.7,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "e",
+"s": 3.7,
+"e": 3.733,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "scadenze,",
+"s": 3.733,
+"e": 4.617,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "reperibilità",
+"s": 4.883,
+"e": 5.617,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "nel",
+"s": 5.617,
+"e": 5.833,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "periodo",
+"s": 5.833,
+"e": 6.2,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "festivo",
+"s": 6.2,
+"e": 6.617,
+"blk": "tre",
+"clip": "c1"
+},
+{
+"w": "il",
+"s": 6.633,
+"e": 6.742,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "negozio",
+"s": 7.108,
+"e": 7.608,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "Risparmia",
+"s": 7.608,
+"e": 8.075,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "Facile",
+"s": 8.075,
+"e": 8.475,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "in",
+"s": 8.475,
+"e": 8.658,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "via",
+"s": 8.658,
+"e": 8.725,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "Garibaldi",
+"s": 8.725,
+"e": 9.175,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "numero",
+"s": 9.175,
+"e": 9.275,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "86",
+"s": 9.275,
+"e": 9.842,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "di",
+"s": 9.842,
+"e": 10.058,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "fronte",
+"s": 10.058,
+"e": 10.292,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "a",
+"s": 10.292,
+"e": 10.392,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "franza",
+"s": 10.392,
+"e": 10.592,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "accanto",
+"s": 10.592,
+"e": 10.825,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "a",
+"s": 10.825,
+"e": 11.008,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "Credipass",
+"s": 11.008,
+"e": 11.525,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "resterà",
+"s": 11.525,
+"e": 12.125,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "chiuso",
+"s": 12.125,
+"e": 12.592,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "dal",
+"s": 12.592,
+"e": 12.792,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "giorno",
+"s": 12.792,
+"e": 13.242,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "23",
+"s": 13.242,
+"e": 14.108,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "pomeriggio",
+"s": 14.108,
+"e": 15.375,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "fino",
+"s": 15.375,
+"e": 15.658,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "al",
+"s": 15.658,
+"e": 15.858,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "giorno",
+"s": 15.858,
+"e": 16.192,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "3",
+"s": 16.192,
+"e": 16.608,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "gennaio",
+"s": 16.608,
+"e": 17.158,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "compreso",
+"s": 17.158,
+"e": 17.558,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "quindi",
+"s": 17.558,
+"e": 17.792,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "23",
+"s": 17.792,
+"e": 18.175,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "dicembre",
+"s": 18.175,
+"e": 18.958,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "3",
+"s": 18.958,
+"e": 19.175,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "gennaio",
+"s": 19.175,
+"e": 19.775,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "siamo",
+"s": 19.775,
+"e": 20.108,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "chiusi",
+"s": 20.108,
+"e": 20.65,
+"blk": "chiusura",
+"clip": "c2"
+},
+{
+"w": "attivabili",
+"s": 21.842,
+"e": 22.542,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "entro",
+"s": 22.542,
+"e": 22.858,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "e",
+"s": 22.858,
+"e": 22.875,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "non",
+"s": 22.875,
+"e": 23.025,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "oltre",
+"s": 23.025,
+"e": 23.442,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "martedì",
+"s": 23.442,
+"e": 24.242,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "22,",
+"s": 24.242,
+"e": 25.05,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "luce",
+"s": 25.317,
+"e": 25.733,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "13",
+"s": 25.733,
+"e": 26.183,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "centesimi,",
+"s": 26.183,
+"e": 27.2,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "gas",
+"s": 27.533,
+"e": 27.867,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "57",
+"s": 27.867,
+"e": 29.017,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "centesimi",
+"s": 29.017,
+"e": 29.642,
+"blk": "offerte",
+"clip": "c3"
+},
+{
+"w": "questi",
+"s": 29.642,
+"e": 29.75,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "sono",
+"s": 30.117,
+"e": 30.283,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "i",
+"s": 30.283,
+"e": 30.433,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "prezzi",
+"s": 30.433,
+"e": 30.75,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "con",
+"s": 30.75,
+"e": 30.917,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "la",
+"s": 30.917,
+"e": 31.033,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "domiciliazione",
+"s": 31.033,
+"e": 31.567,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "bancaria,",
+"s": 31.717,
+"e": 32.217,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "se",
+"s": 32.367,
+"e": 32.367,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "invece",
+"s": 32.367,
+"e": 32.6,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "preferite",
+"s": 32.6,
+"e": 33.0,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "un",
+"s": 33.0,
+"e": 33.083,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "bollettino",
+"s": 33.083,
+"e": 33.683,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "16",
+"s": 33.683,
+"e": 34.05,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "centesimi",
+"s": 34.05,
+"e": 34.867,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "per",
+"s": 34.867,
+"e": 35.083,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "la",
+"s": 35.083,
+"e": 35.25,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "luce",
+"s": 35.25,
+"e": 35.667,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "72",
+"s": 35.667,
+"e": 36.283,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "centesimi",
+"s": 36.283,
+"e": 36.867,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "per",
+"s": 36.867,
+"e": 37.083,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "il",
+"s": 37.083,
+"e": 37.25,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "gas",
+"s": 37.25,
+"e": 37.517,
+"blk": "offerte",
+"clip": "c4"
+},
+{
+"w": "Considerando",
+"s": 37.617,
+"e": 37.725,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "il",
+"s": 38.367,
+"e": 38.467,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "periodo",
+"s": 38.467,
+"e": 38.717,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "delle",
+"s": 38.717,
+"e": 38.917,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "feste",
+"s": 38.917,
+"e": 39.267,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "considerando",
+"s": 39.267,
+"e": 39.867,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "che",
+"s": 39.867,
+"e": 40.0,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "ormai",
+"s": 40.0,
+"e": 40.333,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "tutti",
+"s": 40.333,
+"e": 40.517,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "hanno",
+"s": 40.517,
+"e": 40.667,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "il",
+"s": 40.667,
+"e": 40.767,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "riscaldamento",
+"s": 40.767,
+"e": 41.117,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "acceso,",
+"s": 41.117,
+"e": 41.55,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "correte",
+"s": 41.583,
+"e": 42.333,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "in",
+"s": 42.333,
+"e": 42.467,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "negozio",
+"s": 42.467,
+"e": 43.067,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "entro",
+"s": 43.067,
+"e": 43.35,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "il",
+"s": 43.35,
+"e": 43.383,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "22",
+"s": 43.383,
+"e": 43.95,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "per",
+"s": 43.95,
+"e": 44.417,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "attivare",
+"s": 44.417,
+"e": 44.8,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "un",
+"s": 44.8,
+"e": 44.95,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "'offerta",
+"s": 44.95,
+"e": 45.233,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "che",
+"s": 45.233,
+"e": 45.367,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "vi",
+"s": 45.367,
+"e": 45.533,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "permette",
+"s": 45.533,
+"e": 45.817,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "di",
+"s": 45.817,
+"e": 45.983,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "risparmiare",
+"s": 45.983,
+"e": 46.5,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "bei",
+"s": 46.5,
+"e": 46.65,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "soldoni",
+"s": 46.65,
+"e": 47.133,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "e",
+"s": 47.133,
+"e": 47.517,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "potervi",
+"s": 47.517,
+"e": 47.917,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "sbizzarrire",
+"s": 47.917,
+"e": 48.867,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "nei",
+"s": 48.867,
+"e": 49.033,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "regali",
+"s": 49.033,
+"e": 49.367,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "di",
+"s": 49.367,
+"e": 49.55,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "Natale.",
+"s": 49.55,
+"e": 49.95,
+"blk": "offerte",
+"clip": "c5"
+},
+{
+"w": "In tutti",
+"s": 50.067,
+"e": 50.175,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "i",
+"s": 50.708,
+"e": 50.792,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "giorni",
+"s": 50.792,
+"e": 51.058,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "rossi",
+"s": 51.058,
+"e": 51.308,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "di",
+"s": 51.308,
+"e": 51.475,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "calendario",
+"s": 51.475,
+"e": 52.042,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "anche",
+"s": 52.042,
+"e": 52.325,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "se",
+"s": 52.325,
+"e": 52.492,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "il",
+"s": 52.492,
+"e": 52.558,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "negozio",
+"s": 52.558,
+"e": 52.825,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "sarà",
+"s": 52.825,
+"e": 53.025,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "chiuso",
+"s": 53.025,
+"e": 53.725,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "sarò",
+"s": 53.725,
+"e": 54.092,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "reperibile",
+"s": 54.092,
+"e": 54.692,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "sempre",
+"s": 54.692,
+"e": 55.025,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "su",
+"s": 55.025,
+"e": 55.275,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "WhatsApp",
+"s": 55.275,
+"e": 55.908,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "questo",
+"s": 55.908,
+"e": 56.142,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "è",
+"s": 56.142,
+"e": 56.258,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "il",
+"s": 56.258,
+"e": 56.308,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "numero",
+"s": 56.308,
+"e": 56.508,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "329",
+"s": 56.508,
+"e": 57.442,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "418",
+"s": 57.442,
+"e": 58.742,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "8563",
+"s": 58.742,
+"e": 59.658,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "potete",
+"s": 59.658,
+"e": 60.108,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "scrivermi",
+"s": 60.108,
+"e": 60.608,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "per",
+"s": 60.608,
+"e": 60.792,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "una",
+"s": 60.792,
+"e": 60.992,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "consulenza",
+"s": 60.992,
+"e": 61.575,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "o",
+"s": 61.575,
+"e": 61.792,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "per",
+"s": 61.792,
+"e": 61.925,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "un",
+"s": 61.925,
+"e": 62.058,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "'urgenza",
+"s": 62.058,
+"e": 62.942,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "possiamo",
+"s": 62.942,
+"e": 63.325,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "fare",
+"s": 63.325,
+"e": 63.625,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "delle",
+"s": 63.625,
+"e": 63.858,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "video",
+"s": 63.858,
+"e": 64.142,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "call",
+"s": 64.142,
+"e": 64.425,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "possiamo",
+"s": 64.425,
+"e": 64.808,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "comunque",
+"s": 64.808,
+"e": 65.208,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "gestirvi",
+"s": 65.208,
+"e": 66.192,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "nel",
+"s": 66.192,
+"e": 66.408,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "migliore",
+"s": 66.408,
+"e": 66.708,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "dei",
+"s": 66.708,
+"e": 66.825,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "modi",
+"s": 66.825,
+"e": 67.208,
+"blk": "reperibile",
+"clip": "c6"
+},
+{
+"w": "Risparmia",
+"s": 67.35,
+"e": 67.458,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "Facile",
+"s": 68.0,
+"e": 68.367,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "il",
+"s": 68.367,
+"e": 68.667,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "tuo",
+"s": 68.667,
+"e": 68.767,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "punto",
+"s": 68.767,
+"e": 68.95,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "di",
+"s": 68.95,
+"e": 69.117,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "riferimento",
+"s": 69.117,
+"e": 69.533,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "per",
+"s": 69.533,
+"e": 69.833,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "luce,",
+"s": 69.833,
+"e": 70.233,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "gas",
+"s": 70.467,
+"e": 70.617,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "e",
+"s": 70.617,
+"e": 70.8,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "telefonia",
+"s": 70.8,
+"e": 71.567,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "a",
+"s": 71.567,
+"e": 71.8,
+"blk": "finale",
+"clip": "c7"
+},
+{
+"w": "Livorno",
+"s": 71.8,
+"e": 72.083,
+"blk": "finale",
+"clip": "c7"
+}
+]
