@@ -82,7 +82,13 @@ def phonefx(): return norm(env(bp(noise(3.0), 400, 3000) * .3, .3, .6), .3)
 def halfring():
     tt = t_(.6); b = (np.sin(2*np.pi*1000*tt) + np.sin(2*np.pi*1250*tt)) * (np.sign(np.sin(2*np.pi*20*tt)) * .5 + .5)
     return norm(env(b.astype(np.float32), .01, .2), .6)
-SYN = {"keys": keys, "roller": roller, "thud": thud, "mall": mall, "tick": tick, "scribble": scribble, "ring": ring, "clock": clock,
+def lockclick():
+    c1 = env(bp(noise(.025), 1500, 7000), .001, .02); c2 = env(bp(noise(.03), 800, 4000), .001, .025)
+    return norm(cat(c1, sil(.05), c2 * .8, sil(.1)))
+def fuse(): x = bp(noise(1.4), 2500, 9000) * (.5 + .5 * np.abs(np.sin(2*np.pi*13*t_(1.4)))); return norm(env(x.astype(np.float32), .05, .3), .6)
+def buzz():
+    tt = t_(1.5); x = np.sin(2*np.pi*150*tt) * (np.sign(np.sin(2*np.pi*1.6*tt)) * .5 + .5); return norm(bp(env(x.astype(np.float32), .02, .1), 100, 900), .7)
+SYN = {"lockclick": lockclick, "fuse": fuse, "buzz": buzz, "keys": keys, "roller": roller, "thud": thud, "mall": mall, "tick": tick, "scribble": scribble, "ring": ring, "clock": clock,
        "birds": birds, "van": van, "holdA": lambda: hold(2.4), "holdB": lambda: hold(2.0), "busy": busy, "chirp": chirp,
        "tear": tear, "pages": pages, "clink": clink, "tvbuzz": tvbuzz, "tics": tics, "hangup": hangup,
        "counter": counter, "phonefx": phonefx, "halfring": halfring, "holdL": lambda: hold(3.0)}

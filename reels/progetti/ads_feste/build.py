@@ -70,6 +70,30 @@ for c in pts:
 for t0 in (0.0, 20.62, 41.55, 51.95):  # punch-in sui titoli
     zoom_js.append(f'tl.fromTo("#facewrap",{{scale:1.02}},{{scale:1.18,duration:.25,ease:"power3.out"}},{t0:.2f});')
 
+
+# ---------------------------------------------------------------- cappello di Babbo Natale che segue la testa (testa.json da track_testa.py)
+HAT = ('<svg id="hat" viewBox="0 0 300 260" width="300" height="260">'
+       '<path d="M28 200 C40 120 90 40 175 30 C230 25 262 55 268 92 C240 70 215 80 222 120 C228 150 262 175 272 200 Z" fill="#D7182A"/>'
+       '<path d="M60 190 C80 120 120 70 170 52" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="14" stroke-linecap="round"/>'
+       '<rect x="8" y="188" width="284" height="62" rx="31" fill="#F7F7F2"/>'
+       '<rect x="8" y="188" width="284" height="62" rx="31" fill="none" stroke="#DADAD2" stroke-width="4"/>'
+       '<circle cx="268" cy="96" r="30" fill="#F7F7F2"/></svg>')
+hat_js = []
+try:
+    TR = json.load(open("testa.json"))
+    HW, HB = 1.45, 0.06          # larghezza cappello = 1.45 x viso; fascia appena sotto l'attaccatura
+    prev = None
+    for t, cx, top, fw, ang in TR:
+        if t > VID: break
+        sc = HW * fw / 300
+        x = cx - 150; y = top + HB * fw - 245
+        st = dict(x=round(x), y=round(y), scale=round(sc, 3), rotation=round(ang, 1))
+        args = ",".join(f"{k}:{v}" for k, v in st.items())
+        if prev is None: hat_js.append(f'tl.set("#hat",{{{args}}},0);')
+        else: hat_js.append(f'tl.to("#hat",{{{args},duration:{t - prev:.3f},ease:"none"}},{prev:.3f});')
+        prev = t
+except FileNotFoundError:
+    HAT = ""
 # ---------------------------------------------------------------- overlay
 ov_html, ov_js = [], []
 def ov(id_, a, b, inner, cls="ov", track=6):
@@ -83,6 +107,26 @@ for k, (a, n, txt) in enumerate(LIST):
     ov(f"ls{k}", a, 6.62, f'<span>{n}</span>{esc(txt)}', "ov row")
     ov_html[-1] = ov_html[-1].replace('class="clip ov row"', f'class="clip ov row" style="top:{1040 + k * 84}px"')
     ov_js.append(f'tl.fromTo("#ls{k}",{{x:-600,opacity:0}},{{x:0,opacity:1,duration:.3,ease:"back.out(1.6)"}},{a:.2f});')
+# icone animate a destra per le 3 comunicazioni: lucchetto che si chiude, bomba-offerta, telefono che vibra
+LOCK = ('<svg viewBox="0 0 200 240" width="200" height="240"><path id="lk-sh" d="M50 110 V70 a50 50 0 0 1 100 0 V110" fill="none" stroke="#D9DDE3" stroke-width="22" stroke-linecap="round"/>'
+        f'<rect x="20" y="100" width="160" height="130" rx="26" fill="{GOLD}"/><circle cx="100" cy="155" r="16" fill="#6B4A00"/><rect x="93" y="160" width="14" height="40" rx="6" fill="#6B4A00"/></svg>')
+BOMB = ('<svg viewBox="0 0 220 240" width="210" height="230"><circle cx="100" cy="140" r="88" fill="#1B1B1F"/><circle cx="70" cy="110" r="22" fill="rgba(255,255,255,.18)"/>'
+        '<rect x="80" y="38" width="40" height="30" rx="6" fill="#3A3A40"/><path d="M110 40 Q140 10 170 22" fill="none" stroke="#C8A46A" stroke-width="8"/>'
+        f'<g id="bm-sp"><circle cx="172" cy="22" r="16" fill="{YEL}"/><circle cx="172" cy="22" r="8" fill="#fff"/></g>'
+        f'<text x="100" y="172" text-anchor="middle" font-family="Inter" font-weight="900" font-size="96" fill="{YEL}">€</text></svg>')
+PHONE = ('<svg viewBox="0 0 220 260" width="210" height="250"><path id="ph-w1" d="M30 90 Q12 130 30 170" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>'
+         '<path id="ph-w2" d="M190 90 Q208 130 190 170" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>'
+         f'<g id="ph-b"><rect x="55" y="20" width="110" height="220" rx="22" fill="#2A2D31"/><rect x="65" y="40" width="90" height="170" rx="10" fill="{WA}"/>'
+         '<text x="110" y="145" text-anchor="middle" font-size="60">📞</text></g></svg>')
+for k, (a, b, svg) in enumerate([(1.55, 3.40, LOCK), (3.40, 4.86, BOMB), (4.86, 6.62, PHONE)]):
+    ov(f"ic{k}", a, b, svg, "ov icon")
+    ov_js.append(f'tl.fromTo("#ic{k} svg",{{scale:0,rotation:-20}},{{scale:1,rotation:0,duration:.3,ease:"back.out(2.2)"}},{a:.2f});')
+ov_js.append('tl.fromTo("#lk-sh",{y:-34},{y:0,duration:.18,ease:"power4.in"},2.05);')
+ov_js.append('tl.fromTo("#ic0 svg",{y:0},{keyframes:{y:[0,10,-4,0]},duration:.25},2.23);')
+ov_js.append('tl.fromTo("#bm-sp",{scale:.7,transformOrigin:"172px 22px"},{scale:1.4,duration:.12,yoyo:true,repeat:11,ease:"sine.inOut"},3.45);')
+ov_js.append('tl.fromTo("#ic1 svg",{rotation:0},{keyframes:{rotation:[0,-6,6,-4,4,0]},duration:.5},3.9);')
+ov_js.append('tl.fromTo("#ph-b",{rotation:0,svgOrigin:"110 130"},{rotation:7,svgOrigin:"110 130",duration:.05,yoyo:true,repeat:31,ease:"none"},5.0);')
+ov_js.append('tl.fromTo(["#ph-w1","#ph-w2"],{opacity:0,scale:.8,transformOrigin:"50% 50%"},{opacity:1,scale:1.1,duration:.25,yoyo:true,repeat:5},5.0);')
 # countdown "attivabili entro martedì 22"
 ov("cd", 21.84, 25.2, '<div class="cd1">⏳ attivabili entro e non oltre</div><div class="cd2">MARTEDÌ 22</div><div class="cd3">dicembre</div>', "ov cdov")
 ov_js.append('tl.fromTo("#cd .cd2",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.35,ease:"back.out(2)"},23.42);')
@@ -306,6 +350,7 @@ idx = f'''<!doctype html>
       html, body {{ margin:0; width:{W}px; height:{H}px; overflow:hidden; background:#000; }}
       #root {{ width:100%; height:100%; position:relative; overflow:hidden; font-family:Inter,sans-serif; }}
       #facewrap {{ position:absolute; inset:0; transform-origin:50% 22%; }}
+      #hat {{ position:absolute; left:0; top:0; transform-origin:150px 245px; filter:drop-shadow(0 8px 14px rgba(0,0,0,.35)); }}
       #face {{ position:absolute; left:0; top:0; width:{W}px; height:{H}px; object-fit:cover; }}
       .ov {{ position:absolute; left:0; width:{W}px; text-align:center; color:#fff; }}
       .title {{ top:1080px; }} .t1 {{ font:900 italic 84px Inter; letter-spacing:-.02em; text-shadow:0 6px 24px rgba(0,0,0,.7); line-height:1; }}
@@ -315,6 +360,7 @@ idx = f'''<!doctype html>
       .cdov {{ top:1040px; }} .cd1 {{ display:inline-block; font:800 40px Inter; background:rgba(15,15,18,.8); padding:8px 22px; border-radius:14px; }}
       .cd2 {{ display:inline-block; margin-top:8px; padding:0 30px 6px; border-radius:22px; background:rgba(15,15,18,.85); font:900 italic 120px Inter; color:{YEL}; letter-spacing:-.03em; line-height:1.1; }}
       .cd3 {{ font:italic 700 50px 'Playfair Display Italic',serif; text-shadow:0 4px 16px rgba(0,0,0,.8); }}
+      .icon {{ left:{W - 270}px; top:1035px; width:240px; height:260px; }} .icon svg {{ display:block; margin:0 auto; filter:drop-shadow(0 10px 24px rgba(0,0,0,.55)); }}
       .chipov {{ top:1100px; }} .chip {{ display:inline-block; padding:16px 34px; border-radius:60px; background:rgba(255,255,255,.95); color:#111; font:900 50px Inter; box-shadow:0 10px 30px rgba(0,0,0,.4); }}
       .sub {{ position:absolute; left:0; top:1310px; width:{W}px; text-align:center; font:600 62px Inter; color:#fff; letter-spacing:-.01em;
               text-shadow:0 0 3px #000, 0 0 3px #000, 0 4px 16px rgba(0,0,0,.8); }}
@@ -332,7 +378,7 @@ idx = f'''<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
-      <div id="facewrap"><video id="face" class="clip" src="taglio_hd.mp4" data-start="0" data-duration="{VID}" data-track-index="1" muted playsinline></video></div>
+      <div id="facewrap"><video id="face" class="clip" src="taglio_hd.mp4" data-start="0" data-duration="{VID}" data-track-index="1" muted playsinline></video>{HAT}</div>
 {chr(10).join(hosts)}
 {chr(10).join(ov_html)}
 {sub_html}
@@ -344,6 +390,7 @@ idx = f'''<!doctype html>
       {chr(10).join(zoom_js)}
       {chr(10).join(ov_js)}
       {chr(10).join(snow_js)}
+      {chr(10).join(hat_js)}
       {sub_js}
       window.__timelines["main"] = tl;
     </script>
@@ -352,7 +399,7 @@ idx = f'''<!doctype html>
 '''
 open("index.html", "w").write(idx)
 cues = [dict(t=a, n="whoosh", v=.5) for _, a, _ in FS] + [dict(t=a + .02, n="impact", v=.4) for a, *_ in TITLES] + \
-       [dict(t=a, n="pop", v=.35) for a, *_ in LIST] + [dict(t=a, n="click", v=.35) for a, *_ in SEC] + [
+       [dict(t=a, n="pop", v=.35) for a, *_ in LIST] + [dict(t=2.2, n="lockclick", v=.5), dict(t=3.45, n="fuse", v=.35), dict(t=5.0, n="buzz", v=.4), dict(t=5.0, n="ring", v=.3)] + [dict(t=a, n="click", v=.35) for a, *_ in SEC] + [
        dict(t=12.9 + .4, n="pop", v=.35), dict(t=12.9 + 2.4, n="tics", v=.35), dict(t=12.9 + 6.85, n="stamp", v=.45),
        dict(t=23.42, n="impact", v=.4), dict(t=21.86, n="clock", v=.3), dict(t=25.75, n="chime", v=.45), dict(t=27.85, n="chime", v=.45),
        dict(t=33.65, n="pop", v=.35), dict(t=35.65, n="pop", v=.35), dict(t=40.62, n="pop", v=.35),
