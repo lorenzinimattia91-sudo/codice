@@ -107,6 +107,12 @@ for k, (a, n, txt) in enumerate(LIST):
     ov(f"ls{k}", a, 6.62, f'<span>{n}</span>{esc(txt)}', "ov row")
     ov_html[-1] = ov_html[-1].replace('class="clip ov row"', f'class="clip ov row" style="top:{1040 + k * 84}px"')
     ov_js.append(f'tl.fromTo("#ls{k}",{{x:-600,opacity:0}},{{x:0,opacity:1,duration:.3,ease:"back.out(1.6)"}},{a:.2f});')
+# BREAKING NEWS in alto mentre dico "tre comunicazioni" (sopra la testa, mai sul viso)
+TK = "🎄 3 COMUNICAZIONI IMPORTANTI DA RISPARMIA FACILE &nbsp;•&nbsp; CHIUSURA PER LE FESTE &nbsp;•&nbsp; OFFERTE BOMBA IN SCADENZA &nbsp;•&nbsp; REPERIBILITÀ NEI GIORNI ROSSI &nbsp;•&nbsp; "
+ov("bn", 0.0, 6.62, f'<div class="bnl">BREAKING NEWS</div><div class="bnt"><div id="bnx">{TK * 2}</div></div>', "ov bnov", 10)
+ov_js.append('tl.fromTo("#bn",{y:-160},{y:0,duration:.3,ease:"power3.out"},0.0);')
+ov_js.append('tl.fromTo("#bnx",{x:0},{x:-2600,duration:6.6,ease:"none"},0.0);')
+ov_js.append('tl.fromTo("#bn .bnl",{scale:1},{scale:1.06,duration:.3,yoyo:true,repeat:9,ease:"sine.inOut"},0.3);')
 # icone animate a destra per le 3 comunicazioni: lucchetto che si chiude, bomba-offerta, telefono che vibra
 LOCK = ('<svg viewBox="0 0 200 240" width="200" height="240"><path id="lk-sh" d="M50 110 V70 a50 50 0 0 1 100 0 V110" fill="none" stroke="#D9DDE3" stroke-width="22" stroke-linecap="round"/>'
         f'<rect x="20" y="100" width="160" height="130" rx="26" fill="{GOLD}"/><circle cx="100" cy="155" r="16" fill="#6B4A00"/><rect x="93" y="160" width="14" height="40" rx="6" fill="#6B4A00"/></svg>')
@@ -361,6 +367,9 @@ idx = f'''<!doctype html>
       .cd2 {{ display:inline-block; margin-top:8px; padding:0 30px 6px; border-radius:22px; background:rgba(15,15,18,.85); font:900 italic 120px Inter; color:{YEL}; letter-spacing:-.03em; line-height:1.1; }}
       .cd3 {{ font:italic 700 50px 'Playfair Display Italic',serif; text-shadow:0 4px 16px rgba(0,0,0,.8); }}
       .icon {{ left:{W - 270}px; top:1035px; width:240px; height:260px; }} .icon svg {{ display:block; margin:0 auto; filter:drop-shadow(0 10px 24px rgba(0,0,0,.55)); }}
+      .bnov {{ top:40px; height:96px; display:flex; text-align:left; box-shadow:0 8px 24px rgba(0,0,0,.45); }}
+      .bnl {{ flex:none; z-index:2; padding:0 24px; background:{RED}; color:#fff; font:900 italic 44px/96px Inter; letter-spacing:.01em; }}
+      .bnt {{ flex:1; overflow:hidden; background:rgba(255,255,255,.96); }} #bnx {{ white-space:nowrap; color:#111; font:800 40px/96px Inter; }}
       .chipov {{ top:1100px; }} .chip {{ display:inline-block; padding:16px 34px; border-radius:60px; background:rgba(255,255,255,.95); color:#111; font:900 50px Inter; box-shadow:0 10px 30px rgba(0,0,0,.4); }}
       .sub {{ position:absolute; left:0; top:1310px; width:{W}px; text-align:center; font:600 62px Inter; color:#fff; letter-spacing:-.01em;
               text-shadow:0 0 3px #000, 0 0 3px #000, 0 4px 16px rgba(0,0,0,.8); }}
@@ -399,7 +408,7 @@ idx = f'''<!doctype html>
 '''
 open("index.html", "w").write(idx)
 cues = [dict(t=a, n="whoosh", v=.5) for _, a, _ in FS] + [dict(t=a + .02, n="impact", v=.4) for a, *_ in TITLES] + \
-       [dict(t=a, n="pop", v=.35) for a, *_ in LIST] + [dict(t=2.2, n="lockclick", v=.5), dict(t=3.45, n="fuse", v=.35), dict(t=5.0, n="buzz", v=.4), dict(t=5.0, n="ring", v=.3)] + [dict(t=a, n="click", v=.35) for a, *_ in SEC] + [
+       [dict(t=a, n="pop", v=.35) for a, *_ in LIST] + [dict(t=0.02, n="news", v=.45), dict(t=2.2, n="lockclick", v=.5), dict(t=3.45, n="fuse", v=.35), dict(t=5.0, n="buzz", v=.4), dict(t=5.0, n="ring", v=.3)] + [dict(t=a, n="click", v=.35) for a, *_ in SEC] + [
        dict(t=12.9 + .4, n="pop", v=.35), dict(t=12.9 + 2.4, n="tics", v=.35), dict(t=12.9 + 6.85, n="stamp", v=.45),
        dict(t=23.42, n="impact", v=.4), dict(t=21.86, n="clock", v=.3), dict(t=25.75, n="chime", v=.45), dict(t=27.85, n="chime", v=.45),
        dict(t=33.65, n="pop", v=.35), dict(t=35.65, n="pop", v=.35), dict(t=40.62, n="pop", v=.35),

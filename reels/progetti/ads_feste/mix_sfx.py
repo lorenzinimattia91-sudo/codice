@@ -88,7 +88,11 @@ def lockclick():
 def fuse(): x = bp(noise(1.4), 2500, 9000) * (.5 + .5 * np.abs(np.sin(2*np.pi*13*t_(1.4)))); return norm(env(x.astype(np.float32), .05, .3), .6)
 def buzz():
     tt = t_(1.5); x = np.sin(2*np.pi*150*tt) * (np.sign(np.sin(2*np.pi*1.6*tt)) * .5 + .5); return norm(bp(env(x.astype(np.float32), .02, .1), 100, 900), .7)
-SYN = {"lockclick": lockclick, "fuse": fuse, "buzz": buzz, "keys": keys, "roller": roller, "thud": thud, "mall": mall, "tick": tick, "scribble": scribble, "ring": ring, "clock": clock,
+def news():  # stacco "notiziario": tre note di ottone sintetico
+    x = cat(*[env((np.sin(2*np.pi*f*t_(d)) + .5*np.sin(2*np.pi*2*f*t_(d)) + .25*np.sin(2*np.pi*3*f*t_(d))).astype(np.float32), .01, .08)
+              for f, d in [(523, .14), (659, .14), (784, .45)]])
+    return norm(x, .7)
+SYN = {"news": news, "lockclick": lockclick, "fuse": fuse, "buzz": buzz, "keys": keys, "roller": roller, "thud": thud, "mall": mall, "tick": tick, "scribble": scribble, "ring": ring, "clock": clock,
        "birds": birds, "van": van, "holdA": lambda: hold(2.4), "holdB": lambda: hold(2.0), "busy": busy, "chirp": chirp,
        "tear": tear, "pages": pages, "clink": clink, "tvbuzz": tvbuzz, "tics": tics, "hangup": hangup,
        "counter": counter, "phonefx": phonefx, "halfring": halfring, "holdL": lambda: hold(3.0)}
