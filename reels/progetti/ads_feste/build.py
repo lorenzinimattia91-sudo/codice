@@ -8,7 +8,7 @@ YEL, CORAL, RED, GREEN, GOLD, WA = "#FFD21F", "#E8453C", "#E3262F", "#1FA34A", "
 words = json.load(open("taglio.words.json"))
 cuts = json.load(open("taglio.cuts.json"))
 VID = 72.40
-TOTAL = 74.6
+TOTAL = 75.8
 esc = lambda s: html.escape(s, quote=True)
 
 # ---------------------------------------------------------------- sottotitoli
@@ -112,10 +112,12 @@ for k, (a, b, lab) in enumerate(SEC):
 # neve leggera su tutto il video (deterministica)
 rnd = random.Random(3); snow_html, snow_js = [], []
 for k in range(34):
-    x, sz, dur, d0 = rnd.randint(0, W), rnd.randint(6, 15), rnd.uniform(7, 12), rnd.uniform(0, 10)
-    snow_html.append(f'<i class="fl" id="fl{k}" style="left:{x}px;width:{sz}px;height:{sz}px;opacity:{rnd.uniform(.35, .75):.2f}"></i>')
-    reps = int((TOTAL + d0) / dur) + 1
-    snow_js.append(f'tl.fromTo("#fl{k}",{{y:-40,x:0}},{{y:{H + 40},x:{rnd.choice([-60, -30, 30, 60])},duration:{dur:.2f},ease:"none",repeat:{reps}}},{-d0:.2f});')
+    x, sz, dur, y0 = rnd.randint(0, W), rnd.randint(6, 15), rnd.uniform(7, 12), rnd.randint(0, H)
+    snow_html.append(f'<i class="fl" id="fl{k}" style="left:{x}px;top:{y0}px;width:{sz}px;height:{sz}px;opacity:{rnd.uniform(.35, .75):.2f}"></i>')
+    dx = rnd.choice([-60, -30, 30, 60]); d1 = dur * (H + 40 - y0) / (H + 80)
+    reps = int((TOTAL - d1) / dur) + 1
+    snow_js.append(f'tl.fromTo("#fl{k}",{{y:0,x:0}},{{y:{H + 40 - y0},x:{dx},duration:{d1:.2f},ease:"none"}},0);'
+                   f'tl.fromTo("#fl{k}",{{y:{-y0 - 40},x:0}},{{y:{H + 40 - y0},x:{dx},duration:{dur:.2f},ease:"none",repeat:{reps},immediateRender:false}},{d1:.2f});')
 
 # ---------------------------------------------------------------- scene a tutto schermo
 def comp(cid, body, js, bg):
@@ -151,7 +153,7 @@ CSS_FS = f'''
     .day {{ position:relative; width:130px; height:130px; border-radius:20px; background:#fff; color:#111; font:900 54px/130px Inter; text-align:center; overflow:hidden; }}
     .day small {{ position:absolute; left:0; top:8px; width:100%; font:800 20px Inter; line-height:1; color:#888; }}
     .day .x {{ position:absolute; inset:0; background:{RED}; opacity:.92; color:#fff; font:900 70px/130px Inter; transform-origin:0 50%; }}
-    .day .half {{ position:absolute; right:0; top:0; width:50%; height:100%; background:{RED}; opacity:.92; transform-origin:0 50%; }}
+    .day .half {{ position:absolute; left:0; bottom:0; width:100%; height:34px; background:{RED}; color:#fff; font:900 24px/34px Inter; transform-origin:0 50%; }}
     .range {{ left:{W//2-420}px; top:1000px; width:840px; padding:22px; border-radius:30px; background:{YEL}; color:#111; text-align:center; font:900 62px Inter; }}
     .stamp {{ left:{W//2-300}px; top:760px; width:600px; padding:10px; border:12px solid {RED}; border-radius:24px; color:{RED}; background:rgba(255,255,255,.92);
               text-align:center; font:900 110px Inter; letter-spacing:.04em; transform:rotate(-9deg); }}
@@ -168,7 +170,7 @@ CSS_FS = f'''
     .gift::before {{ content:""; position:absolute; left:calc(50% - 18px); top:0; width:36px; height:100%; background:{YEL}; }}
     .gift::after {{ content:""; position:absolute; left:0; top:calc(50% - 18px); width:100%; height:36px; background:{YEL}; }}
     .gift b {{ position:absolute; left:calc(50% - 50px); top:-54px; width:100px; height:60px; border:16px solid {YEL}; border-radius:50% 50% 0 0; border-bottom:none; }}
-    .tree {{ left:{W//2-190}px; top:420px; width:380px; height:520px; }}
+    .tree {{ left:{W//2-190}px; top:500px; width:380px; height:520px; }}
     .phone {{ left:{W//2-280}px; top:330px; width:560px; height:940px; border-radius:64px; border:16px solid #2A2D31; background:#ECE5DD; overflow:hidden; color:#111; }}
     .wah {{ height:150px; background:#075E54; color:#fff; padding:56px 30px 0; font:800 38px Inter; }} .wah small {{ display:block; font:600 28px Inter; opacity:.8; }}
     .msg {{ position:absolute; left:30px; max-width:460px; padding:18px 24px; border-radius:22px; background:#fff; font:700 34px Inter; box-shadow:0 2px 4px rgba(0,0,0,.15); }}
@@ -197,7 +199,7 @@ for r in range(2):
     rows += '<div class="wk">'
     for c in range(7):
         k = r * 7 + c; d, m = days[k]
-        extra = '<div class="half" id="fb-h"></div>' if d == 23 and m == "DIC" else (f'<div class="x" id="fb-x{k}">✕</div>' if k > 2 else "")
+        extra = '<div class="half" id="fb-h">pom.</div>' if d == 23 and m == "DIC" else (f'<div class="x" id="fb-x{k}">✕</div>' if k > 2 else "")
         rows += f'<div class="day" id="fb-d{k}"><small>{m}</small>{d}{extra}</div>'
     rows += "</div>"
 SCN["fb"] = ('#0E2A1C', f'''  <div class="abs hd" id="fb-hd">CHIUSI PER LE FESTE<em>il negozio riapre il 4 gennaio</em></div>
@@ -244,10 +246,10 @@ TREE = (f'<svg class="abs tree" id="fe-t" viewBox="0 0 380 520"><polygon points=
         + "".join(f'<circle class="bb" cx="{x}" cy="{y}" r="16" fill="{c}"/>' for x, y, c in [(150, 180, RED), (230, 200, YEL), (110, 330, YEL), (200, 300, RED), (280, 350, "#7FD3FF"), (170, 370, "#fff")])
         + "</svg>")
 gifts = "".join(f'<div class="abs gift" id="fe-g{k}" style="left:{x}px;top:{y}px;background:{c}"><b></b></div>'
-                for k, (x, y, c) in enumerate([(90, 1000, RED), (430, 1040, "#7FD3FF"), (770, 1000, "#B57BFF")]))
+                for k, (x, y, c) in enumerate([(90, 1050, RED), (430, 1080, "#7FD3FF"), (770, 1050, "#B57BFF")]))
 SCN["fe"] = ('#2A0E12', f'''  {TREE}
   {gifts}
-  <div class="abs hd" id="fe-hd" style="top:1290px">E SBIZZARRISCITI<em>nei regali di Natale 🎁</em></div>
+  <div class="abs hd" id="fe-hd">E SBIZZARRISCITI<em>nei regali di Natale 🎁</em></div>
   <div class="abs note">Il risparmio dipende dai consumi</div>''',
   'tl.fromTo("#fe-t",{scale:.6,opacity:0,transformOrigin:"50% 100%"},{scale:1,opacity:1,duration:.45,ease:"back.out(1.6)"},0.0);\n'
   'tl.fromTo("#fe-t .bb",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:.25,stagger:.08,ease:"back.out(3)"},0.4);\n'
@@ -311,13 +313,13 @@ idx = f'''<!doctype html>
       .row {{ left:60px; width:auto; text-align:left; padding:8px 26px 8px 10px; border-radius:18px; background:rgba(255,255,255,.95); color:#111; font:800 38px Inter; display:flex; align-items:center; gap:18px; }}
       .row span {{ width:58px; height:58px; border-radius:50%; background:{RED}; color:#fff; font:900 36px/58px Inter; text-align:center; }}
       .cdov {{ top:1040px; }} .cd1 {{ display:inline-block; font:800 40px Inter; background:rgba(15,15,18,.8); padding:8px 22px; border-radius:14px; }}
-      .cd2 {{ font:900 italic 140px Inter; color:{YEL}; letter-spacing:-.03em; line-height:1.05; text-shadow:0 8px 30px rgba(0,0,0,.7); }}
+      .cd2 {{ display:inline-block; margin-top:8px; padding:0 30px 6px; border-radius:22px; background:rgba(15,15,18,.85); font:900 italic 120px Inter; color:{YEL}; letter-spacing:-.03em; line-height:1.1; }}
       .cd3 {{ font:italic 700 50px 'Playfair Display Italic',serif; text-shadow:0 4px 16px rgba(0,0,0,.8); }}
       .chipov {{ top:1100px; }} .chip {{ display:inline-block; padding:16px 34px; border-radius:60px; background:rgba(255,255,255,.95); color:#111; font:900 50px Inter; box-shadow:0 10px 30px rgba(0,0,0,.4); }}
       .sub {{ position:absolute; left:0; top:1310px; width:{W}px; text-align:center; font:600 62px Inter; color:#fff; letter-spacing:-.01em;
               text-shadow:0 0 3px #000, 0 0 3px #000, 0 4px 16px rgba(0,0,0,.8); }}
-      .sigov {{ top:1040px; }} .slogo {{ margin:0 auto; width:560px; padding:22px; border-radius:24px; background:#fff; box-shadow:0 14px 40px rgba(0,0,0,.4); }} .slogo img {{ width:100%; display:block; }}
-      .swa {{ display:inline-block; margin-top:26px; padding:22px 44px; border-radius:60px; background:{WA}; font:900 50px Inter; }}
+      .sigov {{ top:1040px; }} .slogo {{ margin:0 auto; width:440px; padding:16px; border-radius:24px; background:#fff; box-shadow:0 14px 40px rgba(0,0,0,.4); }} .slogo img {{ width:100%; display:block; }}
+      .swa {{ display:inline-block; margin-top:14px; padding:14px 36px; border-radius:60px; background:{WA}; font:900 44px Inter; }}
       .progov {{ top:140px; }} .pbar {{ display:flex; gap:12px; width:640px; margin:0 auto; }}
       .seg {{ flex:1; height:12px; border-radius:6px; background:rgba(255,255,255,.35); overflow:hidden; }}
       .seg i {{ display:block; width:100%; height:100%; background:{YEL}; transform-origin:0 50%; }}
