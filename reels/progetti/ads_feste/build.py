@@ -72,21 +72,49 @@ for t0 in (0.0, 20.62, 41.55, 51.95):  # punch-in sui titoli
 
 
 # ---------------------------------------------------------------- cappello di Babbo Natale che segue la testa (testa.json da track_testa.py)
-HAT = ('<svg id="hat" viewBox="0 0 300 260" width="300" height="260">'
-       '<path d="M28 200 C40 120 90 40 175 30 C230 25 262 55 268 92 C240 70 215 80 222 120 C228 150 262 175 272 200 Z" fill="#D7182A"/>'
-       '<path d="M60 190 C80 120 120 70 170 52" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="14" stroke-linecap="round"/>'
-       '<rect x="8" y="188" width="284" height="62" rx="31" fill="#F7F7F2"/>'
-       '<rect x="8" y="188" width="284" height="62" rx="31" fill="none" stroke="#DADAD2" stroke-width="4"/>'
-       '<circle cx="268" cy="96" r="30" fill="#F7F7F2"/></svg>')
+def _hat():
+    """Cappello "indossato": cono di velluto rosso che ricade a destra, fascia di pelo sfrangiata (turbolenza + displacement),
+    ombra sulla fronte, leggera morbidezza da fotocamera. Origine (150,262) = centro del bordo inferiore della fascia."""
+    return ('<svg id="hat" viewBox="0 0 320 300" width="320" height="300" overflow="visible">'
+            '<defs><radialGradient id="hr" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#E42A36"/><stop offset=".5" stop-color="#B3111D"/><stop offset="1" stop-color="#5E0710"/></radialGradient>'
+            '<linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFAF6"/><stop offset=".6" stop-color="#ECE9E1"/><stop offset="1" stop-color="#C9C4B8"/></linearGradient>'
+            '<radialGradient id="hp" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFCAC0"/></radialGradient>'
+            '<filter id="fur" x="-10%" y="-25%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>'
+            '<feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>'
+            '<feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="n2"/><feColorMatrix in="n2" type="saturate" values="0" result="g"/>'
+            '<feComposite in="g" in2="d" operator="in" result="gt"/><feBlend in="d" in2="gt" mode="multiply" result="m"/>'
+            '<feComposite in="m" in2="d" operator="in"/></filter>'
+            '<filter id="vel" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="2" result="n"/>'
+            '<feColorMatrix in="n" type="saturate" values="0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gt"/>'
+            '<feBlend in="SourceGraphic" in2="gt" mode="soft-light"/></filter>'
+            '<filter id="sb" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>'
+            '<filter id="sb2"><feGaussianBlur stdDeviation="5"/></filter></defs>'
+            '<g style="filter:blur(.6px)">'
+            # ombra sulla fronte
+            '<path d="M44 252 Q150 284 256 252 L250 276 Q150 306 50 276 Z" fill="#1A0B06" opacity=".45" filter="url(#sb)"/>'
+            # cono di velluto che ricade a destra
+            '<g filter="url(#vel)"><path d="M36 214 C44 140 100 70 176 60 C232 54 270 92 282 150 C286 168 284 182 276 186 '
+            'C268 158 252 132 222 136 C240 166 254 192 266 214 Z" fill="url(#hr)"/></g>'
+            '<path d="M78 206 C94 152 132 104 184 86" fill="none" stroke="#3E0409" stroke-width="18" stroke-linecap="round" opacity=".35" filter="url(#sb2)"/>'
+            '<path d="M160 210 C178 176 200 150 224 138" fill="none" stroke="#3E0409" stroke-width="14" stroke-linecap="round" opacity=".4" filter="url(#sb2)"/>'
+            '<path d="M118 118 C146 90 184 76 222 80" fill="none" stroke="#FF8A92" stroke-width="10" stroke-linecap="round" opacity=".3" filter="url(#sb2)"/>'
+            # fascia di pelo che avvolge la testa
+            '<g filter="url(#fur)"><path d="M28 208 Q150 186 272 208 L272 250 Q150 274 28 250 Z" fill="url(#hb)"/>'
+            '<circle cx="280" cy="186" r="24" fill="url(#hp)"/></g>'
+            '<path d="M30 246 Q150 270 270 246" fill="none" stroke="#9C968B" stroke-width="6" opacity=".45" filter="url(#sb2)"/>'
+            '</g></svg>')
+import os
+HAT = _hat() if os.environ.get("CAPPELLO") else ""   # cappello disattivato: in 2D sembra finto (feedback utente 16/12)
 hat_js = []
 try:
+    if not HAT: raise FileNotFoundError
     TR = json.load(open("testa.json"))
-    HW, HB = 1.18, 0.30          # larghezza cappello = 1.18 x viso; fascia sull'attaccatura dei capelli
+    HW, HB = 1.16, 0.22          # fascia larga 1.16 x viso (copre i capelli ai lati), bordo basso sopra le sopracciglia
     prev = None
     for t, cx, top, fw, ang in TR:
         if t > VID: break
-        sc = HW * fw / 300
-        x = cx - 150; y = top + HB * fw - 245
+        sc = HW * fw / 244
+        x = cx - 150; y = top + HB * fw - 262
         st = dict(x=round(x), y=round(y), scale=round(sc, 3), rotation=round(ang, 1))
         args = ",".join(f"{k}:{v}" for k, v in st.items())
         if prev is None: hat_js.append(f'tl.set("#hat",{{{args}}},0);')
@@ -356,7 +384,7 @@ idx = f'''<!doctype html>
       html, body {{ margin:0; width:{W}px; height:{H}px; overflow:hidden; background:#000; }}
       #root {{ width:100%; height:100%; position:relative; overflow:hidden; font-family:Inter,sans-serif; }}
       #facewrap {{ position:absolute; inset:0; transform-origin:50% 22%; }}
-      #hat {{ position:absolute; left:0; top:0; transform-origin:150px 245px; filter:drop-shadow(0 8px 14px rgba(0,0,0,.35)); }}
+      #hat {{ position:absolute; left:0; top:0; transform-origin:150px 262px; }}
       #face {{ position:absolute; left:0; top:0; width:{W}px; height:{H}px; object-fit:cover; }}
       .ov {{ position:absolute; left:0; width:{W}px; text-align:center; color:#fff; }}
       .title {{ top:1080px; }} .t1 {{ font:900 italic 84px Inter; letter-spacing:-.02em; text-shadow:0 6px 24px rgba(0,0,0,.7); line-height:1; }}
