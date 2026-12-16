@@ -81,7 +81,7 @@ HAT = ('<svg id="hat" viewBox="0 0 300 260" width="300" height="260">'
 hat_js = []
 try:
     TR = json.load(open("testa.json"))
-    HW, HB = 1.45, 0.06          # larghezza cappello = 1.45 x viso; fascia appena sotto l'attaccatura
+    HW, HB = 1.18, 0.30          # larghezza cappello = 1.18 x viso; fascia sull'attaccatura dei capelli
     prev = None
     for t, cx, top, fw, ang in TR:
         if t > VID: break
