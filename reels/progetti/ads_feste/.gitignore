@@ -2,3 +2,5 @@ pezzi/
 taglio.mp4
 *.mkv
 taglio_hd.mp4
+.transcode-cache/
+assets/sfx.wav
