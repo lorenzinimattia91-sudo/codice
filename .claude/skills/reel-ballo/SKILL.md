@@ -137,3 +137,13 @@ SUOLO / MUSICA / PARTNER.
   grafiche, voce (`<audio id>` volume 1) e musica (0.12, fade-out) nella stessa composizione → `render -o reel.mp4`,
   poi solo compressione ffmpeg per IG. Niente merge/overlay separati: più veloce.
 - `systemInstruction` con il modello TTS dà HTTP 400: lo stile va inline e poi si taglia l'audio.
+
+### Risultati Reel 2 ("Per chi sto ballando?", 1:45, collab con bachata_sensual_roma + altri 4)
+- ~4 h (pubblicato di giorno, non alle 21): 2.324 views (1.545 account), tempo medio 18 s, 104 like, 10 commenti,
+  16 repost, 34 salvataggi, 6 follow. Salti 50,3% (inferiore alla media = bene), condivisioni 2,5%, like 5,7%,
+  salvataggi 1,9%, repost 0,9%, commenti 0,5%: tutti sopra la media. Curva ancora in accelerazione a 3 h.
+- Rispetto al Reel 1 alla stessa ora: views già pari a quelle del Reel 1 a 5 h, condivisioni e commenti più alti
+  (tema emotivo/riflessivo "per chi balli" fa condividere e discutere), salti più bassi.
+  Punto debole: follow più bassi (6 vs 9-16) → nei prossimi reel aggiungere una CTA esplicita al seguito
+  (es. "Segui Sabor Latino per il prossimo concetto") prima del logo finale.
+- Copertina: grafica "?" + "PER CHI STO BALLANDO?" (domanda diretta) — funziona come gancio.
