@@ -34,3 +34,4 @@ reels/progetti/*/hf/*.mp4
 reels/progetti/*/hf/.hyperframes/
 reels/progetti/*/hf/work-*/
 reels/progetti/*/hf/node_modules/
+reels/progetti/*/hf/.*.hf-transaction-*/
