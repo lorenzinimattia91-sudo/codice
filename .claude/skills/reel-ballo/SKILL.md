@@ -147,3 +147,7 @@ SUOLO / MUSICA / PARTNER.
   Punto debole: follow più bassi (6 vs 9-16) → nei prossimi reel aggiungere una CTA esplicita al seguito
   (es. "Segui Sabor Latino per il prossimo concetto") prima del logo finale.
 - Copertina: grafica "?" + "PER CHI STO BALLANDO?" (domanda diretta) — funziona come gancio.
+- ~4,5 h: 2.946 views (2.196 account), 18 s, 125 like, 13 commenti, 24 repost, 39 salvataggi, 8 follow.
+  Salti 47,7% (in calo = meglio), condivisioni 2,3%, like 5,3%, salvataggi 1,7%, repost 1,0%, commenti 0,6%.
+  Badge "Questo reel ha un hook accattivante". ~+27% di views rispetto al Reel 1 alla stessa ora.
+  Leggero rallentamento della pendenza dopo ~3 h (normale nel pomeriggio, attesa ripresa serale).
