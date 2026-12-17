@@ -116,3 +116,24 @@ SUOLO / MUSICA / PARTNER.
 3. Foglio provini degli spezzoni → abbinamento clip ↔ frase → `plan.py` (base con render_reel, transizioni cut).
 4. `gfx_v2/build.py`: una grafica per ogni momento senza clip + apertura di 2-2,5 s tra le prime due clip → render.
 5. `merge_v2.py` → controllo del foglio provini → consegna compressa (~40 MB). Modifiche: solo dove servono.
+
+## 7. Regole aggiunte con il Reel 2 ("Less is more · Intenzione · Presenza")
+
+- **Consegna entro ~15 minuti** dal momento in cui l'utente manda testo + clip. 30-40 min è troppo.
+  Come starci dentro:
+  1. Voce Gemini subito (in parallelo: ricodifica clip senza audio + contact sheet delle clip).
+  2. Taglio prefisso di stile + silenceremove/atempo 1.12 + transcribe in un solo comando.
+  3. Riusa `reels/progetti/intenzione_bachata/hf/build.py` come template: cambia solo SCENES/testi
+     e i `kind` grafici (eyes, less, question, bubble, intent, special, versus, audience, logo + quelli di connessione).
+  4. Un solo `lint` + uno `snapshot` a 6-8 tempi, poi un solo render (≈6-10 min). Niente giri di revisione extra.
+  Dare sempre all'utente una stima realistica e brevissima.
+- **Scelta delle clip per concetto**: prima di assegnare le clip, fare un contact sheet di ogni clip
+  (1 frame ogni ~1.5 s) e GUARDARLO. Assegna a ogni frase la porzione di clip che la rappresenta:
+  pubblico/telefoni che filmano → "chi ti guarda / ego / telecamera"; giri e figure spettacolari →
+  "numero di figure / wow che bello / tecnica"; abbraccio, mano sul busto, sguardo vicino →
+  "persona davanti / intenzione / brividi / far sentire"; abbraccio finale → chiusura.
+  Usa `data-media-start` per prendere solo il pezzo giusto della clip, anche riusando la stessa clip più volte.
+- **Pipeline in un solo passaggio HyperFrames** (`hf/build.py` → `index.html`): clip `<video>` a root,
+  grafiche, voce (`<audio id>` volume 1) e musica (0.12, fade-out) nella stessa composizione → `render -o reel.mp4`,
+  poi solo compressione ffmpeg per IG. Niente merge/overlay separati: più veloce.
+- `systemInstruction` con il modello TTS dà HTTP 400: lo stile va inline e poi si taglia l'audio.

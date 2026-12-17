@@ -29,3 +29,8 @@ reels/progetti/*/gfx_v2/assets/clips/
 reels/progetti/*/gfx_v2/.hyperframes/
 reels/progetti/*/gfx_v2/work-*/
 reels/progetti/*/gfx_v2/.gfx.hf-transaction-*/
+reels/progetti/*/hf/assets/clips/
+reels/progetti/*/hf/*.mp4
+reels/progetti/*/hf/.hyperframes/
+reels/progetti/*/hf/work-*/
+reels/progetti/*/hf/node_modules/
