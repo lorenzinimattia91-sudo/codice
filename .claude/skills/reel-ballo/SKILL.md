@@ -151,3 +151,7 @@ SUOLO / MUSICA / PARTNER.
   Salti 47,7% (in calo = meglio), condivisioni 2,3%, like 5,3%, salvataggi 1,7%, repost 1,0%, commenti 0,6%.
   Badge "Questo reel ha un hook accattivante". ~+27% di views rispetto al Reel 1 alla stessa ora.
   Leggero rallentamento della pendenza dopo ~3 h (normale nel pomeriggio, attesa ripresa serale).
+- ~6,5 h (19:00): 4.608 views (3.547 account), 18 s, 195 like, 17 commenti, 30 repost, 48 salvataggi, 12 follow.
+  86,5% non follower. Età: 25-34 34%, 35-44 29%, 45-54 18%, 18-24 9%, 55-64 9%. Italia 95%.
+  Accelerazione serale: +1.660 views in 2 h (~830/h, prima ~620/h). Già sopra il Reel 1 a 17 h (4.146).
+  Pubblico target = adulti 25-54: tono "maestro", temi emotivi/relazionali funzionano; niente linguaggio da teen.
