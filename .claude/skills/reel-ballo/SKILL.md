@@ -172,3 +172,6 @@ SUOLO / MUSICA / PARTNER.
   leggermente più alti (0,41% vs 0,35%); Reel 2 EMOTIVO = più reach, like, commenti, repost.
   Strategia: alternare reel emotivi (reach) e tecnici (salvataggi/autorevolezza), pubblicandoli a pochi giorni
   di distanza così si spingono a vicenda.
+- Reel 2 a ~25 h (14:05): 15.218 views (12.426 account), 18 s, 589 like, 30 commenti, 88 repost, 142 salvataggi, 56 follow.
+  Ripresa diurna ~500 views/h dopo il plateau notturno. % stabili (salti 52%, cond. 1,6%, like 4,7%, salv. 1,1%).
+  A 25 h: Reel 2 = 2,2x Reel 1 (6.952). Follow/view in salita: 0,45%.
