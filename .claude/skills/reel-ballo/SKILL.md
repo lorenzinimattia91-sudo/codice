@@ -164,3 +164,11 @@ SUOLO / MUSICA / PARTNER.
   Salti 51,9% (migliorati di notte), condivisioni 1,6%, like 4,7%, salvataggi 1,2%, repost 0,7%: tutti sopra media.
   Plateau notturno dopo ~12-13 h, poi ripresa lenta al mattino (come Reel 1). Follow quasi raddoppiati di notte (28→48):
   i follow arrivano in ritardo, dopo che la gente rivede/visita il profilo. Reel 2 ≈ 2x il Reel 1 su tutte le metriche.
+
+### Reel 1 di lungo periodo (~38 h, mentre girava il Reel 2)
+- 10.075 views (7.785 account), 17 s, 363 like, 14 commenti, 52 repost, 130 salvataggi, 41 follow.
+  Da 6.952 a 25 h → 10.075: il Reel 2 ha trascinato il Reel 1 (chi visita il profilo guarda anche l'altro).
+- Confronto per tipo di contenuto: Reel 1 TECNICO = più salvataggi in proporzione (1,3% vs 1,0%) e follow/view
+  leggermente più alti (0,41% vs 0,35%); Reel 2 EMOTIVO = più reach, like, commenti, repost.
+  Strategia: alternare reel emotivi (reach) e tecnici (salvataggi/autorevolezza), pubblicandoli a pochi giorni
+  di distanza così si spingono a vicenda.
