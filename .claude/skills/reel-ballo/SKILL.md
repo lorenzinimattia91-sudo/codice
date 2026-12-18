@@ -155,3 +155,8 @@ SUOLO / MUSICA / PARTNER.
   86,5% non follower. Età: 25-34 34%, 35-44 29%, 45-54 18%, 18-24 9%, 55-64 9%. Italia 95%.
   Accelerazione serale: +1.660 views in 2 h (~830/h, prima ~620/h). Già sopra il Reel 1 a 17 h (4.146).
   Pubblico target = adulti 25-54: tono "maestro", temi emotivi/relazionali funzionano; niente linguaggio da teen.
+- ~12,5 h (01:25): 10.526 views (8.828 account), 17 s, 401 like, 24 commenti, 64 repost, 105 salvataggi, 28 follow.
+  Salti 54,1%, condivisioni 1,7%, like 4,6%, salvataggi 1,2%, repost 0,7%: tutti ancora sopra media.
+  Superato il Reel 1 (6.952 a 25 h) in metà tempo; curva ancora quasi lineare (~1.000 views/h la sera), nessun plateau.
+  Le % calano mentre il pubblico si allarga ai non follower: normale, conta che restino "superiori".
+  Lezione: temi emotivi/identitari ("per chi balli?") + copertina-domanda > tema tecnico puro per reach e like.
