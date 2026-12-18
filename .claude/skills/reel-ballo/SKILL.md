@@ -160,3 +160,7 @@ SUOLO / MUSICA / PARTNER.
   Superato il Reel 1 (6.952 a 25 h) in metà tempo; curva ancora quasi lineare (~1.000 views/h la sera), nessun plateau.
   Le % calano mentre il pubblico si allarga ai non follower: normale, conta che restino "superiori".
   Lezione: temi emotivi/identitari ("per chi balli?") + copertina-domanda > tema tecnico puro per reach e like.
+- ~22 h (10:45 giorno dopo): 13.562 views (11.306 account), 18 s, 527 like, 29 commenti, 83 repost, 130 salvataggi, 48 follow.
+  Salti 51,9% (migliorati di notte), condivisioni 1,6%, like 4,7%, salvataggi 1,2%, repost 0,7%: tutti sopra media.
+  Plateau notturno dopo ~12-13 h, poi ripresa lenta al mattino (come Reel 1). Follow quasi raddoppiati di notte (28→48):
+  i follow arrivano in ritardo, dopo che la gente rivede/visita il profilo. Reel 2 ≈ 2x il Reel 1 su tutte le metriche.
