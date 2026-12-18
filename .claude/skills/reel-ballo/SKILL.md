@@ -175,3 +175,5 @@ SUOLO / MUSICA / PARTNER.
 - Reel 2 a ~25 h (14:05): 15.218 views (12.426 account), 18 s, 589 like, 30 commenti, 88 repost, 142 salvataggi, 56 follow.
   Ripresa diurna ~500 views/h dopo il plateau notturno. % stabili (salti 52%, cond. 1,6%, like 4,7%, salv. 1,1%).
   A 25 h: Reel 2 = 2,2x Reel 1 (6.952). Follow/view in salita: 0,45%.
+- Reel 2 a ~28 h (17:05): 16.507 views (13.598 account), 18 s, 631 like, 32 commenti, 93 repost, 152 salvataggi, 59 follow.
+  ~430 views/h (leggero rallentamento, fisiologico al 2° giorno). % invariate, tutte sopra media.
