@@ -179,4 +179,4 @@ SUOLO / MUSICA / PARTNER.
   ~430 views/h (leggero rallentamento, fisiologico al 2° giorno). % invariate, tutte sopra media.
 - Reel 2 a ~48 h (19 dic 13:30): 21.190 views (17.267 account), tempo medio 19 s (salito), 817 like, 39 commenti,
   121 repost, 190 salvataggi, 78 follow. Non follower ~18 mila views. Curva in appiattimento dal 2° giorno sera.
-  Bilancio: Reel 2 ≈ 3x Reel 1 a 48 h. Benchmark per i prossimi: obiettivo >20k views e >75 follow in 48 h.
+  Bilancio: Reel 2 ≈ 2x Reel 1 a 48 h (Reel 1 ~10k). Benchmark per i prossimi: obiettivo >20k views e >75 follow in 48 h.
