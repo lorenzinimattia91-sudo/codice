@@ -27,6 +27,8 @@
     .of { width:470px; height:300px; border-radius:28px; padding:24px 20px; text-align:center; color:#111; box-shadow:0 14px 34px rgba(0,0,0,.45); }
     .of b { display:block; font:900 92px Inter; letter-spacing:-.04em; line-height:1.05; } .of small { display:block; font:800 30px Inter; opacity:.75; }
     .of em { display:block; font:800 34px Inter; font-style:normal; margin-top:10px; }
+    .of.sm { width:470px; height:200px; padding:16px 20px; } .of.sm b { font-size:70px; } .of.sm em { font-size:28px; margin-top:4px; }
+    .of.hot { height:280px; outline:6px solid #E3262F; }
     .seal { position:absolute; right:-14px; top:-20px; padding:8px 16px; border-radius:16px; background:#E3262F; color:#fff; font:900 28px Inter; transform:rotate(8deg); }
     .fix { position:absolute; left:-12px; top:-20px; padding:8px 16px; border-radius:16px; background:#111; color:#FFD21F; font:900 28px Inter; transform:rotate(-6deg); }
     .note { left:60px; top:1420px; width:960px; text-align:center; font:600 30px Inter; color:rgba(255,255,255,.75); }
@@ -40,20 +42,26 @@
 
   </style>
   <div id="root" data-composition-id="s6" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
-  <div class="abs tag" style="width:420px;left:330px;background:#1FA34A">LE NOSTRE OFFERTE</div>
-  <div class="abs of" id="s6-l0" style="left:50px;top:300px;background:#FFE680"><small>LUCE</small><b>0,153 €<span style="font-size:36px">/kWh</span></b><em>quota fissa 12 €/mese</em></div><div class="abs of" id="s6-l1" style="left:50px;top:640px;background:#FFE680"><small>LUCE</small><b>0,154 €<span style="font-size:36px">/kWh</span></b><em>quota fissa 12 €/mese</em><div class="seal">SCADE LUNEDÌ</div></div><div class="abs of" id="s6-l2" style="left:50px;top:1010px;background:#FFD21F"><small>LUCE · PREZZO FISSO 🔒</small><b>0,179 €<span style="font-size:36px">/kWh</span></b><em>quota fissa 7 €/mese</em><div class="fix">NON CAMBIA</div></div><div class="abs of" id="s6-g0" style="left:560px;top:300px;background:#A8E1FF"><small>GAS</small><b>0,56 €<span style="font-size:36px">/m³</span></b><em>quota fissa 12 €/mese</em><div class="seal">SCADE LUNEDÌ</div></div><div class="abs of" id="s6-g1" style="left:560px;top:640px;background:#A8E1FF"><small>GAS</small><b>0,676 €<span style="font-size:36px">/m³</span></b><em>quota fissa 10 €/mese</em></div><div class="abs of" id="s6-g2" style="left:560px;top:1010px;background:#7FD3FF"><small>GAS · PREZZO FISSO 🔒</small><b>0,69 €<span style="font-size:36px">/m³</span></b><em>quota fissa 7 €/mese</em><div class="fix">NON CAMBIA</div></div>
-  <div class="abs note" style="top:1360px">Condizioni complete in negozio</div>
+  <div class="abs tag" id="s6-t" style="width:700px;left:190px;background:#1FA34A;top:215px">🔒 TUTTE A PREZZO FISSO</div>
+  <div class="abs lab" id="s6-h1" style="top:318px;color:#E3262F;font-size:52px">⏰ SCADONO LUNEDÌ</div>
+  <div class="abs lab" id="s6-h2" style="top:725px;color:#fff;font-size:46px">⏳ Le altre: entro martedì 22</div>
+  <div class="abs of hot" id="s6-l1" style="left:50px;top:400px;background:#FFE680"><small>LUCE</small><b>0,154 €<span style="font-size:36px">/kWh</span></b><em>quota fissa 12 €/mese</em><div class="seal">SCADE LUNEDÌ</div></div><div class="abs of hot" id="s6-g0" style="left:560px;top:400px;background:#A8E1FF"><small>GAS</small><b>0,56 €<span style="font-size:36px">/m³</span></b><em>quota fissa 12 €/mese</em><div class="seal">SCADE LUNEDÌ</div></div><div class="abs of sm" id="s6-l0" style="left:50px;top:800px;background:#FFE680"><small>LUCE</small><b>0,153 €<span style="font-size:30px">/kWh</span></b><em>quota fissa 12 €/mese</em></div><div class="abs of sm" id="s6-l2" style="left:50px;top:1030px;background:#FFE680"><small>LUCE</small><b>0,179 €<span style="font-size:30px">/kWh</span></b><em>quota fissa 7 €/mese</em></div><div class="abs of sm" id="s6-g1" style="left:560px;top:800px;background:#A8E1FF"><small>GAS</small><b>0,676 €<span style="font-size:30px">/m³</span></b><em>quota fissa 10 €/mese</em></div><div class="abs of sm" id="s6-g2" style="left:560px;top:1030px;background:#A8E1FF"><small>GAS</small><b>0,69 €<span style="font-size:30px">/m³</span></b><em>quota fissa 7 €/mese</em></div>
+  <div class="abs note" style="top:1290px">Condizioni complete in negozio</div>
   <div id="s6-fl" class="abs" style="inset:0;background:#fff"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s6-fl",{opacity:.45},{opacity:0,duration:.25,ease:"power2.out"},0);
-tl.fromTo("#s6-l0",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},0.30);
-tl.fromTo("#s6-l1",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},1.00);
-tl.fromTo("#s6-l2",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},3.10);
-tl.fromTo("#s6-g0",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},5.60);
-tl.fromTo("#s6-g1",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},6.80);
-tl.fromTo("#s6-g2",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},8.50);
+tl.fromTo("#s6-t",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},0.10);
+tl.fromTo("#s6-h1",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},3.20);
+tl.fromTo("#s6-l1",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},4.40);
+tl.fromTo("#s6-g0",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},6.50);
+tl.fromTo("#s6-l0",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},9.80);
+tl.fromTo("#s6-l2",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},11.00);
+tl.fromTo("#s6-g1",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},12.20);
+tl.fromTo("#s6-g2",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},13.20);
+tl.fromTo("#s6-h2",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},8.70);
+tl.to(".hot",{scale:1.05,duration:.35,yoyo:true,repeat:5,ease:"sine.inOut"},7.00);
 
     window.__timelines["s6"] = tl;
   </script>

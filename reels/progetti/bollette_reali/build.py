@@ -5,8 +5,9 @@ import json, html
 W, H = 1080, 1920
 YEL, CORAL, RED, GREEN, WA, BLUE = "#FFD21F", "#E8453C", "#E3262F", "#1FA34A", "#25D366", "#2F6BFF"
 words = json.load(open("assets/voce.wav.json"))
-VOICE = 71.87
-TOTAL = 73.2
+VOICE = 75.56
+TOTAL = 76.6
+T6 = [4.4, 6.5, 9.8, 11.0, 12.2, 13.2]
 esc = lambda s: html.escape(s, quote=True)
 
 # ---------------------------------------------------------------- sottotitoli (in basso, sotto i contenuti)
@@ -26,8 +27,10 @@ toks = [t for t in toks if t["w"] != "prende."]
 for k, t in enumerate(toks):
     if t["w"] == "solo" and 52 < t["s"] < 53: t["w"] = "sono"
     if t["w"] == "a" and 30 < t["s"] < 30.4: t["w"] = "al"
-    if t["w"] in ("capisce", "capisci."): t["w"] = "capisce."
+    if t["w"] in ("capisce", "capisci.", "capis."): t["w"] = "capisce."
     if t["w"] == "marti": t["w"] = "martedì"
+    if t["w"] == "gassa": t["w"] = "gas"
+    if t["w"] == ",18." and t["s"] > 52.5: t["w"] = ",69."
     if t["w"] == "di" and 55.3 < t["s"] < 55.5: t["w"] = "\x00"
 toks = [t for t in toks if t["w"] != "\x00"]
 KEY = {"794", "euro", "stimati", "variabile", "2", "15", "riga.", "18", "59.", "quota", "fissa", "oneri", "spenta.", "peggiore?", "2021.", "373",
@@ -43,13 +46,13 @@ subs = []
 for j, c in enumerate(chunks):
     a = c[0]["s"]; b = chunks[j + 1][0]["s"] if j + 1 < len(chunks) else c[-1]["e"] + .5
     b = min(b, c[-1]["e"] + .6)
-    if a >= 66.2: continue   # cartello finale: testo proprio
+    if a >= 69.9: continue   # cartello finale: testo proprio
     parts = [f'<span{" class=k" if t["w"].strip(".,?!") in {k.strip(".,?!") for k in KEY} else ""}>{esc(t["w"])}</span>' for t in c]
     subs.append((round(a, 2), round(b - a, 2), " ".join(parts)))
 
 # ---------------------------------------------------------------- scene
-SC = [("s1", 0.0, 5.75), ("s2", 5.75, 14.4), ("s3", 14.4, 21.9), ("s4", 21.9, 31.2), ("s5", 31.2, 40.0),
-      ("s6", 40.0, 50.0), ("s7", 50.0, 54.3), ("s8", 54.3, 66.2), ("s9", 66.2, TOTAL)]
+SC = [("s1", 0.0, 4.6), ("s2", 4.6, 13.3), ("s3", 13.3, 20.8), ("s4", 20.8, 30.1), ("s5", 30.1, 38.9),
+      ("s6", 38.9, 53.7), ("s7", 53.7, 58.0), ("s8", 58.0, 69.9), ("s9", 69.9, TOTAL)]
 CSS = f'''
     .hd {{ left:0; top:250px; width:{W}px; text-align:center; font:900 italic 74px Inter; letter-spacing:-.02em; }}
     .hd em {{ display:block; font:italic 700 54px 'Playfair Display Italic',serif; color:{YEL}; margin-top:6px; }}
@@ -75,6 +78,8 @@ CSS = f'''
     .of {{ width:470px; height:300px; border-radius:28px; padding:24px 20px; text-align:center; color:#111; box-shadow:0 14px 34px rgba(0,0,0,.45); }}
     .of b {{ display:block; font:900 92px Inter; letter-spacing:-.04em; line-height:1.05; }} .of small {{ display:block; font:800 30px Inter; opacity:.75; }}
     .of em {{ display:block; font:800 34px Inter; font-style:normal; margin-top:10px; }}
+    .of.sm {{ width:470px; height:200px; padding:16px 20px; }} .of.sm b {{ font-size:70px; }} .of.sm em {{ font-size:28px; margin-top:4px; }}
+    .of.hot {{ height:280px; outline:6px solid {RED}; }}
     .seal {{ position:absolute; right:-14px; top:-20px; padding:8px 16px; border-radius:16px; background:{RED}; color:#fff; font:900 28px Inter; transform:rotate(8deg); }}
     .fix {{ position:absolute; left:-12px; top:-20px; padding:8px 16px; border-radius:16px; background:#111; color:{YEL}; font:900 28px Inter; transform:rotate(-6deg); }}
     .note {{ left:60px; top:1420px; width:{W - 120}px; text-align:center; font:600 30px Inter; color:rgba(255,255,255,.75); }}
@@ -122,7 +127,7 @@ S["s1"] = ("#120A0A", f'''  <div class="abs hd" id="s1-t" style="top:300px">3 BO
   <div class="abs lab" id="s1-p" style="top:1020px;color:{CORAL}">LA PEGGIORE?</div>
   <div class="abs stamp" id="s1-st" style="left:250px;top:1120px;font-size:56px">LA VEDI ALLA FINE 👀</div>''',
   upin("#s1-t", 0.05) + "".join(f'tl.fromTo("#s1-c{k}",{{y:500,rotation:{[-8, 4, 10][k]},opacity:0}},{{y:0,rotation:{[-4, 0, 4][k]},opacity:1,duration:.35,ease:"back.out(1.4)"}},{0.3 + k * .15:.2f});' for k in range(3))
-  + "\n" + pop("#s1-p", 1.6) + 'tl.to("#s1-c2",{keyframes:[{scale:1.12,rotation:-6,duration:.12},{rotation:6,duration:.08},{rotation:-5,duration:.08},{rotation:4,duration:.08},{scale:1,rotation:4,duration:.2}]},2.05);\n' + pop("#s1-st", 3.6))
+  + "\n" + pop("#s1-p", 1.6) + 'tl.to("#s1-c2",{keyframes:[{scale:1.12,rotation:-6,duration:.12},{rotation:6,duration:.08},{rotation:-5,duration:.08},{rotation:4,duration:.08},{scale:1,rotation:4,duration:.2}]},2.05);\n' + pop("#s1-st", 2.6))
 S["s2"] = ("#0D1F12", f'''  <div class="abs tag">BOLLETTA 1/3</div>
   {doc("s2", "b2_tabella", 280, [(32, 47), (112, 215), (331, 347)])}
   <div class="abs bar" id="s2-b1" style="top:930px"><i style="background:{GREEN};width:31.6%"></i><span>⚡ energia 18,64 €</span></div>
@@ -157,20 +162,25 @@ S["s5"] = ("#1A0F05", f'''  <div class="abs shop" id="s5-s"><img src="assets/neg
   'tl.fromTo("#s5-s img",{scale:1.2},{scale:1,duration:9,ease:"none"},0);' + upin("#s5-s", 0.05)
   + 'tl.fromTo("#s5-c0",{x:-900},{x:0,duration:.35,ease:"back.out(1.4)"},1.1);tl.fromTo("#s5-c1",{x:900},{x:0,duration:.35,ease:"back.out(1.4)"},3.2);\n'
   + pop("#s5-a", 5.6))
-OFF = [("l0", 0, 0, "#FFE680", "LUCE", "0,153 €", "/kWh", "quota fissa 12 €/mese", 0.3, ""),
-       ("l1", 1, 0, "#FFE680", "LUCE", "0,154 €", "/kWh", "quota fissa 12 €/mese", 1.0, '<div class="seal">SCADE LUNEDÌ</div>'),
-       ("l2", 2, 0, YEL, "LUCE · PREZZO FISSO 🔒", "0,179 €", "/kWh", "quota fissa 7 €/mese", 3.1, '<div class="fix">NON CAMBIA</div>'),
-       ("g0", 0, 1, "#A8E1FF", "GAS", "0,56 €", "/m³", "quota fissa 12 €/mese", 5.6, '<div class="seal">SCADE LUNEDÌ</div>'),
-       ("g1", 1, 1, "#A8E1FF", "GAS", "0,676 €", "/m³", "quota fissa 10 €/mese", 6.8, ""),
-       ("g2", 2, 1, "#7FD3FF", "GAS · PREZZO FISSO 🔒", "0,69 €", "/m³", "quota fissa 7 €/mese", 8.5, '<div class="fix">NON CAMBIA</div>')]
-ofh = "".join(f'<div class="abs of" id="s6-{i}" style="left:{50 + c * 510}px;top:{330 + r * 340}px;background:{bg}"><small>{lab}</small><b>{p}<span style="font-size:36px">{u}</span></b><em>{q}</em>{extra}</div>'
-              for i, r, c, bg, lab, p, u, q, t, extra in OFF)
-S["s6"] = ("#140B2E", f'''  <div class="abs tag" style="width:420px;left:{W//2-210}px;background:{GREEN}">LE NOSTRE OFFERTE</div>
+# v4: tutte a prezzo fisso. In alto le 2 che scadono lunedi, sotto le 4 entro martedi.
+OFF = [("l1", "#FFE680", "LUCE", "0,154 €", "/kWh", "quota fissa 12 €/mese", 50, 400, 1),
+       ("g0", "#A8E1FF", "GAS", "0,56 €", "/m³", "quota fissa 12 €/mese", 560, 400, 1),
+       ("l0", "#FFE680", "LUCE", "0,153 €", "/kWh", "quota fissa 12 €/mese", 50, 800, 0),
+       ("l2", "#FFE680", "LUCE", "0,179 €", "/kWh", "quota fissa 7 €/mese", 50, 1030, 0),
+       ("g1", "#A8E1FF", "GAS", "0,676 €", "/m³", "quota fissa 10 €/mese", 560, 800, 0),
+       ("g2", "#A8E1FF", "GAS", "0,69 €", "/m³", "quota fissa 7 €/mese", 560, 1030, 0)]
+OFT = dict(l1=T6[0], g0=T6[1], l0=T6[2], l2=T6[3], g1=T6[4], g2=T6[5])
+ofh = "".join((f'<div class="abs of hot" id="s6-{i}" style="left:{x}px;top:{y}px;background:{bg}"><small>{lab}</small><b>{p}<span style="font-size:36px">{u}</span></b><em>{q}</em><div class="seal">SCADE LUNEDÌ</div></div>' if hot else
+               f'<div class="abs of sm" id="s6-{i}" style="left:{x}px;top:{y}px;background:{bg}"><small>{lab}</small><b>{p}<span style="font-size:30px">{u}</span></b><em>{q}</em></div>')
+              for i, bg, lab, p, u, q, x, y, hot in OFF)
+S["s6"] = ("#140B2E", f'''  <div class="abs tag" id="s6-t" style="width:700px;left:{W//2-350}px;background:{GREEN};top:215px">🔒 TUTTE A PREZZO FISSO</div>
+  <div class="abs lab" id="s6-h1" style="top:318px;color:{RED};font-size:52px">⏰ SCADONO LUNEDÌ</div>
+  <div class="abs lab" id="s6-h2" style="top:725px;color:#fff;font-size:46px">⏳ Le altre: entro martedì 22</div>
   {ofh}
-  <div class="abs note" style="top:1360px">Condizioni complete in negozio</div>''',
-  "".join(pop(f"#s6-{i}", t) for i, r, c, bg, lab, p, u, q, t, extra in OFF).replace('"#s6-', '"#s6-'))
+  <div class="abs note" style="top:1290px">Condizioni complete in negozio</div>''',
+  pop("#s6-t", 0.1) + pop("#s6-h1", T6[0] - 1.2) + "".join(pop(f"#s6-{i}", OFT[i]) for i, *_ in OFF) + pop("#s6-h2", T6[2] - 1.1)
+  + 'tl.to(".hot",{scale:1.05,duration:.35,yoyo:true,repeat:5,ease:"sine.inOut"},%.2f);\n' % (T6[1] + 0.5))
 # 6 carte in 2 colonne x 3 righe: correggo posizioni (r = riga 0..2, c = colonna 0 luce / 1 gas)
-S["s6"] = (S["s6"][0], S["s6"][1].replace("", ""), S["s6"][2])
 S["s7"] = ("#0B2A22", f'''  <div class="abs fam" id="s7-f">👨‍👩‍👦</div>
   <div class="abs lab" id="s7-t" style="top:620px">Famiglia di 3 persone</div>
   <div class="abs big" id="s7-n" style="top:740px;font-size:170px">≈ <span id="s7-v">0</span> €</div>
@@ -237,7 +247,7 @@ idx = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}">
 {chr(10).join(hosts)}
 {sub_html}
-      <div id="wm" class="clip wm" data-start="0" data-duration="66.2" data-track-index="9"><img src="assets/logo.png" alt="Risparmia Facile"></div>
+      <div id="wm" class="clip wm" data-start="0" data-duration="69.9" data-track-index="9"><img src="assets/logo.png" alt="Risparmia Facile"></div>
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
@@ -254,8 +264,11 @@ cues = [dict(t=a, n="whoosh", v=.5) for _, a, _ in SC[1:]] + [
     dict(t=16.1, n="impact", v=.4), dict(t=16.6, n="tics", v=.35), dict(t=17.6, n="click", v=.4), dict(t=19.6, n="riser", v=.35),
     dict(t=22.4, n="counter", v=.4), dict(t=22.9, n="impact", v=.5), dict(t=26.6, n="stamp", v=.45), dict(t=28.7, n="impact", v=.4),
     dict(t=32.3, n="pop", v=.35), dict(t=34.4, n="pop", v=.35), dict(t=36.8, n="notif", v=.35)] + \
-    [dict(t=40.0 + t, n="pop", v=.35) for *_, t, _x in OFF] + [dict(t=41.0, n="stamp", v=.3), dict(t=45.7, n="stamp", v=.3),
+    [dict(t=38.9 + t, n="pop", v=.35, k=1) for t in T6] + [dict(t=38.9 + 3.2, n="stamp", v=.35, k=1), dict(t=38.9 + 8.7, n="whoosh", v=.3, k=1),
     dict(t=52.6, n="counter", v=.4), dict(t=53.2, n="chime", v=.45), dict(t=55.5, n="impact", v=.4), dict(t=57.2, n="tics", v=.35),
     dict(t=59.2, n="notif", v=.35), dict(t=62.8, n="pop", v=.35), dict(t=65.6, n="ding", v=.4), dict(t=66.4, n="chime", v=.45), dict(t=67.7, n="pop", v=.35)]
-json.dump(dict(total=TOTAL, cues=cues, svolta=31.2), open("sfx.json", "w"), indent=1)
+def _m(t):
+    return t if t < 2.1 else t - 1.0 if t < 5.7 else t - 1.1 if t < 50 else t + 3.69
+cues = [c if (c["n"] == "whoosh" and c["v"] == .5) or c.get("k") else dict(c, t=round(_m(c["t"]), 2)) for c in cues]
+json.dump(dict(total=TOTAL, cues=cues, svolta=30.1), open("sfx.json", "w"), indent=1)
 print("sottotitoli", len(subs), "durata", TOTAL)
