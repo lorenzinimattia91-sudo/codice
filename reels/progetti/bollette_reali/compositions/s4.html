@@ -1,6 +1,6 @@
 <template>
   <style>
-    #root { position:absolute; inset:0; overflow:hidden; background:#1C0B0B; font-family:Inter,sans-serif; color:#fff; }
+    #root { position:absolute; inset:0; overflow:hidden; background:#0B1626; font-family:Inter,sans-serif; color:#fff; }
     .abs { position:absolute; }
     
     .hd { left:0; top:250px; width:1080px; text-align:center; font:900 italic 74px Inter; letter-spacing:-.02em; }
@@ -40,27 +40,27 @@
 
   </style>
   <div id="root" data-composition-id="s4" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
-  <div class="abs hd" id="s4-w">La cosa peggiore?</div>
-  <div class="abs tag" id="s4-tg" style="opacity:0">BOLLETTA 3/3</div>
-  <div class="abs doc" id="s4-d" style="top:300px"><img src="assets/b3_offerta.png"><div class="hl" id="s4-h0" style="top:37px;height:28px;width:972px"></div><div class="hl" id="s4-h1" style="top:100px;height:43px;width:972px"></div><div class="hl" id="s4-h2" style="top:133px;height:31px;width:972px"></div></div>
-  <div class="abs big" id="s4-y" style="top:620px;font-size:170px"><span id="s4-yv">2021</span></div>
-  <div class="abs lab" id="s4-m" style="top:800px;color:#E8453C">mai più guardato</div>
-  <div class="abs doc" id="s4b-d" style="top:900px"><img src="assets/b3_tabella.png"><div class="hl" id="s4b-h0" style="top:324px;height:31px;width:972px"></div></div>
+  <div class="abs tag">BOLLETTA 3/3</div>
+  <div class="abs doc" id="s4-i" style="top:260px;left:180px;width:720px"><img src="assets/b1_importo.png"></div>
+  <div class="abs big" id="s4-n" style="top:700px;font-size:170px"><span id="s4-v">0</span> €</div>
+  <div class="abs doc" id="s4-d" style="top:640px"><img src="assets/b1_tabella.png"><div class="hl" id="s4-h0" style="top:50px;height:36px;width:972px"></div><div class="hl" id="s4-h1" style="top:295px;height:30px;width:972px"></div></div>
+  <div class="abs stamp" id="s4-st" style="left:120px;top:1000px">TUTTI STIMATI</div>
+  <div class="abs lab" id="s4-c" style="top:1150px;color:#E8453C">nessuno ha letto il contatore</div>
+  <div class="abs lab" id="s4-p" style="top:1240px;color:#FFD21F">prezzo VARIABILE: 2,15 €/m³</div>
   <div id="s4-fl" class="abs" style="inset:0;background:#fff"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s4-fl",{opacity:.45},{opacity:0,duration:.25,ease:"power2.out"},0);
-tl.fromTo("#s4-w",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},0.05);
-tl.to("#s4-w",{opacity:0,duration:.2},1.3);tl.to("#s4-tg",{opacity:1,duration:.2},1.4);
-tl.fromTo("#s4-d",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},1.40);
-tl.fromTo("#s4-h0",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},1.90);
-tl.fromTo("#s4-h1",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},2.70);
-tl.fromTo("#s4-y",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},2.80);
-(function(){const el=document.querySelector("#s4-yv");const o={v:2021};tl.to(o,{v:2026,duration:1.2,ease:"none",onUpdate:()=>{el.textContent=Math.round(o.v);}},3.4);})();
-tl.fromTo("#s4-m",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},3.70);
-tl.fromTo("#s4b-d",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},4.40);
-tl.fromTo("#s4b-h0",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},4.60);
+tl.fromTo("#s4-i",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},0.10);
+tl.fromTo("#s4-n",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},0.40);
+(function(){const el=document.querySelector("#s4-v");const o={v:0};tl.to(o,{v:794,duration:1.0,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v);}},0.5);})();
+tl.to("#s4-n",{opacity:0,duration:.2},3.0);tl.fromTo("#s4-d",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},3.10);
+tl.fromTo("#s4-h0",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},3.30);
+tl.fromTo("#s4-st",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},4.70);
+tl.fromTo("#s4-c",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},5.60);
+tl.fromTo("#s4-p",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},6.80);
+tl.fromTo("#s4-h1",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},7.40);
 
     window.__timelines["s4"] = tl;
   </script>

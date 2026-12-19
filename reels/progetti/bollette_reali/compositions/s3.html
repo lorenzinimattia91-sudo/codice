@@ -1,6 +1,6 @@
 <template>
   <style>
-    #root { position:absolute; inset:0; overflow:hidden; background:#0D1F12; font-family:Inter,sans-serif; color:#fff; }
+    #root { position:absolute; inset:0; overflow:hidden; background:#1C0B0B; font-family:Inter,sans-serif; color:#fff; }
     .abs { position:absolute; }
     
     .hd { left:0; top:250px; width:1080px; text-align:center; font:900 italic 74px Inter; letter-spacing:-.02em; }
@@ -41,22 +41,25 @@
   </style>
   <div id="root" data-composition-id="s3" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
   <div class="abs tag">BOLLETTA 2/3</div>
-  <div class="abs doc" id="s3-d" style="top:280px"><img src="assets/b2_tabella.png"><div class="hl" id="s3-h0" style="top:43px;height:35px;width:972px"></div><div class="hl" id="s3-h1" style="top:166px;height:170px;width:972px"></div><div class="hl" id="s3-h2" style="top:503px;height:37px;width:972px"></div></div>
-  <div class="abs bar" id="s3-b1" style="top:930px"><i style="background:#1FA34A;width:31.6%"></i><span>⚡ energia 18,64 €</span></div>
-  <div class="abs bar" id="s3-b2" style="top:1040px"><i style="background:#E3262F;width:100%"></i><span>totale 59,00 €</span></div>
-  <div class="abs lab" id="s3-q" style="top:1160px;color:#FFD21F">💡 quota fissa e oneri: anche a luce spenta</div>
+  <div class="abs doc" id="s3-d" style="top:300px"><img src="assets/b3_offerta.png"><div class="hl" id="s3-h0" style="top:37px;height:28px;width:972px"></div><div class="hl" id="s3-h1" style="top:100px;height:43px;width:972px"></div><div class="hl" id="s3-h2" style="top:133px;height:31px;width:972px"></div></div>
+  <div class="abs big" id="s3-y" style="top:620px;font-size:170px"><span id="s3-yv">2021</span></div>
+  <div class="abs lab" id="s3-m" style="top:800px;color:#E8453C">mai più guardato</div>
+  <div class="abs doc" id="s3b-d" style="top:900px"><img src="assets/b3_tabella.png"><div class="hl" id="s3b-h0" style="top:324px;height:31px;width:972px"></div></div>
+  <div class="abs hd" id="s3-n" style="top:1290px;font-size:56px;opacity:0">Ma la peggiore…<em>è la prossima</em></div>
   <div id="s3-fl" class="abs" style="inset:0;background:#fff"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s3-fl",{opacity:.45},{opacity:0,duration:.25,ease:"power2.out"},0);
 tl.fromTo("#s3-d",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},0.05);
-tl.fromTo("#s3-h0",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},2.90);
-tl.fromTo("#s3-b1 i",{scaleX:0},{scaleX:1,duration:.5,ease:"power2.out"},3.1);tl.fromTo("#s3-b1",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},3.00);
-tl.fromTo("#s3-h2",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},4.20);
-tl.fromTo("#s3-b2",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},4.20);
-tl.fromTo("#s3-b2 i",{scaleX:0},{scaleX:1,duration:.6,ease:"power2.out"},4.3);tl.fromTo("#s3-h1",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},6.20);
-tl.fromTo("#s3-q",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},7.50);
+tl.fromTo("#s3-h0",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},0.70);
+tl.fromTo("#s3-h1",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},1.60);
+tl.fromTo("#s3-y",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},1.70);
+(function(){const el=document.querySelector("#s3-yv");const o={v:2021};tl.to(o,{v:2026,duration:1.2,ease:"none",onUpdate:()=>{el.textContent=Math.round(o.v);}},2.2);})();
+tl.fromTo("#s3-m",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},2.60);
+tl.fromTo("#s3b-d",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},3.10);
+tl.fromTo("#s3b-h0",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.25,ease:"power3.out"},3.30);
+tl.to(["#s3-y","#s3-m"],{opacity:0,duration:.2},5.1);tl.fromTo("#s3-n",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},5.2);
 
     window.__timelines["s3"] = tl;
   </script>
