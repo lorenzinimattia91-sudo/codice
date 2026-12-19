@@ -55,7 +55,7 @@
 tl.fromTo("#s1-t",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},0.05);
 tl.fromTo("#s1-c0",{y:500,rotation:-8,opacity:0},{y:0,rotation:-4,opacity:1,duration:.35,ease:"back.out(1.4)"},0.30);tl.fromTo("#s1-c1",{y:500,rotation:4,opacity:0},{y:0,rotation:0,opacity:1,duration:.35,ease:"back.out(1.4)"},0.45);tl.fromTo("#s1-c2",{y:500,rotation:10,opacity:0},{y:0,rotation:4,opacity:1,duration:.35,ease:"back.out(1.4)"},0.60);
 tl.fromTo("#s1-p",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},1.60);
-tl.to("#s1-c2",{keyframes:{rotation:[4,-6,6,-4,4]},scale:1.12,duration:.5},2.0);
+tl.to("#s1-c2",{keyframes:[{scale:1.12,rotation:-6,duration:.12},{rotation:6,duration:.08},{rotation:-5,duration:.08},{rotation:4,duration:.08},{scale:1,rotation:4,duration:.2}]},2.05);
 tl.fromTo("#s1-st",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},3.60);
 
     window.__timelines["s1"] = tl;

@@ -122,7 +122,7 @@ S["s1"] = ("#120A0A", f'''  <div class="abs hd" id="s1-t" style="top:300px">3 BO
   <div class="abs lab" id="s1-p" style="top:1020px;color:{CORAL}">LA PEGGIORE?</div>
   <div class="abs stamp" id="s1-st" style="left:250px;top:1120px;font-size:56px">LA VEDI ALLA FINE 👀</div>''',
   upin("#s1-t", 0.05) + "".join(f'tl.fromTo("#s1-c{k}",{{y:500,rotation:{[-8, 4, 10][k]},opacity:0}},{{y:0,rotation:{[-4, 0, 4][k]},opacity:1,duration:.35,ease:"back.out(1.4)"}},{0.3 + k * .15:.2f});' for k in range(3))
-  + "\n" + pop("#s1-p", 1.6) + 'tl.to("#s1-c2",{keyframes:{rotation:[4,-6,6,-4,4]},scale:1.12,duration:.5},2.0);\n' + pop("#s1-st", 3.6))
+  + "\n" + pop("#s1-p", 1.6) + 'tl.to("#s1-c2",{keyframes:[{scale:1.12,rotation:-6,duration:.12},{rotation:6,duration:.08},{rotation:-5,duration:.08},{rotation:4,duration:.08},{scale:1,rotation:4,duration:.2}]},2.05);\n' + pop("#s1-st", 3.6))
 S["s2"] = ("#0D1F12", f'''  <div class="abs tag">BOLLETTA 1/3</div>
   {doc("s2", "b2_tabella", 280, [(32, 47), (112, 215), (331, 347)])}
   <div class="abs bar" id="s2-b1" style="top:930px"><i style="background:{GREEN};width:31.6%"></i><span>⚡ energia 18,64 €</span></div>
@@ -249,7 +249,7 @@ idx = f'''<!doctype html>
 '''
 open("index.html", "w").write(idx)
 cues = [dict(t=a, n="whoosh", v=.5) for _, a, _ in SC[1:]] + [
-    dict(t=0.3, n="pop", v=.3), dict(t=0.45, n="pop", v=.3), dict(t=0.6, n="pop", v=.3), dict(t=2.0, n="impact", v=.45), dict(t=3.6, n="stamp", v=.4),
+    dict(t=0.3, n="pop", v=.3), dict(t=0.45, n="pop", v=.3), dict(t=0.6, n="pop", v=.3), dict(t=2.05, n="ding", v=.55), dict(t=3.6, n="stamp", v=.4),
     dict(t=8.4, n="click", v=.4), dict(t=9.2, n="impact", v=.45), dict(t=11.2, n="click", v=.4), dict(t=13.4, n="notif", v=.3),
     dict(t=16.1, n="impact", v=.4), dict(t=16.6, n="tics", v=.35), dict(t=17.6, n="click", v=.4), dict(t=19.6, n="riser", v=.35),
     dict(t=22.4, n="counter", v=.4), dict(t=22.9, n="impact", v=.5), dict(t=26.6, n="stamp", v=.45), dict(t=28.7, n="impact", v=.4),
