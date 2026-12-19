@@ -175,8 +175,9 @@ S["s7"] = ("#0B2A22", f'''  <div class="abs fam" id="s7-f">👨‍👩‍👦</d
   <div class="abs lab" id="s7-t" style="top:620px">Famiglia di 3 persone</div>
   <div class="abs big" id="s7-n" style="top:740px;font-size:170px">≈ <span id="s7-v">0</span> €</div>
   <div class="abs lab" id="s7-a" style="top:930px;color:{YEL}">in meno all'anno</div>
+  <div class="abs stamp" id="s7-st" style="left:330px;top:950px;background:{RED};color:#fff;border:6px solid #fff">RISPARMIO ANNUO!</div>
   <div class="abs note" style="top:1100px">Stima su consumi medi di una famiglia di 3 persone, confronto della spesa di vendita con le bollette mostrate. Il risparmio dipende dai consumi.</div>''',
-  pop("#s7-f", 0.05) + upin("#s7-t", 0.3) + pop("#s7-n", 2.8)
+  pop("#s7-f", 0.05) + upin("#s7-t", 0.3) + pop("#s7-n", 2.8) + pop("#s7-st", 3.4)
   + '(function(){const el=document.querySelector("#s7-v");const o={v:0};tl.to(o,{v:700,duration:1.0,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v);}},2.6);})();\n'
   + upin("#s7-a", 3.3))
 days = [("LUN", 21, "go"), ("MAR", 22, "go")] + [("DIC", d, "x") for d in range(23, 32)] + [("GEN", d, "x") for d in (1, 2, 3)]

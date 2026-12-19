@@ -44,6 +44,7 @@
   <div class="abs lab" id="s7-t" style="top:620px">Famiglia di 3 persone</div>
   <div class="abs big" id="s7-n" style="top:740px;font-size:170px">≈ <span id="s7-v">0</span> €</div>
   <div class="abs lab" id="s7-a" style="top:930px;color:#FFD21F">in meno all'anno</div>
+  <div class="abs stamp" id="s7-st" style="left:330px;top:950px;background:#E3262F;color:#fff;border:6px solid #fff">RISPARMIO ANNUO!</div>
   <div class="abs note" style="top:1100px">Stima su consumi medi di una famiglia di 3 persone, confronto della spesa di vendita con le bollette mostrate. Il risparmio dipende dai consumi.</div>
   <div id="s7-fl" class="abs" style="inset:0;background:#fff"></div>
   </div>
@@ -53,6 +54,7 @@
 tl.fromTo("#s7-f",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},0.05);
 tl.fromTo("#s7-t",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},0.30);
 tl.fromTo("#s7-n",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},2.80);
+tl.fromTo("#s7-st",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},3.40);
 (function(){const el=document.querySelector("#s7-v");const o={v:0};tl.to(o,{v:700,duration:1.0,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v);}},2.6);})();
 tl.fromTo("#s7-a",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},3.30);
 
