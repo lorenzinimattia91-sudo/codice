@@ -52,3 +52,4 @@ Questo file raccoglie come scrive Mattia quando scrive lui o dà un canovaccio, 
 - 19/12/2026 — **Il nome del negozio si svela alla fine**: dopo i "dove…" → "Aspetta… prima ti faccio vedere le
   offerte. Poi ti dico come si chiama e dove si trova." → offerte → urgenza → "Si chiama Risparmia Facile: via
   Garibaldi 86, di fronte a Franza." Logo e foto del negozio solo lì.
+- (19/12) Prezzi nel voiceover: MAX 2 decimali (0,154 → 0,15; 0,179 → 0,18), se no fa ridere. Sullo schermo si può scrivere il prezzo preciso. Per correggere una frase, rigenera SOLO quella frase con la stessa voce e incollala (non rifare tutta la voce).
