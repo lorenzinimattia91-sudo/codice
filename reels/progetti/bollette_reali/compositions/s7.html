@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#0B2A22; font-family:Inter,sans-serif; color:#fff; }
+    .abs { position:absolute; }
+    
+    .hd { left:0; top:250px; width:1080px; text-align:center; font:900 italic 74px Inter; letter-spacing:-.02em; }
+    .hd em { display:block; font:italic 700 54px 'Playfair Display Italic',serif; color:#FFD21F; margin-top:6px; }
+    .tag { left:370px; top:150px; width:340px; text-align:center; padding:10px; border-radius:40px; background:#E3262F; font:900 38px Inter; }
+    .doc { left:60px; width:960px; background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.55); }
+    .doc img { display:block; width:100%; }
+    .hl { position:absolute; left:-6px; border:7px solid #E3262F; border-radius:12px; box-shadow:0 0 0 9999px rgba(0,0,0,0); }
+    .big { left:0; width:1080px; text-align:center; font:900 italic 200px Inter; color:#FFD21F; letter-spacing:-.05em; line-height:1; text-shadow:0 10px 40px rgba(0,0,0,.6); }
+    .lab { left:0; width:1080px; text-align:center; font:900 56px Inter; }
+    .stamp { padding:6px 26px; border:10px solid #E3262F; border-radius:20px; color:#E3262F; background:rgba(255,255,255,.94); font:900 84px Inter; transform:rotate(-8deg); }
+    .card { width:300px; height:400px; border-radius:26px; background:#fff; color:#111; padding:26px; box-shadow:0 18px 40px rgba(0,0,0,.5); }
+    .card i { display:block; height:16px; margin:18px 0; border-radius:8px; background:#DDD; }
+    .card b { display:block; font:900 76px Inter; color:#E3262F; margin-top:40px; text-align:center; }
+    .bar { left:110px; width:860px; height:90px; border-radius:20px; background:rgba(255,255,255,.12); overflow:hidden; }
+    .bar i { display:block; height:100%; transform-origin:0 50%; }
+    .bar span { position:absolute; left:24px; top:0; font:900 44px/90px Inter; }
+    .chk { left:90px; width:900px; padding:24px 30px; border-radius:24px; background:rgba(255,255,255,.95); color:#111; font:800 46px Inter; display:flex; gap:22px; align-items:center; }
+    .chk span { flex:none; width:70px; height:70px; border-radius:50%; background:#1FA34A; color:#fff; font:900 44px/70px Inter; text-align:center; }
+    .shop { left:160px; top:330px; width:760px; height:560px; border-radius:30px; overflow:hidden; border:6px solid #fff; }
+    .shop img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+    .logo { left:160px; width:760px; padding:26px; border-radius:26px; background:#fff; } .logo img { width:100%; display:block; }
+    .col { top:300px; width:470px; text-align:center; font:900 60px Inter; }
+    .of { width:470px; height:300px; border-radius:28px; padding:24px 20px; text-align:center; color:#111; box-shadow:0 14px 34px rgba(0,0,0,.45); }
+    .of b { display:block; font:900 92px Inter; letter-spacing:-.04em; line-height:1.05; } .of small { display:block; font:800 30px Inter; opacity:.75; }
+    .of em { display:block; font:800 34px Inter; font-style:normal; margin-top:10px; }
+    .seal { position:absolute; right:-14px; top:-20px; padding:8px 16px; border-radius:16px; background:#E3262F; color:#fff; font:900 28px Inter; transform:rotate(8deg); }
+    .fix { position:absolute; left:-12px; top:-20px; padding:8px 16px; border-radius:16px; background:#111; color:#FFD21F; font:900 28px Inter; transform:rotate(-6deg); }
+    .note { left:60px; top:1420px; width:960px; text-align:center; font:600 30px Inter; color:rgba(255,255,255,.75); }
+    .cal { left:43px; top:420px; width:994px; display:flex; flex-wrap:wrap; gap:14px; }
+    .day { position:relative; width:130px; height:130px; border-radius:20px; background:#fff; color:#111; font:900 52px/130px Inter; text-align:center; overflow:hidden; }
+    .day small { position:absolute; left:0; top:8px; width:100%; font:800 22px Inter; line-height:1; color:#888; }
+    .day .x { position:absolute; inset:0; background:#E3262F; opacity:.9; color:#fff; font:900 70px/130px Inter; transform-origin:0 50%; }
+    .day.go { background:#1FA34A; color:#fff; } .day.go small { color:#DFF5E5; }
+    .pill { left:80px; width:920px; padding:22px; border-radius:30px; text-align:center; font:900 44px Inter; }
+    .fam { left:240px; top:380px; width:600px; text-align:center; font-size:200px; line-height:1; }
+
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
+  <div class="abs fam" id="s7-f">👨‍👩‍👦</div>
+  <div class="abs lab" id="s7-t" style="top:620px">Famiglia di 3 persone</div>
+  <div class="abs big" id="s7-n" style="top:740px;font-size:170px">≈ <span id="s7-v">0</span> €</div>
+  <div class="abs lab" id="s7-a" style="top:930px;color:#FFD21F">in meno all'anno</div>
+  <div class="abs note" style="top:1100px">Stima su consumi medi di una famiglia di 3 persone, confronto della spesa di vendita con le bollette mostrate. Il risparmio dipende dai consumi.</div>
+  <div id="s7-fl" class="abs" style="inset:0;background:#fff"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s7-fl",{opacity:.45},{opacity:0,duration:.25,ease:"power2.out"},0);
+tl.fromTo("#s7-f",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},0.05);
+tl.fromTo("#s7-t",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},0.30);
+tl.fromTo("#s7-n",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},2.40);
+(function(){const el=document.querySelector("#s7-v");const o={v:0};tl.to(o,{v:700,duration:1.0,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v);}},2.6);})();
+tl.fromTo("#s7-a",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},3.30);
+
+    window.__timelines["s7"] = tl;
+  </script>
+</template>
