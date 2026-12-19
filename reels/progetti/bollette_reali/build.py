@@ -187,12 +187,13 @@ S["s8"] = ("#2A0E12", f'''  <div class="abs hd" id="s8-h" style="top:230px">ULTI
   upin("#s8-h", 0.05) + upin("#s8-c", 0.2) + 'tl.fromTo(["#s8-d0","#s8-d1"],{scale:1},{scale:1.15,duration:.25,yoyo:true,repeat:3},0.7);\n'
   + "".join(f'tl.set("#s8-x{n}",{{scaleX:0}},0);tl.to("#s8-x{n}",{{scaleX:1,duration:.15}},{2.6 + (n - 2) * .08:.2f});' for n in range(2, len(days)))
   + "\n" + pop("#s8-p", 2.9) + pop("#s8-o", 4.6) + pop("#s8-g", 8.6) + pop("#s8-f", 10.9))
-S["s9"] = ("#0E2A1C", f'''  <div class="abs logo" id="s9-l" style="top:380px"><img src="assets/logo.png"></div>
-  <div class="abs pill" id="s9-a" style="top:720px;background:#fff;color:#111">📍 Via Garibaldi 86 · di fronte a Franza</div>
-  <div class="abs pill" id="s9-w" style="top:860px;background:{WA}">💬 WhatsApp 329 418 8563</div>
-  <div class="abs pill" id="s9-u" style="top:1000px;background:{RED}">⏳ Offerte entro martedì 22</div>
-  <div class="abs hd" id="s9-m" style="top:1170px;font-size:52px">Mandalo a chi ha appena ricevuto<em>una bolletta che non capisce</em></div>''',
-  pop("#s9-l", 0.05) + upin("#s9-a", 0.6) + pop("#s9-w", 1.2) + pop("#s9-u", 1.8) + upin("#s9-m", 3.1))
+S["s9"] = ("#0E2A1C", f'''  <div class="abs shop" id="s9-s" style="top:250px;height:470px"><img src="assets/negozio.jpg"></div>
+  <div class="abs logo" id="s9-l" style="top:650px;left:{W//2-260}px;width:520px;padding:16px"><img src="assets/logo.png"></div>
+  <div class="abs pill" id="s9-a" style="top:830px;background:#fff;color:#111">📍 Via Garibaldi 86 · di fronte a Franza</div>
+  <div class="abs pill" id="s9-w" style="top:960px;background:{WA}">💬 WhatsApp 329 418 8563</div>
+  <div class="abs pill" id="s9-u" style="top:1090px;background:{RED}">⏳ Offerte entro martedì 22</div>
+  <div class="abs hd" id="s9-m" style="top:1230px;font-size:50px">Mandalo a chi ha appena ricevuto<em>una bolletta che non capisce</em></div>''',
+  'tl.fromTo("#s9-s img",{scale:1.2},{scale:1,duration:7,ease:"none"},0);' + upin("#s9-s", 0.05) + pop("#s9-l", 0.3) + upin("#s9-a", 0.6) + pop("#s9-w", 1.2) + pop("#s9-u", 1.8) + upin("#s9-m", 3.1))
 
 # offerte: griglia 3 righe x 2 colonne (luce a sinistra, gas a destra)
 grid = {"l0": (0, 0), "l1": (0, 1), "l2": (0, 2), "g0": (1, 0), "g1": (1, 1), "g2": (1, 2)}

@@ -40,17 +40,19 @@
 
   </style>
   <div id="root" data-composition-id="s9" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
-  <div class="abs logo" id="s9-l" style="top:380px"><img src="assets/logo.png"></div>
-  <div class="abs pill" id="s9-a" style="top:720px;background:#fff;color:#111">📍 Via Garibaldi 86 · di fronte a Franza</div>
-  <div class="abs pill" id="s9-w" style="top:860px;background:#25D366">💬 WhatsApp 329 418 8563</div>
-  <div class="abs pill" id="s9-u" style="top:1000px;background:#E3262F">⏳ Offerte entro martedì 22</div>
-  <div class="abs hd" id="s9-m" style="top:1170px;font-size:52px">Mandalo a chi ha appena ricevuto<em>una bolletta che non capisce</em></div>
+  <div class="abs shop" id="s9-s" style="top:250px;height:470px"><img src="assets/negozio.jpg"></div>
+  <div class="abs logo" id="s9-l" style="top:650px;left:280px;width:520px;padding:16px"><img src="assets/logo.png"></div>
+  <div class="abs pill" id="s9-a" style="top:830px;background:#fff;color:#111">📍 Via Garibaldi 86 · di fronte a Franza</div>
+  <div class="abs pill" id="s9-w" style="top:960px;background:#25D366">💬 WhatsApp 329 418 8563</div>
+  <div class="abs pill" id="s9-u" style="top:1090px;background:#E3262F">⏳ Offerte entro martedì 22</div>
+  <div class="abs hd" id="s9-m" style="top:1230px;font-size:50px">Mandalo a chi ha appena ricevuto<em>una bolletta che non capisce</em></div>
   <div id="s9-fl" class="abs" style="inset:0;background:#fff"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s9-fl",{opacity:.45},{opacity:0,duration:.25,ease:"power2.out"},0);
-tl.fromTo("#s9-l",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},0.05);
+tl.fromTo("#s9-s img",{scale:1.2},{scale:1,duration:7,ease:"none"},0);tl.fromTo("#s9-s",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},0.05);
+tl.fromTo("#s9-l",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},0.30);
 tl.fromTo("#s9-a",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},0.60);
 tl.fromTo("#s9-w",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},1.20);
 tl.fromTo("#s9-u",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},1.80);
