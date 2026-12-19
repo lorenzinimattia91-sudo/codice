@@ -102,3 +102,17 @@ Progetti modello: `reels/progetti/storia_fibra/` e `reels/progetti/storia_codice
 - Durata: fino a 85 s se la storia regge.
 - Correzioni solo audio: **rimixa e rimonta l'audio sul video già renderizzato** (minuti) invece di rifare il render.
 - Numeri lunghi a schermo in cifre ("474€") anche se la voce li dice per esteso.
+
+## Regole apprese il 16-19/12/2026 (ADS festività + "Il prezzo della distrazione")
+- **Durata: massimo 75 s.** Se la voce completa sfora: prima stringere le pause, poi atempo fino a ~1.15 (mai oltre), poi tagliare testo.
+- **Struttura che tiene incollati** (richiesta di Mattia): Hook → Scoperta 1 → open loop → Scoperta 2 → open loop → Scoperta 3 → svolta → alternativa (le nostre offerte) → CTA con urgenza. Contatore 1/3 2/3 3/3 sempre a schermo.
+- **Annunci con elenco** ("3 comunicazioni"): Mattia preferisce aprire con l'elenco annunciato, rinforzato da scritta "3 COSE DA SAPERE…", striscia BREAKING NEWS in alto (mai sulla testa) e un'icona animata a destra per ogni punto (lucchetto che si chiude, bomba "€", telefono che vibra).
+- **Bollette reali**: usare i veri scontrini dell'energia ritagliati, riga chiave cerchiata in rosso; oscurare SEMPRE loghi/nomi operatori, PDR/POD, indirizzi, codici, numeri fattura, QR. Mai nel repo (gitignore).
+- **Risparmio medio**: si può dire "circa X € l'anno per una famiglia di 3 persone" solo con calcolo prudente (2.800 kWh + 800 Smc, confronto della sola spesa di vendita, esclusi casi estremi) e nota a schermo "Stima… Il risparmio dipende dai consumi". I consumi di partenza non si dicono.
+- **Offerte a voce**: con molte offerte leggere tutti i prezzi in fila veloce; quote fisse solo a schermo. Bollino "SCADE LUNEDÌ" / "PREZZO FISSO 🔒 NON CAMBIA".
+- **Cartello finale: sempre la foto del negozio (assets/negozio.jpg)** + logo + indirizzo + WhatsApp + scadenza.
+- **Voce**: per i faceless Mattia ha scelto Algieba con prompt "voce narrante dei Reel virali di Instagram: calda, piena di energia, ritmo veloce, sorriso nella voce". Mandare 4 campioni (Algieba, Puck, Laomedeia, Sadachbia) e far scegliere.
+- **Cappello di Babbo Natale / oggetti "indossati"**: in 2D sembrano finti (rifiutato). Proporre filtro AR di Instagram/TikTok in ripresa, oggetto vero, o servizi AI a pagamento.
+- **Facebook ADS**: contenuti chiave dentro il 4:5 centrale (y 285-1635) perché il feed ritaglia.
+- **Velocità**: Mattia vuole il video in ~15 min; lavorare in parallelo (ritagli e scene mentre la voce si genera), rendering sempre con run_in_background, mai con "&".
+- **Copioni scritti da ChatGPT**: sistemarli nella struttura sopra; spesso sono elenchi ("c'è chi… chi…") senza numeri: trasformarli in scoperte con un numero ciascuna.
