@@ -34,3 +34,14 @@ o dire "fatti controllare la bolletta".
 ## Urgenza (richiesta dell'utente 19/12/2026)
 Martedì 22 dicembre è l'ultimo giorno di negozio aperto, poi il titolare va in ferie: chi vuole attivare deve venire
 lunedì 21 o martedì 22. Le offerte 11 e 12 scadono lunedì 21/12.
+
+## Risparmio medio stimato, famiglia di 3 persone (richiesta utente 19/12/2026)
+Consumi usati (NON da dire nel video): 2.800 kWh/anno luce, 800 Smc/anno gas.
+Confronto solo della **spesa per la vendita** (rete, oneri e imposte sono uguali per tutti), bollette domestiche mostrate.
+- Luce, bollette 04-07-08-09 (esclusa la 05 da 15 kW): media 0,298 €/kWh + 12,69 €/mese → 986 €/anno.
+  Nostra migliore: 0,153 €/kWh + 12 €/mese → 572 €/anno. Differenza 414 €; prudenza −42 € (altre voci di vendita
+  non incluse nel prezzo offerta, ~0,015 €/kWh) → **~370 €/anno**.
+- Gas, bollette 01-03-06 (esclusa la 02 da 2,15 €/Smc, caso estremo): media 1,021 €/Smc + 8,87 €/mese → 923 €/anno.
+  Nostra migliore: 0,56 €/Smc + 12 €/mese → 592 €/anno → **~330 €/anno**.
+- Totale prudente: **circa 700 € l'anno**. Nel video: "circa 700 euro l'anno" + nota "Stima su consumi medi di una
+  famiglia di 3 persone, confronto con le bollette mostrate. Il risparmio dipende dai consumi."
