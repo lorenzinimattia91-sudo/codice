@@ -45,3 +45,10 @@ Questo file raccoglie come scrive Mattia quando scrive lui o dà un canovaccio, 
 - 11/12/2026 — Storia "Il codice" (telemarketing ai genitori, luce e gas) approvata così com'era: stesso schema
   (momento di vita → telefonata/pressione → falso inizio → discesa con numeri → colpo al cuore → "A Livorno c'è
   un posto dove…" → "Mandalo a…").
+- 19/12/2026 — **Apertura col prezzo = gancio debole.** Meglio la promessa + il teaser del caso peggiore:
+  "Ti faccio vedere tre bollette vere. La peggiore? 794 euro. E una di queste… forse ce l'hai anche tu."
+  Il caso peggiore va mostrato per ULTIMO (chiude l'open loop del gancio); open loop: "questa è la più leggera",
+  "ma la peggiore… è la prossima".
+- 19/12/2026 — **Il nome del negozio si svela alla fine**: dopo i "dove…" → "Aspetta… prima ti faccio vedere le
+  offerte. Poi ti dico come si chiama e dove si trova." → offerte → urgenza → "Si chiama Risparmia Facile: via
+  Garibaldi 86, di fronte a Franza." Logo e foto del negozio solo lì.
