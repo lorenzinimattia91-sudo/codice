@@ -17,7 +17,7 @@ Non nominare mai gli operatori. Niente cifre di risparmio garantite.
 | 08 | Luce (6 kW) | 2 mesi | 783 kWh | 0,309 €/kWh | 0,261 €/kWh | 18,11 €/mese | 373,87 € | variabile "a tempo indeterminato" dal 01/06/2021: mai rinnovata |
 | 09 | Luce (3 kW) | 2 mesi | 251 kWh | 0,353 €/kWh | 0,305 €/kWh | 10,10 €/mese | 146,35 € | prezzo vendita alto |
 
-## Offerte (da confermare con l'utente: sono le "nostre offerte di punta"?)
+## Offerte di punta del negozio (confermate dall'utente il 19/12/2026: usarle tutte)
 | # | Tipo | Prezzo | Quota fissa | Fatturazione | Disponibile fino al |
 |---|------|--------|-------------|--------------|---------------------|
 | 10 | Luce | 0,153 €/kWh | CCV 12 €/mese | bimestrale | 19/01/202? (troncato) |
@@ -30,3 +30,7 @@ Non nominare mai gli operatori. Niente cifre di risparmio garantite.
 Attenzione al confronto: il prezzo delle offerte è la sola materia prima, la "spesa per la vendita" in bolletta
 comprende anche altre voci. Non sottrarre i due numeri come se fossero lo stesso: confrontare "a parità di voce"
 o dire "fatti controllare la bolletta".
+
+## Urgenza (richiesta dell'utente 19/12/2026)
+Martedì 22 dicembre è l'ultimo giorno di negozio aperto, poi il titolare va in ferie: chi vuole attivare deve venire
+lunedì 21 o martedì 22. Le offerte 11 e 12 scadono lunedì 21/12.
