@@ -9,7 +9,9 @@
   | `generativelanguage.googleapis.com` | `x-goog-api-key` | voce Gemini TTS (obbligatorio) |
   | `queue.fal.run` | `Authorization` | avatar/clone a pagamento (opzionale, skill `ai-avatar`) |
   Nel codice si manda un valore finto (`x-goog-api-key: proxy`): il proxy lo sostituisce con la chiave vera.
-  Se manca: usa lo strumento `request_credential` per l'host. Mai chiedere la chiave in chat.
+  Se manca (sessione su un altro ambiente o repo): usa SUBITO `request_credential` con host
+  `generativelanguage.googleapis.com`, header `x-goog-api-key`, nessun prefisso. L'utente la inserisce una volta
+  nel modulo sicuro di quell'ambiente. Mai chiedere la chiave in chat, mai scriverla nel repo (è pubblico).
 - Setup script dell'ambiente (già salvato):
   ```
   pip install -q faster-whisper librosa fal-client requests

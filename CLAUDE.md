@@ -3,3 +3,15 @@
 Per qualsiasi Reel, video, copione o voce fuori campo: usa PRIMA la skill `reel-studio`
 (`.claude/skills/reel-studio/SKILL.md`): flusso, regole dell'utente, pipeline e setup.
 Parla in italiano, risposte brevi (l'utente è da telefono).
+
+## Voce Gemini da qualsiasi ambiente o repo
+La chiave API NON è nel repo (repo pubblico) e non va mai messa in file, chat o zip.
+- Ambiente consigliato: `codice` (la chiave è già salvata come network secret).
+- Se sei in un altro ambiente/repo e la chiamata a `generativelanguage.googleapis.com` fallisce
+  (401/403, "no rule allows host", chiave mancante): chiama SUBITO lo strumento `request_credential` con
+  host `generativelanguage.googleapis.com`, header `x-goog-api-key`, nessun prefisso, tipo bearer.
+  L'utente inserisce la chiave nel modulo sicuro una volta per quell'ambiente; poi riprova la chiamata.
+- Nel codice manda sempre `x-goog-api-key: proxy` (valore finto, il proxy lo sostituisce).
+- Sul PC: variabile d'ambiente `GEMINI_API_KEY`.
+- Gli script stanno in `.claude/skills/reel-studio/scripts/` (tts_gemini.py ecc.): se lavori in un altro repo,
+  copiali da `lorenzinimattia91-sudo/codice` (branch main).
