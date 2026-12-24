@@ -1,11 +1,10 @@
 {
-  "_nota": "Voce UFFICIALE approvata dall'utente (6/12/2026) per TUTTI i voice-over: faceless e avatar. Non cambiare questi valori senza chiedere.",
-  "engine": "chatterbox",
-  "t3": "v3",
+  "_nota": "Voce UFFICIALE approvata dall'utente (8/12/2026) per TUTTI i voice-over: Gemini TTS, voce Algieba. Non cambiare senza chiedere. La precedente (chatterbox) e' stata scartata.",
+  "engine": "gemini",
+  "gemini_voice": "Algieba",
+  "model": "gemini-3.8-flash-tts",
+  "speed": 1.13,
   "lang": "it",
-  "exaggeration": 0.55,
-  "cfg": 0.5,
-  "temperature": 0.8,
-  "post_clean": true,
-  "post_clean_atten": 20
+  "post_clean": false,
+  "_chiave": "La chiave NON sta qui: variabile d'ambiente GEMINI_API_KEY (PC) o segreto di rete dell'ambiente (cloud)."
 }

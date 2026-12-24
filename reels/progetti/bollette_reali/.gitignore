@@ -1,0 +1,7 @@
+voce/*.wav
+voce/*.raw
+voce/log_*.txt
+.transcode-cache/
+.hyperframes/
+assets/sfx.wav
+assets/b*.png

@@ -8,6 +8,15 @@ description: Montaggio di Reel / TikTok / Shorts verticali 9:16 per l'utente. Us
 Parla con l'utente in **italiano**. L'utente lavora da **telefono Android**: risposte brevi, niente gergo,
 consegna sempre il video finito con `SendUserFile` (status `normal`, display `render`).
 
+## SEQUENZA OBBLIGATORIA (Reel storytelling)
+Copione in chat → approvazione → campioni voce e voce → approvazione → descrizione scene/animazioni in chat → approvazione → montaggio e render. Dettagli in `storytelling-negozio/SKILL.md`.
+
+## SEQUENZA OBBLIGATORIA (video con la faccia)
+Trascrizione → copione di montaggio in chat → approvazione → audio tagliato/velocizzato → approvazione →
+descrizione scene in chat → approvazione → montaggio. Regole complete in `reels/presets/grezzi-parlati/STILE.md`
+(sezione "REGOLE DELL'UTENTE"): storia prima del prezzo, tagli sulle pause vere poi 1,2x, mai testi sul volto,
+correzione colore + nitidezza + upscale, pulizia voce. Script: `scripts/taglio_grezzo.py`, `scripts/mix_sfx.py`.
+
 ## Preset di stile dell'utente (LEGGILI SEMPRE PRIMA DI MONTARE)
 | Tipologia | Quando | File |
 |---|---|---|

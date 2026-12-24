@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#1A0F05; font-family:Inter,sans-serif; color:#fff; }
+    .abs { position:absolute; }
+    
+    .phone { left:310px; top:330px; width:460px; height:860px; border-radius:60px; border:16px solid #2A2D31; background:#0E1013; overflow:hidden; }
+    .feed { position:absolute; left:0; top:0; width:100%; }
+    .post { height:830px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; border-bottom:2px solid #222; }
+    .post.ad { background:linear-gradient(160deg,#1E3D8F,#0C1A3F); } .post.ad img { width:340px; background:#fff; padding:14px; border-radius:16px; }
+    .post.ad b { font:900 40px Inter; color:#FFD21F; } .post.x { background:#1A1A1A; } .post.x i { width:300px; height:300px; border-radius:30px; background:#2A2A2A; }
+    .eye { left:710px; top:360px; padding:14px 24px; border-radius:30px; background:#fff; color:#111; font:900 44px Inter; }
+    .shopimg { left:160px; top:360px; width:760px; height:900px; border-radius:30px; overflow:hidden; border:6px solid #fff; }
+    .shopimg img { width:100%; height:100%; object-fit:cover; object-position:50% 25%; }
+    .walker { left:-200px; top:1000px; }
+    .arch { left:140px; top:380px; width:800px; height:760px; }
+    .sheet { position:absolute; width:300px; height:380px; border-radius:16px; background:#F4F1EA; color:#222; padding:26px; box-shadow:0 16px 40px rgba(0,0,0,.5); }
+    .sheet b { display:block; font:900 26px Inter; } .sheet small { display:block; font:700 22px Inter; color:#888; margin-top:4px; }
+    .sheet i { display:block; height:12px; margin:14px 0; background:#D8D3C8; border-radius:6px; }
+    .sheet .err { background:#D8D3C8; height:16px; }
+    .lens { left:0; top:0; width:220px; height:220px; border-radius:50%; border:16px solid #EDEDED; background:rgba(255,255,255,.12); box-shadow:0 12px 40px rgba(0,0,0,.5); }
+    .ring { left:0; top:0; width:330px; height:90px; border:8px solid #E3262F; border-radius:50%; }
+    .errl { left:240px; top:1180px; width:600px; text-align:center; font:italic 700 80px 'Playfair Display Italic',serif; color:#E8453C; }
+    .card { left:210px; top:420px; width:660px; height:420px; border-radius:34px; padding:40px; }
+    .card.old { background:#3A3A3A; } .card.new { background:#fff; color:#111; }
+    .card small { display:block; font:800 32px Inter; opacity:.7; } .card b { display:block; font:900 80px Inter; margin-top:20px; }
+    .card em { display:block; font:italic 600 46px 'Playfair Display Italic',serif; color:#1FA34A; margin-top:16px; }
+    .lock { right:40px; bottom:30px; font-size:90px; }
+    .save { left:160px; top:930px; width:760px; text-align:center; font:900 150px Inter; color:#FFD21F; letter-spacing:-.03em; }
+    .save small { display:block; font:italic 600 54px 'Playfair Display Italic',serif; color:#fff; letter-spacing:0; }
+    .app { left:280px; top:330px; width:520px; height:900px; border-radius:60px; border:16px solid #2A2D31; background:#F2F3F5; color:#111; padding:60px 34px; }
+    .app h4 { font:900 44px Inter; } .app h5 { font:700 28px Inter; color:#777; margin-top:6px; }
+    .tg { display:flex; align-items:center; justify-content:space-between; margin-top:40px; padding:26px; border-radius:24px; background:#fff; font:800 32px Inter; }
+    .sw { position:relative; width:110px; height:62px; border-radius:31px; background:#E3262F; }
+    .sw i { position:absolute; top:6px; left:6px; transform:translateX(48px); width:50px; height:50px; border-radius:50%; background:#fff; }
+    .okp { margin-top:50px; padding:24px; border-radius:24px; background:#1FA34A; color:#fff; font:900 36px Inter; text-align:center; opacity:0; }
+    .pin { left:140px; top:1000px; width:800px; padding:28px; border-radius:30px; background:#fff; color:#111; text-align:center; }
+    .pin b { display:block; font:900 52px Inter; } .pin span { display:block; font:700 34px Inter; color:#555; margin-top:8px; }
+    .endlogo { left:120px; top:560px; width:840px; padding:36px; border-radius:30px; background:#fff; } .endlogo img { width:100%; display:block; }
+    .endwa { left:140px; top:900px; width:800px; text-align:center; padding:26px; border-radius:70px; background:#25D366; font:900 54px Inter; }
+    .endt { left:0; top:1080px; width:1080px; text-align:center; font:italic 600 54px 'Playfair Display Italic',serif; color:#FFD21F; }
+
+  </style>
+  <div id="root" data-composition-id="f6" data-width="1080" data-height="1920" data-layout-allow-overlap>
+  <div class="abs shopimg" id="f6-s" style="height:640px"><img src="assets/negozio.jpg"></div>
+  <div class="abs pin" id="f6-p"><b>📍 Via Garibaldi 86</b><span>di fronte a Franza · accanto a Credipass</span></div>
+  <div id="f6-fl" class="abs" style="inset:0;background:#FFB13B"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#f6-fl",{opacity:.55},{opacity:0,duration:.3,ease:"power2.out"},0);
+tl.fromTo("#f6-s img",{scale:1.2},{scale:1,duration:3.6,ease:"none"},0);tl.fromTo("#f6-s",{opacity:0},{opacity:1,duration:.3},0);
+tl.fromTo("#f6-p",{y:80,opacity:0},{y:0,opacity:1,duration:.4,ease:"back.out(1.6)"},0.3);
+    window.__timelines["f6"] = tl;
+  </script>
+</template>

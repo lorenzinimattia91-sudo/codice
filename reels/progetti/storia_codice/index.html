@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: 'Playfair Display Italic'; src: url('assets/fonts/PlayfairDisplay-Italic.ttf'); font-style: italic; font-weight: 400 900; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#000; }
+      #root { width:100%; height:100%; position:relative; }
+      .wm { position:absolute; left:50%; top:180px; width:280px; margin-left:-140px; padding:9px 14px; background:#fff;
+             border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,.25); z-index:10; opacity:0; }
+      .wm img { display:block; width:100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="79.49" data-width="1080" data-height="1920">
+      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01.html" data-start="0.00" data-duration="4.93" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02.html" data-start="4.93" data-duration="3.72" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s03" data-composition-id="s03" data-composition-src="compositions/s03.html" data-start="8.65" data-duration="7.64" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s04" data-composition-id="s04" data-composition-src="compositions/s04.html" data-start="16.29" data-duration="8.78" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s05" data-composition-id="s05" data-composition-src="compositions/s05.html" data-start="25.07" data-duration="1.22" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s06" data-composition-id="s06" data-composition-src="compositions/s06.html" data-start="26.29" data-duration="8.68" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s07" data-composition-id="s07" data-composition-src="compositions/s07.html" data-start="34.97" data-duration="5.24" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s08" data-composition-id="s08" data-composition-src="compositions/s08.html" data-start="40.21" data-duration="9.74" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s09" data-composition-id="s09" data-composition-src="compositions/s09.html" data-start="49.95" data-duration="6.26" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s10" data-composition-id="s10" data-composition-src="compositions/s10.html" data-start="56.21" data-duration="13.98" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s11" data-composition-id="s11" data-composition-src="compositions/s11.html" data-start="70.19" data-duration="9.30" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="wm0" class="clip wm" data-start="4.93" data-duration="20.14" data-track-index="5"><img src="assets/logo.png" alt="Risparmia Facile"></div>
+      <div id="wm1" class="clip wm" data-start="26.29" data-duration="29.92" data-track-index="5"><img src="assets/logo.png" alt="Risparmia Facile"></div>
+      <audio id="voce" src="assets/voce.wav" data-start="0" data-duration="79.49" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="79.49" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#wm0",{opacity:0,y:-20},{opacity:.92,y:0,duration:.5,ease:"power2.out"},5.23);
+tl.to("#wm0",{opacity:0,duration:.2},24.87);
+tl.fromTo("#wm1",{opacity:0,y:-20},{opacity:.92,y:0,duration:.5,ease:"power2.out"},26.59);
+tl.to("#wm1",{opacity:0,duration:.2},56.01);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

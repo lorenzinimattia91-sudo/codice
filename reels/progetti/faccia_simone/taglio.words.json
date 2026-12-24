@@ -1,0 +1,1442 @@
+[
+{
+"w": "L",
+"s": 0.15,
+"e": 0.55,
+"blk": "apertura"
+},
+{
+"w": "'argomento",
+"s": 0.55,
+"e": 0.85,
+"blk": "apertura"
+},
+{
+"w": "bollette",
+"s": 0.85,
+"e": 1.267,
+"blk": "apertura"
+},
+{
+"w": "non",
+"s": 1.267,
+"e": 1.667,
+"blk": "apertura"
+},
+{
+"w": "è",
+"s": 1.667,
+"e": 1.833,
+"blk": "apertura"
+},
+{
+"w": "certo",
+"s": 1.833,
+"e": 2.083,
+"blk": "apertura"
+},
+{
+"w": "dei",
+"s": 2.083,
+"e": 2.35,
+"blk": "apertura"
+},
+{
+"w": "più",
+"s": 2.35,
+"e": 2.467,
+"blk": "apertura"
+},
+{
+"w": "simpatici",
+"s": 2.467,
+"e": 3.067,
+"blk": "apertura"
+},
+{
+"w": "ed",
+"s": 3.067,
+"e": 3.267,
+"blk": "apertura"
+},
+{
+"w": "è",
+"s": 3.267,
+"e": 3.367,
+"blk": "apertura"
+},
+{
+"w": "proprio",
+"s": 3.367,
+"e": 3.467,
+"blk": "apertura"
+},
+{
+"w": "per",
+"s": 3.467,
+"e": 3.617,
+"blk": "apertura"
+},
+{
+"w": "questo",
+"s": 3.617,
+"e": 3.85,
+"blk": "apertura"
+},
+{
+"w": "che",
+"s": 3.85,
+"e": 4.0,
+"blk": "apertura"
+},
+{
+"w": "molte",
+"s": 4.0,
+"e": 4.25,
+"blk": "apertura"
+},
+{
+"w": "hanno",
+"s": 4.25,
+"e": 4.35,
+"blk": "apertura"
+},
+{
+"w": "difidenza,",
+"s": 4.35,
+"e": 4.917,
+"blk": "apertura"
+},
+{
+"w": "ma",
+"s": 5.1,
+"e": 5.3,
+"blk": "apertura"
+},
+{
+"w": "proprio",
+"s": 5.3,
+"e": 5.5,
+"blk": "apertura"
+},
+{
+"w": "per",
+"s": 5.5,
+"e": 5.7,
+"blk": "apertura"
+},
+{
+"w": "questo",
+"s": 5.7,
+"e": 5.95,
+"blk": "apertura"
+},
+{
+"w": "voglio",
+"s": 5.95,
+"e": 6.233,
+"blk": "apertura"
+},
+{
+"w": "raccontarvi",
+"s": 6.233,
+"e": 6.817,
+"blk": "apertura"
+},
+{
+"w": "la",
+"s": 6.817,
+"e": 7.033,
+"blk": "apertura"
+},
+{
+"w": "storia",
+"s": 7.033,
+"e": 7.383,
+"blk": "apertura"
+},
+{
+"w": "di",
+"s": 7.383,
+"e": 7.6,
+"blk": "apertura"
+},
+{
+"w": "Simone.",
+"s": 7.6,
+"e": 7.867,
+"blk": "apertura"
+},
+{
+"w": "Simone,",
+"s": 8.3,
+"e": 8.667,
+"blk": "ingresso"
+},
+{
+"w": "dopo",
+"s": 8.833,
+"e": 8.983,
+"blk": "ingresso"
+},
+{
+"w": "aver",
+"s": 8.983,
+"e": 9.2,
+"blk": "ingresso"
+},
+{
+"w": "visto",
+"s": 9.2,
+"e": 9.517,
+"blk": "ingresso"
+},
+{
+"w": "più",
+"s": 9.517,
+"e": 9.817,
+"blk": "ingresso"
+},
+{
+"w": "e",
+"s": 9.817,
+"e": 9.883,
+"blk": "ingresso"
+},
+{
+"w": "più",
+"s": 9.883,
+"e": 9.95,
+"blk": "ingresso"
+},
+{
+"w": "volte",
+"s": 9.95,
+"e": 10.167,
+"blk": "ingresso"
+},
+{
+"w": "la",
+"s": 10.167,
+"e": 10.3,
+"blk": "ingresso"
+},
+{
+"w": "nostra",
+"s": 10.3,
+"e": 10.467,
+"blk": "ingresso"
+},
+{
+"w": "pubblicità,",
+"s": 10.467,
+"e": 10.933,
+"blk": "ingresso"
+},
+{
+"w": "si",
+"s": 11.15,
+"e": 11.217,
+"blk": "ingresso"
+},
+{
+"w": "è",
+"s": 11.217,
+"e": 11.283,
+"blk": "ingresso"
+},
+{
+"w": "fatto",
+"s": 11.283,
+"e": 11.45,
+"blk": "ingresso"
+},
+{
+"w": "correaggio",
+"s": 11.45,
+"e": 11.817,
+"blk": "ingresso"
+},
+{
+"w": "e",
+"s": 11.817,
+"e": 11.933,
+"blk": "ingresso"
+},
+{
+"w": "venuto",
+"s": 11.933,
+"e": 12.133,
+"blk": "ingresso"
+},
+{
+"w": "nel",
+"s": 12.133,
+"e": 12.283,
+"blk": "ingresso"
+},
+{
+"w": "negozio.",
+"s": 12.283,
+"e": 12.733,
+"blk": "ingresso"
+},
+{
+"w": "Mi",
+"s": 13.125,
+"e": 13.258,
+"blk": "controllo"
+},
+{
+"w": "è",
+"s": 13.258,
+"e": 13.308,
+"blk": "controllo"
+},
+{
+"w": "andato",
+"s": 13.308,
+"e": 13.508,
+"blk": "controllo"
+},
+{
+"w": "alle",
+"s": 13.508,
+"e": 13.625,
+"blk": "controllo"
+},
+{
+"w": "sue",
+"s": 13.625,
+"e": 13.742,
+"blk": "controllo"
+},
+{
+"w": "bollette",
+"s": 13.742,
+"e": 14.058,
+"blk": "controllo"
+},
+{
+"w": "e",
+"s": 14.058,
+"e": 14.325,
+"blk": "controllo"
+},
+{
+"w": "le",
+"s": 14.325,
+"e": 14.408,
+"blk": "controllo"
+},
+{
+"w": "abbiamo",
+"s": 14.408,
+"e": 14.742,
+"blk": "controllo"
+},
+{
+"w": "esaminate",
+"s": 14.742,
+"e": 15.325,
+"blk": "controllo"
+},
+{
+"w": "e",
+"s": 15.325,
+"e": 15.675,
+"blk": "controllo"
+},
+{
+"w": "effettivamente",
+"s": 15.675,
+"e": 16.275,
+"blk": "controllo"
+},
+{
+"w": "paravano",
+"s": 16.275,
+"e": 16.875,
+"blk": "controllo"
+},
+{
+"w": "in",
+"s": 16.875,
+"e": 16.992,
+"blk": "controllo"
+},
+{
+"w": "sacco,",
+"s": 16.992,
+"e": 17.408,
+"blk": "controllo"
+},
+{
+"w": "ma",
+"s": 17.742,
+"e": 17.825,
+"blk": "controllo"
+},
+{
+"w": "di",
+"s": 17.825,
+"e": 17.942,
+"blk": "controllo"
+},
+{
+"w": "là",
+"s": 17.942,
+"e": 18.042,
+"blk": "controllo"
+},
+{
+"w": "di",
+"s": 18.042,
+"e": 18.125,
+"blk": "controllo"
+},
+{
+"w": "quello",
+"s": 18.125,
+"e": 18.375,
+"blk": "controllo"
+},
+{
+"w": "gli",
+"s": 18.375,
+"e": 18.658,
+"blk": "controllo"
+},
+{
+"w": "ho",
+"s": 18.658,
+"e": 18.725,
+"blk": "controllo"
+},
+{
+"w": "fatto",
+"s": 18.725,
+"e": 18.925,
+"blk": "controllo"
+},
+{
+"w": "un",
+"s": 18.925,
+"e": 19.058,
+"blk": "controllo"
+},
+{
+"w": "controllo",
+"s": 19.058,
+"e": 19.392,
+"blk": "controllo"
+},
+{
+"w": "ratuito",
+"s": 19.392,
+"e": 19.725,
+"blk": "controllo"
+},
+{
+"w": "anche",
+"s": 19.725,
+"e": 19.975,
+"blk": "controllo"
+},
+{
+"w": "delle",
+"s": 19.975,
+"e": 20.208,
+"blk": "controllo"
+},
+{
+"w": "bollette",
+"s": 20.208,
+"e": 20.558,
+"blk": "controllo"
+},
+{
+"w": "passate",
+"s": 20.558,
+"e": 21.192,
+"blk": "controllo"
+},
+{
+"w": "e",
+"s": 21.192,
+"e": 21.592,
+"blk": "controllo"
+},
+{
+"w": "abbiamo",
+"s": 21.592,
+"e": 21.825,
+"blk": "controllo"
+},
+{
+"w": "scoperto",
+"s": 21.825,
+"e": 22.325,
+"blk": "controllo"
+},
+{
+"w": "un",
+"s": 22.325,
+"e": 22.542,
+"blk": "controllo"
+},
+{
+"w": "piccolo",
+"s": 22.542,
+"e": 23.008,
+"blk": "controllo"
+},
+{
+"w": "errore.",
+"s": 23.008,
+"e": 23.875,
+"blk": "controllo"
+},
+{
+"w": "Quindi",
+"s": 24.333,
+"e": 24.55,
+"blk": "rimborso"
+},
+{
+"w": "abbiamo",
+"s": 24.55,
+"e": 25.133,
+"blk": "rimborso"
+},
+{
+"w": "contattato",
+"s": 25.133,
+"e": 26.067,
+"blk": "rimborso"
+},
+{
+"w": "la",
+"s": 26.067,
+"e": 26.183,
+"blk": "rimborso"
+},
+{
+"w": "vecchia",
+"s": 26.183,
+"e": 26.383,
+"blk": "rimborso"
+},
+{
+"w": "compagnia,",
+"s": 26.383,
+"e": 26.983,
+"blk": "rimborso"
+},
+{
+"w": "risolto",
+"s": 27.442,
+"e": 27.942,
+"blk": "rimborso"
+},
+{
+"w": "questo",
+"s": 27.942,
+"e": 28.192,
+"blk": "rimborso"
+},
+{
+"w": "problema,",
+"s": 28.192,
+"e": 28.642,
+"blk": "rimborso"
+},
+{
+"w": "ottenuto",
+"s": 28.992,
+"e": 29.525,
+"blk": "rimborso"
+},
+{
+"w": "un",
+"s": 29.525,
+"e": 29.692,
+"blk": "rimborso"
+},
+{
+"w": "credito,",
+"s": 29.692,
+"e": 30.158,
+"blk": "rimborso"
+},
+{
+"w": "quindi",
+"s": 30.558,
+"e": 30.658,
+"blk": "rimborso"
+},
+{
+"w": "il",
+"s": 30.658,
+"e": 30.858,
+"blk": "rimborso"
+},
+{
+"w": "rimborso",
+"s": 30.858,
+"e": 31.375,
+"blk": "rimborso"
+},
+{
+"w": "di",
+"s": 31.375,
+"e": 31.525,
+"blk": "rimborso"
+},
+{
+"w": "quell",
+"s": 31.525,
+"e": 31.742,
+"blk": "rimborso"
+},
+{
+"w": "'errore,",
+"s": 31.742,
+"e": 32.108,
+"blk": "rimborso"
+},
+{
+"w": "abbiamo",
+"s": 32.325,
+"e": 32.658,
+"blk": "rimborso"
+},
+{
+"w": "cambiato",
+"s": 32.658,
+"e": 33.225,
+"blk": "rimborso"
+},
+{
+"w": "compagnia",
+"s": 33.225,
+"e": 33.808,
+"blk": "rimborso"
+},
+{
+"w": "con",
+"s": 33.808,
+"e": 34.225,
+"blk": "rimborso"
+},
+{
+"w": "un",
+"s": 34.225,
+"e": 34.358,
+"blk": "rimborso"
+},
+{
+"w": "prezzo",
+"s": 34.358,
+"e": 34.625,
+"blk": "rimborso"
+},
+{
+"w": "fisso",
+"s": 34.625,
+"e": 35.192,
+"blk": "rimborso"
+},
+{
+"w": "e",
+"s": 35.192,
+"e": 35.358,
+"blk": "rimborso"
+},
+{
+"w": "più",
+"s": 35.358,
+"e": 35.508,
+"blk": "rimborso"
+},
+{
+"w": "conveniente.",
+"s": 35.508,
+"e": 36.175,
+"blk": "rimborso"
+},
+{
+"w": "Ha",
+"s": 36.358,
+"e": 36.658,
+"blk": "rimborso"
+},
+{
+"w": "risparmiato",
+"s": 36.658,
+"e": 37.025,
+"blk": "rimborso"
+},
+{
+"w": "un",
+"s": 37.025,
+"e": 37.125,
+"blk": "rimborso"
+},
+{
+"w": "sacco",
+"s": 37.125,
+"e": 37.492,
+"blk": "rimborso"
+},
+{
+"w": "e",
+"s": 37.492,
+"e": 37.642,
+"blk": "rimborso"
+},
+{
+"w": "è",
+"s": 37.642,
+"e": 37.658,
+"blk": "rimborso"
+},
+{
+"w": "uscito",
+"s": 37.658,
+"e": 37.858,
+"blk": "rimborso"
+},
+{
+"w": "da",
+"s": 37.858,
+"e": 37.975,
+"blk": "rimborso"
+},
+{
+"w": "qua",
+"s": 37.975,
+"e": 38.192,
+"blk": "rimborso"
+},
+{
+"w": "davvero",
+"s": 38.192,
+"e": 38.858,
+"blk": "rimborso"
+},
+{
+"w": "contento,",
+"s": 38.858,
+"e": 39.558,
+"blk": "rimborso"
+},
+{
+"w": "giusto",
+"s": 39.575,
+"e": 39.725,
+"blk": "rimborso"
+},
+{
+"w": "per",
+"s": 39.725,
+"e": 39.842,
+"blk": "rimborso"
+},
+{
+"w": "dare",
+"s": 39.842,
+"e": 39.958,
+"blk": "rimborso"
+},
+{
+"w": "più",
+"s": 39.958,
+"e": 40.092,
+"blk": "rimborso"
+},
+{
+"w": "numero",
+"s": 40.092,
+"e": 40.375,
+"blk": "rimborso"
+},
+{
+"w": "496",
+"s": 40.375,
+"e": 42.058,
+"blk": "rimborso"
+},
+{
+"w": "euro",
+"s": 42.058,
+"e": 42.392,
+"blk": "rimborso"
+},
+{
+"w": "in",
+"s": 42.392,
+"e": 42.642,
+"blk": "rimborso"
+},
+{
+"w": "meno",
+"s": 42.642,
+"e": 42.858,
+"blk": "rimborso"
+},
+{
+"w": "all",
+"s": 42.858,
+"e": 43.275,
+"blk": "rimborso"
+},
+{
+"w": "'anno.",
+"s": 43.275,
+"e": 43.592,
+"blk": "rimborso"
+},
+{
+"w": "Già",
+"s": 44.083,
+"e": 44.267,
+"blk": "sim"
+},
+{
+"w": "che",
+"s": 44.267,
+"e": 44.383,
+"blk": "sim"
+},
+{
+"w": "c",
+"s": 44.383,
+"e": 44.533,
+"blk": "sim"
+},
+{
+"w": "'eravamo",
+"s": 44.533,
+"e": 44.85,
+"blk": "sim"
+},
+{
+"w": "abbiamo",
+"s": 45.042,
+"e": 45.242,
+"blk": "sim"
+},
+{
+"w": "aperto",
+"s": 45.242,
+"e": 45.525,
+"blk": "sim"
+},
+{
+"w": "la",
+"s": 45.525,
+"e": 45.642,
+"blk": "sim"
+},
+{
+"w": "sua",
+"s": 45.642,
+"e": 45.725,
+"blk": "sim"
+},
+{
+"w": "applicazione,",
+"s": 45.725,
+"e": 46.308,
+"blk": "sim"
+},
+{
+"w": "abbiamo",
+"s": 46.542,
+"e": 46.758,
+"blk": "sim"
+},
+{
+"w": "guardato",
+"s": 46.758,
+"e": 47.075,
+"blk": "sim"
+},
+{
+"w": "anche",
+"s": 47.075,
+"e": 47.208,
+"blk": "sim"
+},
+{
+"w": "un",
+"s": 47.208,
+"e": 47.325,
+"blk": "sim"
+},
+{
+"w": "po'",
+"s": 47.325,
+"e": 47.408,
+"blk": "sim"
+},
+{
+"w": "la",
+"s": 47.425,
+"e": 47.492,
+"blk": "sim"
+},
+{
+"w": "sua",
+"s": 47.492,
+"e": 47.608,
+"blk": "sim"
+},
+{
+"w": "situazione",
+"s": 47.608,
+"e": 48.325,
+"blk": "sim"
+},
+{
+"w": "e",
+"s": 48.325,
+"e": 48.808,
+"blk": "sim"
+},
+{
+"w": "sulla",
+"s": 48.808,
+"e": 49.058,
+"blk": "sim"
+},
+{
+"w": "sua",
+"s": 49.058,
+"e": 49.208,
+"blk": "sim"
+},
+{
+"w": "sim",
+"s": 49.208,
+"e": 49.492,
+"blk": "sim"
+},
+{
+"w": "aveva",
+"s": 49.492,
+"e": 50.008,
+"blk": "sim"
+},
+{
+"w": "due",
+"s": 50.008,
+"e": 50.292,
+"blk": "sim"
+},
+{
+"w": "offrette",
+"s": 50.292,
+"e": 50.725,
+"blk": "sim"
+},
+{
+"w": "indesiderate,",
+"s": 50.725,
+"e": 51.425,
+"blk": "sim"
+},
+{
+"w": "Infatti",
+"s": 51.817,
+"e": 52.1,
+"blk": "sim"
+},
+{
+"w": "si",
+"s": 52.1,
+"e": 52.25,
+"blk": "sim"
+},
+{
+"w": "lamentava,",
+"s": 52.25,
+"e": 52.733,
+"blk": "sim"
+},
+{
+"w": "mi",
+"s": 52.833,
+"e": 52.9,
+"blk": "sim"
+},
+{
+"w": "hanno",
+"s": 52.9,
+"e": 52.983,
+"blk": "sim"
+},
+{
+"w": "aumentato",
+"s": 52.983,
+"e": 53.333,
+"blk": "sim"
+},
+{
+"w": "il",
+"s": 53.333,
+"e": 53.45,
+"blk": "sim"
+},
+{
+"w": "prezzo,",
+"s": 53.45,
+"e": 53.767,
+"blk": "sim"
+},
+{
+"w": "non",
+"s": 53.867,
+"e": 53.95,
+"blk": "sim"
+},
+{
+"w": "gli",
+"s": 53.95,
+"e": 54.083,
+"blk": "sim"
+},
+{
+"w": "aveva",
+"s": 54.083,
+"e": 54.333,
+"blk": "sim"
+},
+{
+"w": "aumentato",
+"s": 54.333,
+"e": 54.683,
+"blk": "sim"
+},
+{
+"w": "il",
+"s": 54.683,
+"e": 54.8,
+"blk": "sim"
+},
+{
+"w": "prezzo,",
+"s": 54.8,
+"e": 55.1,
+"blk": "sim"
+},
+{
+"w": "gli",
+"s": 55.167,
+"e": 55.217,
+"blk": "sim"
+},
+{
+"w": "avevano",
+"s": 55.217,
+"e": 55.433,
+"blk": "sim"
+},
+{
+"w": "attivato",
+"s": 55.433,
+"e": 55.783,
+"blk": "sim"
+},
+{
+"w": "tutte",
+"s": 55.783,
+"e": 55.983,
+"blk": "sim"
+},
+{
+"w": "le",
+"s": 55.983,
+"e": 56.117,
+"blk": "sim"
+},
+{
+"w": "offrette",
+"s": 56.117,
+"e": 56.383,
+"blk": "sim"
+},
+{
+"w": "indesiderate,",
+"s": 56.383,
+"e": 56.983,
+"blk": "sim"
+},
+{
+"w": "quindi",
+"s": 57.217,
+"e": 57.8,
+"blk": "sim"
+},
+{
+"w": "le",
+"s": 57.8,
+"e": 58.0,
+"blk": "sim"
+},
+{
+"w": "abbiamo",
+"s": 58.0,
+"e": 58.2,
+"blk": "sim"
+},
+{
+"w": "disattivate",
+"s": 58.2,
+"e": 58.783,
+"blk": "sim"
+},
+{
+"w": "ripristinando",
+"s": 58.783,
+"e": 59.4,
+"blk": "sim"
+},
+{
+"w": "il",
+"s": 59.4,
+"e": 59.617,
+"blk": "sim"
+},
+{
+"w": "vecchio",
+"s": 59.617,
+"e": 59.85,
+"blk": "sim"
+},
+{
+"w": "prezzo",
+"s": 59.85,
+"e": 60.2,
+"blk": "sim"
+},
+{
+"w": "della",
+"s": 60.2,
+"e": 60.4,
+"blk": "sim"
+},
+{
+"w": "sua",
+"s": 60.4,
+"e": 60.6,
+"blk": "sim"
+},
+{
+"w": "sim,",
+"s": 60.6,
+"e": 60.85,
+"blk": "sim"
+},
+{
+"w": "è",
+"s": 61.35,
+"e": 61.517,
+"blk": "sim"
+},
+{
+"w": "uscito",
+"s": 61.517,
+"e": 61.75,
+"blk": "sim"
+},
+{
+"w": "di",
+"s": 61.75,
+"e": 61.883,
+"blk": "sim"
+},
+{
+"w": "qua",
+"s": 61.883,
+"e": 62.067,
+"blk": "sim"
+},
+{
+"w": "su",
+"s": 62.067,
+"e": 62.5,
+"blk": "sim"
+},
+{
+"w": "prezzo",
+"s": 62.5,
+"e": 62.817,
+"blk": "sim"
+},
+{
+"w": "soddisfatto.",
+"s": 62.817,
+"e": 63.333,
+"blk": "sim"
+},
+{
+"w": "Quindi",
+"s": 63.867,
+"e": 64.15,
+"blk": "chiusura"
+},
+{
+"w": "se",
+"s": 64.15,
+"e": 64.583,
+"blk": "chiusura"
+},
+{
+"w": "anche",
+"s": 64.583,
+"e": 64.717,
+"blk": "chiusura"
+},
+{
+"w": "tu",
+"s": 64.717,
+"e": 64.95,
+"blk": "chiusura"
+},
+{
+"w": "vuoi",
+"s": 64.95,
+"e": 65.467,
+"blk": "chiusura"
+},
+{
+"w": "farti",
+"s": 65.467,
+"e": 65.7,
+"blk": "chiusura"
+},
+{
+"w": "coraggio",
+"s": 65.7,
+"e": 66.117,
+"blk": "chiusura"
+},
+{
+"w": "e",
+"s": 66.117,
+"e": 66.45,
+"blk": "chiusura"
+},
+{
+"w": "venire",
+"s": 66.45,
+"e": 66.717,
+"blk": "chiusura"
+},
+{
+"w": "a",
+"s": 66.717,
+"e": 66.833,
+"blk": "chiusura"
+},
+{
+"w": "fare",
+"s": 66.833,
+"e": 66.917,
+"blk": "chiusura"
+},
+{
+"w": "un",
+"s": 66.917,
+"e": 67.033,
+"blk": "chiusura"
+},
+{
+"w": "controllo",
+"s": 67.033,
+"e": 67.4,
+"blk": "chiusura"
+},
+{
+"w": "ratuito",
+"s": 67.4,
+"e": 67.733,
+"blk": "chiusura"
+},
+{
+"w": "senza",
+"s": 67.733,
+"e": 67.983,
+"blk": "chiusura"
+},
+{
+"w": "impegno,",
+"s": 67.983,
+"e": 68.583,
+"blk": "chiusura"
+},
+{
+"w": "di",
+"s": 68.867,
+"e": 68.95,
+"blk": "chiusura"
+},
+{
+"w": "fronte",
+"s": 68.95,
+"e": 69.267,
+"blk": "chiusura"
+},
+{
+"w": "a",
+"s": 69.267,
+"e": 69.35,
+"blk": "chiusura"
+},
+{
+"w": "Franza",
+"s": 69.35,
+"e": 69.85,
+"blk": "chiusura"
+},
+{
+"w": "accanto",
+"s": 69.85,
+"e": 70.233,
+"blk": "chiusura"
+},
+{
+"w": "a",
+"s": 70.233,
+"e": 70.367,
+"blk": "chiusura"
+},
+{
+"w": "crè",
+"s": 70.367,
+"e": 70.533,
+"blk": "chiusura"
+},
+{
+"w": "di",
+"s": 70.533,
+"e": 70.633,
+"blk": "chiusura"
+},
+{
+"w": "passa",
+"s": 70.633,
+"e": 70.883,
+"blk": "chiusura"
+},
+{
+"w": "via",
+"s": 70.883,
+"e": 71.233,
+"blk": "chiusura"
+},
+{
+"w": "Garibaldi",
+"s": 71.233,
+"e": 71.783,
+"blk": "chiusura"
+},
+{
+"w": "numero",
+"s": 71.783,
+"e": 71.867,
+"blk": "chiusura"
+},
+{
+"w": "86,",
+"s": 71.867,
+"e": 72.333,
+"blk": "chiusura"
+},
+{
+"w": "risparmiato",
+"s": 72.633,
+"e": 73.133,
+"blk": "chiusura"
+},
+{
+"w": "facile,",
+"s": 73.133,
+"e": 73.417,
+"blk": "chiusura"
+},
+{
+"w": "il",
+"s": 73.683,
+"e": 73.767,
+"blk": "chiusura"
+},
+{
+"w": "tuo",
+"s": 73.767,
+"e": 73.867,
+"blk": "chiusura"
+},
+{
+"w": "punto",
+"s": 73.867,
+"e": 74.05,
+"blk": "chiusura"
+},
+{
+"w": "di",
+"s": 74.05,
+"e": 74.183,
+"blk": "chiusura"
+},
+{
+"w": "riferimento",
+"s": 74.183,
+"e": 74.667,
+"blk": "chiusura"
+},
+{
+"w": "per",
+"s": 74.667,
+"e": 74.967,
+"blk": "chiusura"
+},
+{
+"w": "luce,",
+"s": 74.967,
+"e": 75.267,
+"blk": "chiusura"
+},
+{
+"w": "gas",
+"s": 75.467,
+"e": 75.633,
+"blk": "chiusura"
+},
+{
+"w": "e",
+"s": 75.633,
+"e": 75.867,
+"blk": "chiusura"
+},
+{
+"w": "telefonia",
+"s": 75.867,
+"e": 76.55,
+"blk": "chiusura"
+},
+{
+"w": "all",
+"s": 76.55,
+"e": 76.917,
+"blk": "chiusura"
+},
+{
+"w": "'Ivogno.",
+"s": 76.917,
+"e": 77.467,
+"blk": "chiusura"
+}
+]

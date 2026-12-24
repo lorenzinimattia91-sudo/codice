@@ -32,14 +32,13 @@ SCENE = [
     dict(id="s03", bg="teal", gfx="calls", pages=[
         [("Hai pensato di cambiare.", "s", None), ("Qualche *preventivo* online…", "i", ORANGE)],
         [("Poi ti chiamano", "s", None), ("i *call center.*", "s", RED)],
-        [("Ognuno dice", "s", None), ("una cosa diversa.", "i", None)],
         [("Tutti hanno", "s", None), ("*l'offerta migliore.*", "i", ORANGE)]]),
     dict(id="s04", bg="black", gfx="chat", pages=[
         [("Poi quel tuo amico…", "i", None), ("*truffato*", "b", RED), ("da un contratto telefonico.", "s", None)]]),
     dict(id="s05", bg="night", gfx="neon", pages=[
         [("Entri nel negozio", "s", None), ("sotto casa.", "i", None)],
         [("Insegna luminosa,", "s", None), ("*marchio famoso.*", "i", VIOLET)],
-        [("Ma si vede:", "i", None), ("vogliono solo", "s", None), ("*venderti qualcosa.*", "s", RED)]]),
+        [("Vogliono solo", "s", None), ("*venderti qualcosa.*", "s", RED)]]),
     dict(id="s06", bg="white", gfx="target", pages=[
         [("Per loro", "s", None), ("sei *un numero.*", "b", RED)],
         [("Un target", "s", None), ("aziendale.", "i", None)]]),
@@ -50,33 +49,37 @@ SCENE = [
         [("Termosifoni", "s", None), ("*tre ore* al giorno.", "s", ORANGE)],
         [("La lavatrice", "s", None), ("alle *tre di notte.*", "i", VIOLET)],
         [("Ma le bollette…", "i", None), ("*sempre quelle.*", "b", RED)]]),
-    dict(id="s09", bg="warm", gfx="burst", pages=[
+    dict(id="s09", bg="black", gfx="logo", pages=[
         [("Oggi", "s", None), ("hai *l'alternativa.*", "i", GOLD)],
-        [("Un comparatore", "s", None), ("*fisico.*", "b", GOLD), ("Indipendente.", "i", None)],
-        [("Davvero", "i", None), ("*indipendente.*", "b", GOLD)]]),
+        [("Un comparatore", "s", None), ("*fisico.*", "b", GOLD), ("Davvero indipendente.", "i", None)]]),
     dict(id="s10", bg="black", gfx="consult", pages=[
         [("Come quelli online,", "s", None), ("ma *senza call center.*", "s", GREEN)],
         [("Con un consulente:", "s", None), ("*il proprietario.*", "i", NEON)],
         [("Non un venditore.", "s", None), ("Un *professionista.*", "i", GREEN)]]),
     dict(id="s11", bg="white", gfx="scale", pages=[
-        [("Non fa gli interessi", "s", None), ("della compagnia.", "i", None)],
-        [("Fa i *tuoi.*", "b", GREEN)],
+        [("Non fa gli interessi", "s", None), ("della compagnia.", "i", None), ("Fa i *tuoi.*", "b", GREEN)],
         [("Un cliente contento", "s", None), ("è la sua *pubblicità.*", "i", ORANGE_W)],
         [("Per questo non vende.", "s", None), ("*Consiglia.*", "b", GREEN)],
         [("Anche quando ti dice:", "s", None), ("*«Non cambiare.»*", "i", VIOLET)]]),
-    dict(id="s12", bg="black", gfx="stars", pages=[
+    dict(id="s12", bg="black", gfx="stars", gh=920, pages=[
         [("Su Google:", "s", None), ("*5 stelle.*", "b", GOLD)],
-        [("Nessun call center.", "s", None), ("Nessuna chiamata.", "s", None)],
         [("Solo *fiducia*", "i", GOLD), ("e rapporto umano.", "i", None)]]),
-    dict(id="s13", bg="teal", gfx="pin", pages=[
+    dict(id="s13", bg="teal", gfx="shop", gh=880, pages=[
         [("Questo negozio", "s", None), ("*esiste.*", "b", NEON)],
         [("Se vivi a Livorno,", "s", None), ("sei *fortunato.*", "i", GOLD)],
         [("Via Garibaldi 86.", "s", None), ("Di fronte a Franza,", "i", None), ("accanto a Credipass.", "i", None)]]),
 ]
 
-WPS = 3.3
-LINE_GAP = 0.15
-PAGE_HOLD = 0.45
+CTA_HOLD = 3.4   # secondi di CTA finale (WhatsApp) dopo l'ultima frase
+CTA_H = 330
+WA_ICON = ('<svg viewBox="0 0 64 64" width="62" height="62"><path d="M32 4C16.5 4 4 16.3 4 31.6c0 5.4 1.6 10.5 4.4 14.8L4 60l14-4.3'
+           'c4.1 2.2 8.9 3.5 14 3.5 15.5 0 28-12.3 28-27.6S47.5 4 32 4z" fill="#fff"/><path d="M24.3 18.5c-.6-1.4-1.3-1.4-1.9-1.4h-1.6'
+           'c-.6 0-1.5.2-2.2 1-.8.8-2.9 2.8-2.9 6.9s3 8 3.4 8.6c.4.6 5.8 9.2 14.4 12.6 7.1 2.8 8.6 2.2 10.1 2.1 1.6-.1 5-2 5.7-4 .7-2 .7-3.6.5-4'
+           '-.2-.4-.8-.6-1.6-1-.9-.4-5-2.5-5.8-2.7-.8-.3-1.3-.4-1.9.4-.6.8-2.2 2.7-2.7 3.3-.5.6-1 .6-1.8.2-.9-.4-3.6-1.3-6.8-4.2-2.5-2.2-4.2-5-4.7-5.8'
+           '-.5-.9 0-1.3.4-1.7.4-.4.9-1 1.3-1.5.4-.5.6-.9.9-1.4.3-.6.1-1.1-.1-1.5-.2-.4-1.9-4.6-2.6-6.2z" fill="#25D366"/></svg>')
+WPS = 4.2
+LINE_GAP = 0.08
+PAGE_HOLD = 0.3
 SIZES = {"s": 76, "i": 90, "b": 132}
 TEXT_CENTER_GFX = 1085
 TEXT_CENTER = 780
@@ -263,19 +266,25 @@ def g_crisis(sid, L, dark):
     return h, js
 
 
-def g_burst(sid, L, dark):
-    rays = "".join(f'<i style="transform:rotate({a}deg)"></i>' for a in range(0, 360, 20))
+def g_logo(sid, L, dark):
+    """logo Risparmia Facile su card bianca: entra di lato, niente effetti da 'finale'"""
     h = f'''
   <div class="gfx-free">
-    <div id="{sid}-rays" class="rays">{rays}</div>
-    <svg id="{sid}-shield" class="shield" viewBox="0 0 200 230" width="250" height="288">
-      <path d="M100 8l82 30v66c0 58-36 100-82 118C54 204 18 162 18 104V38z" fill="{GOLD}"/>
-      <path id="{sid}-chk" d="M60 116l28 28 54-60" fill="none" stroke="#2A1606" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" stroke-dashoffset="140"/></svg>
+    <div id="{sid}-logo" class="logocard"><img src="assets/logo.png" alt="Risparmia Facile"></div>
   </div>'''
-    js = (f'tl.fromTo("#{sid}-rays",{{scale:.2,opacity:0,rotation:0}},{{scale:1,opacity:1,rotation:40,duration:1.2,ease:"power2.out"}},0.05);\n'
-          f'tl.to("#{sid}-rays",{{rotation:120,duration:12,ease:"none"}},1.25);\n'
-          f'tl.fromTo("#{sid}-shield",{{scale:0}},{{scale:1,duration:.6,ease:"back.out(2)"}},0.25);\n'
-          f'tl.fromTo("#{sid}-chk",{{strokeDashoffset:140}},{{strokeDashoffset:0,duration:.45,ease:"power2.out"}},{T(L,5)});\n')
+    js = (f'tl.fromTo("#{sid}-logo",{{x:-700,opacity:0,rotation:-6}},{{x:0,opacity:1,rotation:0,duration:.6,ease:"power3.out"}},0.2);\n'
+          f'tl.to("#{sid}-logo",{{scale:1.04,duration:.25,ease:"power2.out",yoyo:true,repeat:1}},{T(L,3,-.05)});\n')
+    return h, js
+
+
+def g_shop(sid, L, dark):
+    """foto vera del negozio, con lento zoom"""
+    h = f'''
+  <div class="gfx-free">
+    <div id="{sid}-shop" class="shop"><img id="{sid}-shopimg" src="assets/negozio.jpg" alt="Il negozio Risparmia Facile"></div>
+  </div>'''
+    js = (f'tl.fromTo("#{sid}-shop",{{y:120,opacity:0,scale:.92}},{{y:0,opacity:1,scale:1,duration:.7,ease:"power3.out"}},0.1);\n'
+          f'tl.fromTo("#{sid}-shopimg",{{scale:1.15}},{{scale:1,duration:12,ease:"none"}},0.1);\n')
     return h, js
 
 
@@ -284,15 +293,17 @@ def g_consult(sid, L, dark):
   <div class="gfx-free">
     <div id="{sid}-nocall" class="nocall"><span>☏</span><i></i></div>
     <div id="{sid}-badge" class="badge">
-      <svg viewBox="0 0 200 220" width="120" height="132"><circle cx="100" cy="62" r="44" fill="{NEON}"/><path d="M20 215c0-60 36-92 80-92s80 32 80 92z" fill="{NEON}"/></svg>
+      <img class="ownph" src="assets/proprietario.jpg" alt="Il proprietario">
       <div><b>Il proprietario</b><span>Consulente energia</span><em id="{sid}-chk">✓ non è un venditore</em></div>
     </div>
+    <div id="{sid}-mini" class="minicta">📍 a Livorno, in via Garibaldi</div>
   </div>'''
     js = (f'tl.fromTo("#{sid}-nocall",{{scale:0}},{{scale:1,duration:.45,ease:"back.out(2)"}},{T(L,0,.1)});\n'
           f'tl.fromTo("#{sid}-nocall i",{{scaleX:0}},{{scaleX:1,duration:.3,ease:"power3.out"}},{T(L,1,.3)});\n'
           f'tl.fromTo("#{sid}-nocall",{{x:0}},{{x:-210,scale:.7,opacity:.35,duration:.45,ease:"power3.inOut"}},{T(L,2,-.2)});\n'
           f'tl.fromTo("#{sid}-badge",{{x:300,opacity:0}},{{x:0,opacity:1,duration:.5,ease:"back.out(1.4)"}},{T(L,2)});\n'
-          f'tl.fromTo("#{sid}-chk",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.35}},{T(L,4)});\n')
+          f'tl.fromTo("#{sid}-chk",{{opacity:0,x:-20}},{{opacity:1,x:0,duration:.35}},{T(L,4)});\n'
+          f'tl.fromTo("#{sid}-mini",{{opacity:0,y:-20}},{{opacity:.85,y:0,duration:.4,ease:"power2.out"}},{T(L,2,.3)});\n')
     return h, js
 
 
@@ -320,10 +331,11 @@ def g_stars(sid, L, dark):
   <div id="{sid}-rev" class="gfx rev">
     <div class="rev-h">Recensioni Google</div>
     <div class="rev-s"><b>5,0</b><div class="stars">{stars}</div></div>
-    <div class="rev-q">Leggi le recensioni dei clienti</div>
-    <div class="rev-q">su Google Maps: Risparmia Facile Livorno</div>
-  </div>'''
+  </div>
+  <div id="{sid}-phone" class="phone"><video id="{sid}-revvid" class="clip" data-start="0.35" data-duration="3.6" data-track-index="3"
+       src="assets/recensioni.mp4" muted playsinline></video></div>'''
     js = f'tl.fromTo("#{sid}-rev",{{y:60,opacity:0}},{{y:0,opacity:1,duration:.5,ease:"power3.out"}},0.05);\n'
+    js += f'tl.fromTo("#{sid}-phone",{{y:500,opacity:0,rotation:8}},{{y:0,opacity:1,rotation:0,duration:.55,ease:"power3.out"}},0.2);\n'
     for i in range(5):
         js += f'tl.fromTo("#{sid}-st{i}",{{scale:0,color:"#444"}},{{scale:1,color:"{GOLD}",duration:.3,ease:"back.out(3)"}},{T(L,1,.05 + i * .12)});\n'
     return h, js
@@ -344,7 +356,7 @@ def g_pin(sid, L, dark):
 
 
 GFX = {"mail": g_mail, "bill": g_bill, "calls": g_calls, "chat": g_chat, "neon": g_neon, "target": g_target,
-       "calendar": g_calendar, "crisis": g_crisis, "burst": g_burst, "consult": g_consult, "scale": g_scale,
+       "calendar": g_calendar, "crisis": g_crisis, "logo": g_logo, "shop": g_shop, "consult": g_consult, "scale": g_scale,
        "stars": g_stars, "pin": g_pin}
 
 CSS = f'''
@@ -430,15 +442,21 @@ CSS = f'''
     .drum {{ width:110px; height:110px; border-radius:50%; border:12px solid #9AA4AA; background:radial-gradient(circle at 35% 35%,#7FC3E8,#2E6D8E); border-top-color:#5A6970; }}
     .mini {{ width:200px; height:140px; border-radius:16px; background:#fff; color:{RED}; font:900 50px Inter; display:flex; align-items:center; justify-content:center; }}
     /* burst */
+    .logocard {{ position:absolute; left:{W // 2 - 440}px; top:470px; width:880px; padding:34px 40px; background:#fff; border-radius:28px; box-shadow:0 20px 60px rgba(0,0,0,.45); }}
+    .logocard img {{ display:block; width:100%; }}
+    .shop {{ position:absolute; left:{W // 2 - 330}px; top:330px; width:660px; height:860px; border-radius:30px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.5); border:6px solid #fff; }}
+    .shop img {{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; transform-origin:50% 15%; }}
+    .minicta {{ position:absolute; left:50%; top:290px; transform:translateX(-50%); padding:12px 26px; border-radius:40px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#E8E8E8; font:600 30px Inter,sans-serif; white-space:nowrap; }}
     .rays {{ position:absolute; left:{W // 2 - 500}px; top:100px; width:1000px; height:1000px; }}
     .rays i {{ position:absolute; left:490px; top:0; width:20px; height:500px; transform-origin:10px 500px; background:linear-gradient(rgba(255,194,59,0),rgba(255,194,59,.35)); display:block; }}
-    .shield {{ position:absolute; left:{W // 2 - 125}px; top:440px; filter:drop-shadow(0 0 40px rgba(255,194,59,.6)); }}
+    .shield {{ position:absolute; left:{W // 2 - 85}px; top:520px; filter:drop-shadow(0 0 14px rgba(255,194,59,.3)); }}
     /* consult */
     .nocall {{ position:absolute; left:{W // 2 - 130}px; top:420px; width:260px; height:260px; border-radius:50%; background:#1D1F22; display:flex; align-items:center; justify-content:center; }}
     .nocall span {{ font:900 140px Inter; color:#fff; }}
     .nocall i {{ position:absolute; left:20px; top:122px; width:220px; height:16px; border-radius:8px; background:{RED}; transform:rotate(-40deg); display:block; }}
     .badge {{ position:absolute; left:300px; top:420px; width:700px; height:270px; border-radius:30px; background:#121A14; border:3px solid {NEON};
               box-shadow:0 0 40px rgba(57,255,20,.25); display:flex; align-items:center; gap:30px; padding:0 36px; color:#fff; }}
+    .ownph {{ width:170px; height:170px; border-radius:50%; object-fit:cover; border:4px solid {NEON}; flex:none; }}
     .badge b {{ display:block; font:900 46px Inter; }} .badge span {{ display:block; font:700 30px Inter; opacity:.7; }}
     .badge em {{ display:block; font:800 30px Inter; color:{NEON}; font-style:normal; margin-top:12px; }}
     /* scale */
@@ -452,7 +470,15 @@ CSS = f'''
     .heart {{ position:absolute; left:800px; top:330px; font:900 110px Inter; color:{RED}; }}
     .say {{ position:absolute; left:120px; top:640px; background:#fff; color:{VIOLET}; font:italic 700 40px 'Playfair Display Italic',serif; padding:22px 32px; border-radius:30px 30px 30px 6px; box-shadow:0 20px 50px rgba(0,0,0,.15); }}
     /* stars */
-    .rev {{ background:#fff; color:#111; }}
+    .rev {{ background:#fff; color:#111; padding:26px 40px; }}
+    .cta {{ position:absolute; left:0; width:{W}px; text-align:center; color:#fff; font-family:Inter,sans-serif; }}
+    .cta-t {{ font:900 76px Inter; letter-spacing:-.03em; }}
+    .cta-o {{ font:italic 600 44px 'Playfair Display Italic',serif; margin-top:10px; opacity:.95; }}
+    .wa {{ display:inline-flex; align-items:center; gap:20px; margin-top:34px; padding:22px 44px 22px 30px; border-radius:70px; background:#25D366;
+           box-shadow:0 14px 40px rgba(37,211,102,.45); font:900 62px Inter; letter-spacing:-.01em; color:#fff; }}
+    .phone {{ position:absolute; left:{W // 2 - 160}px; top:600px; width:320px; height:620px; border-radius:46px; border:12px solid #0E0E10;
+              background:#fff; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 0 2px #333; }}
+    .phone video {{ width:100%; height:100%; object-fit:cover; object-position:50% 0; display:block; }}
     .rev-h {{ font:800 30px Inter; color:#555; }} .rev-s {{ display:flex; align-items:center; gap:24px; margin:14px 0 18px; }}
     .rev-s b {{ font:900 96px Inter; letter-spacing:-.04em; }} .stars i {{ font-style:normal; font-size:66px; color:#444; display:inline-block; }}
     .rev-q {{ font:italic 600 30px 'Playfair Display Italic',serif; color:#333; margin-top:14px; line-height:1.25; }}
@@ -503,9 +529,13 @@ def build_scene(sc, scene_t0, voice, vi):
     first = sc is SCENE[0]
     last = sc is SCENE[-1]
     has_g = bool(sc.get("gfx"))
-    t = 0.0 if first else (0.6 if has_g else 0.3)
+    idx = SCENE.index(sc)
+    side = sc.get("travel", "x" if idx % 3 == 1 else "y")   # x = panoramica laterale, y = la camera scende
+    prev_side = "y" if first else SCENE[idx - 1].get("travel", "x" if (idx - 1) % 3 == 1 else "y")
+    t = 0.0 if first else (0.45 if has_g else 0.25)
     layout, L = [], []
-    y_text0 = (GH + CONN) if has_g else 0
+    gh_s = sc.get("gh", GH)
+    y_text0 = (gh_s + CONN) if has_g else 0
     for p_i, page in enumerate(sc["pages"]):
         sizes = [fit_size(tx, st) for tx, st, _ in page]
         heights = [int(s * (1.12 if st == "b" else 1.2)) for s, (_, st, _) in zip(sizes, page)]
@@ -521,17 +551,18 @@ def build_scene(sc, scene_t0, voice, vi):
             if voice is not None and vi[0] + n - 1 < len(voice):
                 t = voice[vi[0] + n - 1]["e"] - scene_t0 + LINE_GAP
             else:
-                t += 0.25 + n / WPS + LINE_GAP
+                t += 0.15 + n / WPS + LINE_GAP
             vi[0] += n
         layout.append((rows, t + PAGE_HOLD))
         t = t + PAGE_HOLD + 0.1
-    dur = round(t + 0.05 + (1.8 if last else 0), 2)
+    cta_t = t
+    dur = round(t + 0.05 + (CTA_HOLD if last else 0), 2)
     gh, gjs = GFX[sc["gfx"]](sid, L, dark) if has_g else ("", "")
     lines_html, js, li = [], [], 0
     # --- stack: il contenuto si allunga verso il basso e scorre su per tenere al centro l'ultimo arrivato
     def stack_y(content_h):
         return round(CENTER - content_h / 2)
-    base_h = (GH + CONN) if has_g else 0
+    base_h = (gh_s + CONN) if has_g else 0
     js.append(f'tl.fromTo("#{sid}-stack",{{y:{stack_y(base_h + (layout[0][0][0][6] if not has_g else 0))}}},'
               f'{{y:{stack_y(base_h + (layout[0][0][0][6] if not has_g else 0))},duration:.01}},0);')
     for p_i, (rows, p_end) in enumerate(layout):
@@ -547,7 +578,7 @@ def build_scene(sc, scene_t0, voice, vi):
             li += 1
             fam = "'Playfair Display Italic', serif" if st == "i" else "Inter, sans-serif"
             weight = {"s": 700, "i": 600, "b": 900}[st]
-            end_at = dur if (last and p_i == len(layout) - 1) else p_end
+            end_at = dur if p_i == len(layout) - 1 else p_end
             lines_html.append(
                 f'  <div id="{lid}" class="clip line" data-start="{ls:.2f}" data-duration="{end_at - ls:.2f}" data-track-index="2" '
                 f'style="top:{yy}px;font-size:{s}px;font-family:{fam};font-weight:{weight};font-style:{"italic" if st == "i" else "normal"};'
@@ -566,13 +597,39 @@ def build_scene(sc, scene_t0, voice, vi):
             else:  # lettere che arrivano ad arco (dal basso a destra, ruotando) come nei reference
                 js.append(f'tl.fromTo("#{lid} .ch",{{opacity:0,x:46,y:58,rotation:38,filter:"blur(6px)"}},{{opacity:1,x:0,y:0,rotation:0,filter:"blur(0px)",'
                           f'duration:.34,ease:"back.out(1.6)",stagger:{stg:.3f}}},{ls:.2f});')
-            if not (last and p_i == len(layout) - 1):
-                js.append(f'tl.to("#{lid} .in",{{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"}},{p_end - 0.2:.2f});')
+            if p_i < len(layout) - 1:
+                if side == "x":
+                    js.append(f'tl.to("#{lid} .in",{{opacity:0,x:-420,filter:"blur(12px)",duration:.25,ease:"power2.in"}},{p_end - 0.22:.2f});')
+                else:
+                    js.append(f'tl.to("#{lid} .in",{{opacity:0,y:-70,scaleY:1.6,filter:"blur(14px)",duration:.2,ease:"power2.in"}},{p_end - 0.2:.2f});')
+    if last:  # CTA finale: la camera scende sotto l'indirizzo
+        rows_last = layout[-1][0]
+        y_cta = rows_last[-1][5] + rows_last[-1][6] + 50
+        lines_html.append(f'''  <div id="{sid}-cta" class="cta" style="top:{y_cta}px">
+    <div class="cta-t">Passa a trovarci</div>
+    <div class="cta-o">oppure manda la bolletta su WhatsApp</div>
+    <div id="{sid}-wa" class="wa">{WA_ICON}<span>329 418 8563</span></div>
+  </div>''')
+        content = base_h + sum(r[6] for r in rows_last) + 50 + CTA_H
+        js.append(f'tl.to("#{sid}-stack",{{y:{stack_y(content)},duration:.6,ease:"power3.inOut"}},{cta_t:.2f});')
+        js.append(f'tl.fromTo("#{sid}-cta",{{opacity:0,y:80}},{{opacity:1,y:0,duration:.5,ease:"power3.out"}},{cta_t + .25:.2f});')
+        js.append(f'tl.fromTo("#{sid}-wa",{{scale:.6,opacity:0}},{{scale:1,opacity:1,duration:.45,ease:"back.out(2.2)"}},{cta_t + .6:.2f});')
+        js.append(f'tl.to("#{sid}-wa",{{scale:1.06,duration:.35,ease:"sine.inOut",yoyo:true,repeat:3}},{cta_t + 1.2:.2f});')
     gbox = ""
     if has_g:
-        gbox = f'''  <div class="gbox"><div class="ginner">{gh}</div></div>
-  <svg id="{sid}-conn" class="conn" width="{W}" height="{CONN}" viewBox="0 0 {W} {CONN}"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 {CONN - 20}, 540 {CONN - 4}"
+        gbox = f'''  <div class="gbox" style="height:{gh_s}px"><div class="ginner">{gh}</div></div>
+  <svg id="{sid}-conn" class="conn" style="top:{gh_s}px" width="{W}" height="{CONN}" viewBox="0 0 {W} {CONN}"><path d="M 540 4 C 700 30, 380 70, 560 100 S 520 {CONN - 20}, 540 {CONN - 4}"
        fill="none" stroke="{"rgba(255,255,255,.6)" if dark else "rgba(0,0,0,.45)"}" stroke-width="6" stroke-dasharray="14 12 14 12 14 12 14 12 14 12 14 12 14 12 400" stroke-dashoffset="360"/></svg>'''
+    # viaggio di camera: il contenuto della scena precedente esce trascinato, questo arriva dal lato opposto
+    TRV = {"y": ("y", 900), "x": ("x", 1000)}
+    travel_js = ""
+    if not first:
+        ax, d = TRV[prev_side]
+        travel_js += (f'    tl.fromTo("#{sid}-travel",{{{ax}:{d},filter:"blur(10px)"}},{{{ax}:0,filter:"blur(0px)",'
+                      f'duration:.42,ease:"power3.out"}},0);\n')
+    if not last:
+        ax, d = TRV[side]
+        travel_js += (f'    tl.to("#{sid}-travel",{{{ax}:{-d},filter:"blur(10px)",duration:.3,ease:"power3.in"}},{dur - 0.3:.2f});\n')
     src = f'''<template>
   <style>
     #root {{ position:absolute; inset:0; overflow:hidden; background:{ground}; }}
@@ -590,15 +647,16 @@ def build_scene(sc, scene_t0, voice, vi):
   </style>
   <div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}" data-layout-allow-overlap>
   <div id="{sid}-bg"></div><div id="{sid}-blob"></div>
-  <div id="{sid}-cam" class="cam"><div id="{sid}-stack" class="stack">
+  <div id="{sid}-travel" class="cam"><div id="{sid}-cam" class="cam"><div id="{sid}-stack" class="stack">
 {gbox}
 {chr(10).join(lines_html)}
-  </div></div>
+  </div></div></div>
   <div id="{sid}-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
-    tl.fromTo("#{sid}-flash",{{opacity:{0 if first else .7}}},{{opacity:0,duration:.25,ease:"power2.out"}},0);
+    tl.fromTo("#{sid}-flash",{{opacity:{0 if first else .12}}},{{opacity:0,duration:.2,ease:"power2.out"}},0);
+{travel_js}
     tl.fromTo("#{sid}-bg",{{scale:1.08}},{{scale:1,duration:{dur},ease:"none"}},0);
     tl.fromTo("#{sid}-blob",{{x:0,y:0}},{{x:500,y:-300,duration:{dur},ease:"sine.inOut"}},0);
     tl.fromTo("#{sid}-cam",{{scale:1,rotation:{-0.6 if SCENE.index(sc) % 2 else 0.6}}},{{scale:1.05,rotation:0,duration:{dur},ease:"none"}},0);
@@ -626,9 +684,20 @@ def main():
                        "righe": [plain(l[0]) for p in sc["pages"] for l in p]})
         t += dur
     total = round(t, 2)
+    # logo piccolo e discreto in alto (non nelle scene con ticker, logo grande o foto del negozio)
+    st = {x["scene"]: (x["start"], x["start"] + x["dur"]) for x in timing}
+    wm_html, wm_js = [], []
+    for k, (a, b) in enumerate([(st["s02"][0], st["s07"][1]), (st["s10"][0], st["s11"][1])]):
+        wm_html.append(f'      <div id="wm{k}" class="clip wm" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="5">'
+                       f'<img src="assets/logo.png" alt="Risparmia Facile"></div>')
+        wm_js.append(f'tl.fromTo("#wm{k}",{{opacity:0,y:-20}},{{opacity:.92,y:0,duration:.5,ease:"power2.out"}},{a + .3:.2f});')
+        wm_js.append(f'tl.to("#wm{k}",{{opacity:0,duration:.2}},{b - .2:.2f});')
     audio = ""
     if os.path.exists("assets/voce.wav"):
         audio = f'      <audio id="voce" src="assets/voce.wav" data-start="0" data-duration="{total}" data-track-index="3" data-volume="1"></audio>\n'
+    if os.path.exists("assets/voce_cta.wav"):  # la voce legge la CTA finale quando la camera ci arriva
+        cta_at = timing[-1]["start"] + timing[-1]["dur"] - CTA_HOLD - 0.05 + 0.03
+        audio += f'      <audio id="voce-cta" src="assets/voce_cta.wav" data-start="{cta_at:.2f}" data-duration="{total - cta_at:.2f}" data-track-index="6" data-volume="1"></audio>\n'
     if os.path.exists("assets/musica.mp3"):
         audio += f'      <audio id="musica" src="assets/musica.mp3" data-start="0" data-duration="{total}" data-track-index="4" data-volume="0.12" data-fade-out="2"></audio>\n'
     idx = f'''<!doctype html>
@@ -642,14 +711,20 @@ def main():
       * {{ margin:0; padding:0; box-sizing:border-box; }}
       html, body {{ margin:0; width:{W}px; height:{H}px; overflow:hidden; background:#000; }}
       #root {{ width:100%; height:100%; position:relative; }}
+      .wm {{ position:absolute; left:50%; top:180px; width:280px; margin-left:-140px; padding:9px 14px; background:#fff;
+             border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,.25); z-index:10; opacity:0; }}
+      .wm img {{ display:block; width:100%; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{W}" data-height="{H}">
 {chr(10).join(hosts)}
+{chr(10).join(wm_html)}
 {audio}    </div>
     <script>
-      window.__timelines["main"] = gsap.timeline({{ paused: true }});
+      const tl = gsap.timeline({{ paused: true }});
+      {chr(10).join(wm_js)}
+      window.__timelines["main"] = tl;
     </script>
   </body>
 </html>

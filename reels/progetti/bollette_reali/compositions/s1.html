@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#120A0A; font-family:Inter,sans-serif; color:#fff; }
+    .abs { position:absolute; }
+    
+    .hd { left:0; top:250px; width:1080px; text-align:center; font:900 italic 74px Inter; letter-spacing:-.02em; }
+    .hd em { display:block; font:italic 700 54px 'Playfair Display Italic',serif; color:#FFD21F; margin-top:6px; }
+    .tag { left:370px; top:150px; width:340px; text-align:center; padding:10px; border-radius:40px; background:#E3262F; font:900 38px Inter; }
+    .doc { left:60px; width:960px; background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.55); }
+    .doc img { display:block; width:100%; }
+    .hl { position:absolute; left:-6px; border:7px solid #E3262F; border-radius:12px; box-shadow:0 0 0 9999px rgba(0,0,0,0); }
+    .big { left:0; width:1080px; text-align:center; font:900 italic 200px Inter; color:#FFD21F; letter-spacing:-.05em; line-height:1; text-shadow:0 10px 40px rgba(0,0,0,.6); }
+    .lab { left:0; width:1080px; text-align:center; font:900 56px Inter; }
+    .stamp { padding:6px 26px; border:10px solid #E3262F; border-radius:20px; color:#E3262F; background:rgba(255,255,255,.94); font:900 84px Inter; transform:rotate(-8deg); }
+    .card { width:300px; height:400px; border-radius:26px; background:#fff; color:#111; padding:26px; box-shadow:0 18px 40px rgba(0,0,0,.5); }
+    .card i { display:block; height:16px; margin:18px 0; border-radius:8px; background:#DDD; }
+    .card b { display:block; font:900 76px Inter; color:#E3262F; margin-top:40px; text-align:center; }
+    .bar { left:110px; width:860px; height:90px; border-radius:20px; background:rgba(255,255,255,.12); overflow:hidden; }
+    .bar i { display:block; height:100%; transform-origin:0 50%; }
+    .bar span { position:absolute; left:24px; top:0; font:900 44px/90px Inter; }
+    .chk { left:90px; width:900px; padding:24px 30px; border-radius:24px; background:rgba(255,255,255,.95); color:#111; font:800 46px Inter; display:flex; gap:22px; align-items:center; }
+    .chk span { flex:none; width:70px; height:70px; border-radius:50%; background:#1FA34A; color:#fff; font:900 44px/70px Inter; text-align:center; }
+    .shop { left:160px; top:330px; width:760px; height:560px; border-radius:30px; overflow:hidden; border:6px solid #fff; }
+    .shop img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+    .logo { left:160px; width:760px; padding:26px; border-radius:26px; background:#fff; } .logo img { width:100%; display:block; }
+    .col { top:300px; width:470px; text-align:center; font:900 60px Inter; }
+    .of { width:470px; height:300px; border-radius:28px; padding:24px 20px; text-align:center; color:#111; box-shadow:0 14px 34px rgba(0,0,0,.45); }
+    .of b { display:block; font:900 92px Inter; letter-spacing:-.04em; line-height:1.05; } .of small { display:block; font:800 30px Inter; opacity:.75; }
+    .of em { display:block; font:800 34px Inter; font-style:normal; margin-top:10px; }
+    .of.sm { width:470px; height:200px; padding:16px 20px; } .of.sm b { font-size:70px; } .of.sm em { font-size:28px; margin-top:4px; }
+    .of.hot { height:280px; outline:6px solid #E3262F; }
+    .seal { position:absolute; right:-14px; top:-20px; padding:8px 16px; border-radius:16px; background:#E3262F; color:#fff; font:900 28px Inter; transform:rotate(8deg); }
+    .fix { position:absolute; left:-12px; top:-20px; padding:8px 16px; border-radius:16px; background:#111; color:#FFD21F; font:900 28px Inter; transform:rotate(-6deg); }
+    .note { left:60px; top:1420px; width:960px; text-align:center; font:600 30px Inter; color:rgba(255,255,255,.75); }
+    .cal { left:43px; top:420px; width:994px; display:flex; flex-wrap:wrap; gap:14px; }
+    .day { position:relative; width:130px; height:130px; border-radius:20px; background:#fff; color:#111; font:900 52px/130px Inter; text-align:center; overflow:hidden; }
+    .day small { position:absolute; left:0; top:8px; width:100%; font:800 22px Inter; line-height:1; color:#888; }
+    .day .x { position:absolute; inset:0; background:#E3262F; opacity:.9; color:#fff; font:900 70px/130px Inter; transform-origin:0 50%; }
+    .day.go { background:#1FA34A; color:#fff; } .day.go small { color:#DFF5E5; }
+    .pill { left:80px; width:920px; padding:22px; border-radius:30px; text-align:center; font:900 44px Inter; }
+    .fam { left:240px; top:380px; width:600px; text-align:center; font-size:200px; line-height:1; }
+
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-occlusion>
+  <div class="abs hd" id="s1-t" style="top:300px">3 BOLLETTE VERE<em>una di queste forse ce l'hai anche tu</em></div>
+  <div class="abs" id="s1-c" style="left:60px;top:560px;width:960px;height:420px">
+    <div class="abs card" id="s1-c0" style="left:0;top:0"><i></i><i></i><i></i><b>1</b></div>
+    <div class="abs card" id="s1-c1" style="left:330px;top:0"><i></i><i></i><i></i><b>2</b></div>
+    <div class="abs card" id="s1-c2" style="left:660px;top:0;background:#FFD21F"><i></i><i></i><b style="color:#111;font-size:64px;margin-top:20px">794 €</b><i></i></div></div>
+  <div class="abs lab" id="s1-p" style="top:1020px;color:#E8453C">LA PEGGIORE?</div>
+  <div class="abs stamp" id="s1-st" style="left:250px;top:1120px;font-size:56px">LA VEDI ALLA FINE 👀</div>
+  <div id="s1-fl" class="abs" style="inset:0;background:#fff"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1-fl",{opacity:.45},{opacity:0,duration:.25,ease:"power2.out"},0);
+tl.fromTo("#s1-t",{y:80,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(1.6)"},0.05);
+tl.fromTo("#s1-c0",{y:500,rotation:-8,opacity:0},{y:0,rotation:-4,opacity:1,duration:.35,ease:"back.out(1.4)"},0.30);tl.fromTo("#s1-c1",{y:500,rotation:4,opacity:0},{y:0,rotation:0,opacity:1,duration:.35,ease:"back.out(1.4)"},0.45);tl.fromTo("#s1-c2",{y:500,rotation:10,opacity:0},{y:0,rotation:4,opacity:1,duration:.35,ease:"back.out(1.4)"},0.60);
+tl.fromTo("#s1-p",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},1.60);
+tl.to("#s1-c2",{keyframes:[{scale:1.12,rotation:-6,duration:.12},{rotation:6,duration:.08},{rotation:-5,duration:.08},{rotation:4,duration:.08},{scale:1,rotation:4,duration:.2}]},2.05);
+tl.fromTo("#s1-st",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.2)"},2.60);
+
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

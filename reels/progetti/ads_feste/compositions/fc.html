@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#140B2E; font-family:Inter,sans-serif; color:#fff; }
+    .abs { position:absolute; }
+    
+    .hd { left:0; top:330px; width:1080px; text-align:center; font:900 italic 76px Inter; letter-spacing:-.02em; }
+    .hd em { display:block; font:italic 700 56px 'Playfair Display Italic',serif; color:#FFD21F; margin-top:8px; }
+    .note { left:60px; top:1430px; width:960px; text-align:center; font:600 30px Inter; color:rgba(255,255,255,.75); }
+    .shopimg { left:140px; top:330px; width:800px; height:640px; border-radius:30px; overflow:hidden; border:6px solid #fff; }
+    .shopimg img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+    .pin { left:120px; top:1010px; width:840px; padding:28px; border-radius:30px; background:#fff; color:#111; text-align:center; }
+    .pin b { display:block; font:900 56px Inter; } .pin span { display:block; font:700 34px Inter; color:#555; margin-top:8px; }
+    .cal { left:43px; top:560px; width:994px; }
+    .wd { display:flex; gap:14px; margin-bottom:12px; } .wd b { width:130px; text-align:center; font:800 30px Inter; color:rgba(255,255,255,.6); }
+    .wk { display:flex; gap:14px; margin-bottom:14px; }
+    .day { position:relative; width:130px; height:130px; border-radius:20px; background:#fff; color:#111; font:900 54px/130px Inter; text-align:center; overflow:hidden; }
+    .day small { position:absolute; left:0; top:8px; width:100%; font:800 20px Inter; line-height:1; color:#888; }
+    .day .x { position:absolute; inset:0; background:#E3262F; opacity:.92; color:#fff; font:900 70px/130px Inter; transform-origin:0 50%; }
+    .day .half { position:absolute; left:0; bottom:0; width:100%; height:34px; background:#E3262F; color:#fff; font:900 24px/34px Inter; transform-origin:0 50%; }
+    .range { left:120px; top:1000px; width:840px; padding:22px; border-radius:30px; background:#FFD21F; color:#111; text-align:center; font:900 62px Inter; }
+    .stamp { left:240px; top:760px; width:600px; padding:10px; border:12px solid #E3262F; border-radius:24px; color:#E3262F; background:rgba(255,255,255,.92);
+              text-align:center; font:900 110px Inter; letter-spacing:.04em; transform:rotate(-9deg); }
+    .pcard { left:120px; width:840px; height:290px; border-radius:36px; padding:30px 44px; color:#111; }
+    .pcard small { display:block; font:900 44px Inter; letter-spacing:.04em; }
+    .pcard .q, .pcard .v { position:absolute; left:44px; top:96px; font:900 150px Inter; letter-spacing:-.04em; }
+    .pcard .q { color:rgba(0,0,0,.25); filter:blur(10px); }
+    .pcard .u { font:800 48px Inter; letter-spacing:0; margin-left:12px; }
+    .badge { left:280px; top:1170px; width:520px; padding:18px; border-radius:60px; background:#E3262F; text-align:center; font:900 44px Inter; }
+    .col { top:560px; width:470px; height:720px; border-radius:34px; padding:34px 30px; text-align:center; }
+    .col h3 { font:900 46px Inter; } .col h4 { font:700 30px Inter; opacity:.7; margin-top:6px; }
+    .col .pr { margin-top:46px; font:800 40px Inter; } .col .pr b { display:block; font:900 110px Inter; letter-spacing:-.03em; line-height:1.05; }
+    .gift { width:220px; height:200px; border-radius:16px; }
+    .gift::before { content:""; position:absolute; left:calc(50% - 18px); top:0; width:36px; height:100%; background:#FFD21F; }
+    .gift::after { content:""; position:absolute; left:0; top:calc(50% - 18px); width:100%; height:36px; background:#FFD21F; }
+    .gift b { position:absolute; left:calc(50% - 50px); top:-54px; width:100px; height:60px; border:16px solid #FFD21F; border-radius:50% 50% 0 0; border-bottom:none; }
+    .tree { left:350px; top:500px; width:380px; height:520px; }
+    .phone { left:260px; top:330px; width:560px; height:940px; border-radius:64px; border:16px solid #2A2D31; background:#ECE5DD; overflow:hidden; color:#111; }
+    .wah { height:150px; background:#075E54; color:#fff; padding:56px 30px 0; font:800 38px Inter; } .wah small { display:block; font:600 28px Inter; opacity:.8; }
+    .msg { position:absolute; left:30px; max-width:460px; padding:18px 24px; border-radius:22px; background:#fff; font:700 34px Inter; box-shadow:0 2px 4px rgba(0,0,0,.15); }
+    .msg.me { left:auto; right:30px; background:#DCF8C6; }
+    .num { position:absolute; left:30px; right:30px; top:430px; padding:26px; border-radius:26px; background:#fff; text-align:center; font:900 66px Inter; letter-spacing:-.01em; }
+    .num span { display:inline-block; }
+    .vc { left:260px; top:330px; width:560px; height:940px; border-radius:64px; border:16px solid #2A2D31; background:#1C1F24; overflow:hidden; }
+    .vc .who { position:absolute; left:80px; top:170px; width:368px; height:368px; border-radius:50%; overflow:hidden; border:8px solid #25D366; }
+    .vc .who img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; }
+    .vc h5 { position:absolute; left:0; top:580px; width:100%; text-align:center; font:800 40px Inter; }
+    .vc .tm { position:absolute; left:0; top:640px; width:100%; text-align:center; font:600 32px Inter; opacity:.7; }
+    .btn { position:absolute; top:760px; width:110px; height:110px; border-radius:50%; font:900 54px/110px Inter; text-align:center; }
+    .endlogo { left:120px; top:420px; width:840px; padding:36px; border-radius:30px; background:#fff; } .endlogo img { width:100%; display:block; }
+    .endwa { left:120px; top:770px; width:840px; text-align:center; padding:26px; border-radius:70px; background:#25D366; font:900 56px Inter; }
+    .endl { left:60px; width:960px; text-align:center; padding:20px; border-radius:26px; font:800 42px Inter; }
+
+  </style>
+  <div id="root" data-composition-id="fc" data-width="1080" data-height="1920" data-layout-allow-overlap>
+  <div class="abs hd" id="fc-hd">NUOVE OFFERTE 💣<em>con domiciliazione bancaria</em></div>
+  <div class="abs pcard" id="fc-l" style="top:540px;background:#FFD21F"><small>💡 LUCE</small><div class="q" id="fc-l-q">?,??<span class="u">/kWh</span></div><div class="v" id="fc-l-v">0,13 €<span class="u">/kWh</span></div></div>
+  <div class="abs pcard" id="fc-g" style="top:860px;background:#7FD3FF"><small>🔥 GAS</small><div class="q" id="fc-g-q">?,??<span class="u">/Smc</span></div><div class="v" id="fc-g-v">0,57 €<span class="u">/Smc</span></div></div>
+  <div class="abs badge" id="fc-b">⏳ entro martedì 22</div>
+  <div class="abs note">Condizioni complete in negozio</div>
+  <div id="fc-fl" class="abs" style="inset:0;background:#FFB13B"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fc-fl",{opacity:.5},{opacity:0,duration:.3,ease:"power2.out"},0);
+tl.fromTo(["#fc-l","#fc-g"],{x:900,opacity:0},{x:0,opacity:1,duration:.35,stagger:.12,ease:"back.out(1.4)"},0.0);
+tl.set(["#fc-l-v","#fc-g-v"],{opacity:0},0);
+tl.to("#fc-l-q",{opacity:0,duration:.15},0.55);tl.fromTo("#fc-l-v",{scale:.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.4)"},0.55);
+tl.to("#fc-g-q",{opacity:0,duration:.15},2.65);tl.fromTo("#fc-g-v",{scale:.4,opacity:0},{scale:1,opacity:1,duration:.3,ease:"back.out(2.4)"},2.65);
+tl.fromTo("#fc-b",{y:60,opacity:0},{y:0,opacity:1,duration:.35,ease:"back.out(2)"},3.4);
+    window.__timelines["fc"] = tl;
+  </script>
+</template>

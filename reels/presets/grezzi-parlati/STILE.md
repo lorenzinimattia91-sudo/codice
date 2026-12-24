@@ -93,3 +93,40 @@ una sola idea per frase, ogni 6-8 s una "svolta" (domanda, "ma attenzione", nume
 4. Genero le grafiche con HyperFrames (sfondi chiari per schemi, scuro/oro per numeri) a 1080x1920 e le
    inserisco come `cover`.
 5. Render con `template.json` (keywords nei sottotitoli = termini del tema), controllo provini, consegno.
+
+## REGOLE DELL'UTENTE (11/12/2026, Reel "La storia di Simone" approvato: "Benissimo")
+Progetto modello: `reels/progetti/faccia_simone/` (`taglio.py` → `build.py` → render → mix audio).
+Script riusabili: `.claude/skills/reel-editor/scripts/taglio_grezzo.py` e `mix_sfx.py`.
+
+**Sequenza di approvazioni (come per i faceless):**
+1. Trascrizione → **copione di montaggio in chat** (le sue frasi, in ordine, cosa si taglia e perché) → ok.
+2. **Audio tagliato e velocizzato** da ascoltare → ok.
+3. **Scene in chat** (faccia / tutto schermo, grafiche, tempi) → ok. Poi render.
+
+**Montaggio**
+- **Apertura con la storia, non col risparmio**: "le persone sono attratte da una storia che si deve ancora
+  raccontare"; aprire con un prezzo fa scorrere via chi non è interessato. Mantieni l'ordine in cui la racconta.
+- **Non tagliare le frasi che introducono un cambio di argomento** (es. "abbiamo guardato anche la sua situazione"
+  prima di parlare della SIM): senza, chi guarda si perde.
+- Togli ripetizioni, inciampi e i **nomi degli operatori** detti in negativo.
+- **Tagli fatti bene**: dall'audio originale, solo sulle pause vere (punto più silenzioso vicino al confine,
+  margine 0,15 s prima e 0,22 s dopo la parola, mai dentro una parola esclusa, dissolvenza 20-30 ms); pause interne
+  tagliate solo se > 0,4 s sotto -40 dB. **La velocità (1,2x) si applica DOPO i tagli**, sul montato.
+- Velocità approvata: **1,2x** (la sua cadenza è lenta).
+
+**Volto**
+- **Mai scritte sul volto**: titoli, contatori, card, spunte, bolle, logo e CTA stanno nella fascia sotto il mento
+  (circa y 1040-1290 su 1920); sottotitoli subito sotto (y ~1310). Logo piccolo in alto a destra lontano dal viso.
+- Zoom alternati moderati (1,0-1,16, origine 50% 22%) così il viso non scende mai nella fascia dei testi.
+- Le grafiche "grandi" vanno nelle scene **a tutto schermo** (lui sparisce, la voce continua), come nei faceless.
+
+**Qualità (deve sembrare girato con strumentazione professionale)**
+- Video: `hqdn3d=1.5:1.5:4:4, eq=contrast=1.08:brightness=0.015:saturation=1.12:gamma=0.97,
+  curves=medium_contrast, colortemperature=5900 (mix 0.35), unsharp leggero`; poi upscale a 1080x1920
+  `scale=lanczos + cas=0.45` (file `taglio_hd.mp4` usato nella composizione).
+- Voce: `highpass 80 Hz, equalizer 280 Hz -3,5 dB (rimbombo), 3,5 kHz +2 dB, afftdn leggero, compressore 3:1`,
+  poi loudnorm -12 LUFS. Il rimbombo della stanza si riduce ma non sparisce: consiglia un microfono a clip.
+- Suoni appena percettibili e musica leggera (come nei faceless).
+
+**Sottotitoli**: correggono le parole pronunciate male (coraggio, gratuito, Risparmia Facile, a Livorno) ma non
+inventano frasi; attenzione alle sostituzioni globali (es. "risparmiato" → "Risparmia" solo davanti a "facile").

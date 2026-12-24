@@ -5,12 +5,30 @@ description: Clona la voce dell'utente (timbro, cadenza, tono, pause) partendo d
 
 # Voice Clone
 
-## VOCE UFFICIALE (scelta dall'utente) — usala SEMPRE per ogni voice-over
-`reels/assets/voice/voce_reel/` (campione + `settings.json`: Chatterbox V3, exaggeration 0.55, cfg 0.5, pulizia
-DeepFilterNet in uscita). L'utente l'ha approvata ("bellissima") anche se non è identica alla sua: va usata per
-Reel faceless e avatar finché lui non dice diversamente. È il default di `speak.py` (basta non passare `--voice`):
-`python3 .claude/skills/voice-clone/scripts/speak.py --file copione.txt -o reels/input/voce.wav`
-Riferimento d'ascolto: `voce_reel/esempio_approvato.wav`.
+## REGOLA OBBLIGATORIA SULLA VOCE (must have, richiesta dell'utente 9/12/2026)
+- La voce deve essere **calda, umana, naturale, espressiva, con intonazione narrativa e italiano perfetto**
+  (nessun accento straniero). Se un campione non è così, si scarta.
+- L'**istruzione di stile per Gemini va SEMPRE scritta in italiano** (un'istruzione in inglese ha prodotto l'accento
+  inglese). Default in `speak.py` → `GEMINI_STYLE`.
+- **Prima di generare la voce di un Reel nuovo: 2-3 campioni brevi** (stesso testo, stili/voci diverse) da far
+  ascoltare all'utente; si genera la voce completa solo con quella scelta.
+- **Voce approvata = intoccabile**: nelle correzioni del Reel non si rigenera e non si accelera. Una sola
+  generazione per tutto il testo (spezzare in parti con toni diversi ha tolto espressività: l'utente ha scelto la v1).
+- **Regola dei silenzi**: suspense SOLO dove serve (dopo "…", prima delle svolte "ma/poi"); tutte le altre pause
+  vanno accorciate, perché troppi silenzi rendono il Reel lento e la gente scorre via. Con `accorcia_silenzi.py`:
+  pause normali al 50% (minimo 0,22 s), pause di suspense al 90%.
+- Gemini a volte legge ad alta voce l'istruzione: controllare sempre con la trascrizione e tagliare prima della
+  prima parola del copione (`trim_style`).
+
+## VOCE UFFICIALE (scelta dall'utente l'8/12/2026) — usala SEMPRE per ogni voice-over
+**Gemini TTS, voce `Algieba`, modello `gemini-3.8-flash-tts`, velocità 1.13** (`reels/assets/voice/voce_reel/settings.json`).
+È il default di `speak.py` (basta non passare `--voice`/`--engine`):
+`python3 .claude/skills/voice-clone/scripts/speak.py --file copione.txt -o voce.wav`
+- Tutto il copione in UNA richiesta (intonazione coerente, quota del piano gratuito).
+- Gemini a volte legge ad alta voce l'istruzione di stile: `speak.py` la taglia da solo con faster-whisper.
+- Chiave: cloud = segreto di rete `generativelanguage.googleapis.com` (header `x-goog-api-key`); PC = variabile
+  `GEMINI_API_KEY`. Mai scriverla nei file del repo (è pubblico).
+- Campione approvato: `reels/output/voci_gemini/2_Algieba.m4a`. La vecchia voce Chatterbox è stata scartata.
 
 Parla italiano, risposte brevi (l'utente è su Android). **Solo la voce dell'utente** o di persone che hanno dato
 consenso esplicito: mai clonare voci di terzi, VIP o creator.
