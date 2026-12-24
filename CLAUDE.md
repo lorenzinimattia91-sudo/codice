@@ -4,6 +4,10 @@ Per qualsiasi Reel, video, copione o voce fuori campo: usa PRIMA la skill `reel-
 (`.claude/skills/reel-studio/SKILL.md`): flusso, regole dell'utente, pipeline e setup.
 Parla in italiano, risposte brevi (l'utente è da telefono).
 
+Per i Reel della **scuola di ballo Sabor Latino Dance Experience** (bachata sensual, bachazouk): usa PRIMA la skill
+`reel-ballo` (`.claude/skills/reel-ballo/SKILL.md`): setup, tono da maestro, voce Gemini Charon, montaggio
+spezzoni di ballo + grafiche animate HyperFrames, consegna entro ~15 minuti, dati di performance.
+
 ## Voce Gemini da qualsiasi ambiente o repo
 La chiave API NON è nel repo (repo pubblico) e non va mai messa in file, chat o zip.
 - Ambiente consigliato: `codice` (la chiave è già salvata come network secret).

@@ -24,6 +24,7 @@ pacchetti Python, ffmpeg, Chromium, HyperFrames. Verifica veloce:
 | Clone/avatar | `ai-avatar` (a pagamento) o `avatar-local` (gratis, SadTalker) |
 | Render HTML→video | `hyperframes`, `hyperframes-cli` |
 | Ritocchi audio/video veloci | `ffmpeg-skill` |
+| **Reel scuola di ballo Sabor Latino** (bachata, concetti tecnici) | `reel-ballo` (regole e pipeline sue, non quelle del negozio) |
 Progetti modello: `reels/progetti/bollette_reali/` (faceless con bollette vere, ultimo approvato),
 `reels/progetti/ads_feste/` (faccia, ADS), `reels/progetti/faccia_simone/`, `reels/progetti/storia_comparatore/`.
 

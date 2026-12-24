@@ -20,3 +20,11 @@ reels/input/
 reels/progetti/*/.hyperframes/
 reels/progetti/*/renders/
 reels/progetti/*/node_modules/
+reels/progetti/*/hf/assets/clips/
+reels/progetti/*/hf/*.mp4
+reels/progetti/*/hf/.hyperframes/
+reels/progetti/*/hf/work-*/
+reels/progetti/*/hf/node_modules/
+reels/progetti/*/hf/.*.hf-transaction-*/
+reels/progetti/*/gfx_v2/*.mp4
+reels/progetti/*/assets/clips/
