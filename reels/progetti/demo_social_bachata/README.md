@@ -8,3 +8,4 @@ Hook (pezzo REALE e continuo, 178,67-184,20 s, giri veloci) -> corpo continuo da
 - **IMPORTANTE, qualita':** i video allegati in chat arrivano ricompressi (122 MB -> 27 MB, 720p). Farsi mandare un link Google Drive. Dal file vero: `hq.sh` (nessun upscale, solo montaggio) e `ver2.sh` (controllo sync e SSIM). `up.py`/`fin.sh` erano per la versione compressa.
 - L'utente ha bocciato la chiusura lenta (inginocchiata): anche il secondo hook va dinamico come il primo e NON deve comparire nel corpo.
 - Copertina: l'utente ha preferito quella dinamica col casque' (`cover2.py`, 67,53 s) al ritratto con sguardo in camera (`cover.py`).
+- Copertina 4K: `upc.py gen` (Real-ESRGAN general, ingresso 720x1280: il piu' fedele ai volti) poi `cover4k.py` e `cover4k.js`.
