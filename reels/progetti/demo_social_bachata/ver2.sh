@@ -4,7 +4,7 @@ ffmpeg -v error -y -threads 1 -t 6.6 -i $V -vf "fps=4,scale=150:266,tile=13x2" -
 ffmpeg -v error -y -threads 1 -ss 110 -i $V -vf "fps=2.7,scale=150:266,tile=13x2" -frames:v 1 v1.jpg &
 for t in 2 3.1 82.1 112.5; do ffmpeg -v error -y -ss $t -i $V -frames:v 1 -vf scale=540:-1 w$t.png; done
 ffmpeg -v error -y -i w2.png -i w3.1.png -i w82.1.png -i w112.5.png -filter_complex hstack=4 W.png
-ffmpeg -v info -ss 50 -t 4 -i $V -ss $(python3 -c 'print(50-5.53333+8.43333)') -t 4 -i hq.mp4 -lavfi "[0:v]setpts=N[a];[1:v]setpts=N[b];[a][b]ssim" -an -f null - 2>&1 | grep -o 'All:[0-9.]*' &
+ffmpeg -v info -ss 49.996 -i $V -ss 52.896 -i hq.mp4 -lavfi "[0:v]trim=end_frame=60,setpts=N/30/TB[a];[1:v]trim=end_frame=60,setpts=N/30/TB[b];[a][b]ssim" -an -f null - 2>&1 | grep -o 'All:[0-9.]*' &
 python3 - <<'P'
 import subprocess,numpy as np
 def a(f,s,d):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(s),'-t',str(d),'-i',f,'-vn','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,np.float32)
