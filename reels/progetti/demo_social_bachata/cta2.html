@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:S;src:url(s1.woff2)}@font-face{font-family:C;src:url(cg.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;background:#070606;overflow:hidden;position:relative;color:#eadfc9;font-family:C}
+#bg{position:absolute;inset:0;background:radial-gradient(760px 560px at 50% 40%,rgba(150,115,70,.17),transparent 75%)}
+.c{position:absolute;left:0;right:0;text-align:center}
+#n{top:620px;font:154px/250px S;color:#efe3cb;height:250px;white-space:nowrap}
+#l{position:absolute;top:886px;left:50%;height:1px;background:#cdb485;transform:translateX(-50%)}
+#s{top:916px;font-size:35px;letter-spacing:.52em;padding-left:.52em;color:#d9cbb0}
+#p{position:absolute;top:1090px;left:50%;width:330px;height:84px;margin-left:-165px;border:1.5px solid #cdb485;border-radius:42px;font-size:33px;line-height:78px;letter-spacing:.34em;padding-left:.34em;text-align:center;overflow:hidden}
+#pf{position:absolute;inset:0;background:#e6d5b2;transform-origin:left}#pt{position:relative}
+#h{top:1200px;font-size:36px;letter-spacing:.05em;color:#cfc2aa}
+.i{position:absolute;top:1300px;width:150px;text-align:center;font-size:27px;letter-spacing:.2em;color:#cfc2aa}svg{width:54px;height:54px;display:block;margin:0 auto 14px;overflow:visible}
+</style><div id=bg></div><div class=c id=n>Mattia y Tonia</div><div id=l></div><div class=c id=s>BACHATA SENSUAL</div>
+<div id=p><div id=pf></div><span id=pt>SEGUI</span></div><div class=c id=h></div>
+<div class=i id=i1 style="left:375px"><svg viewBox="0 0 24 24"><path id=hp d="M12 21s-7.500-4.700-10-9.300C.4 8.200 2 4 6 4c2.500 0 4.300 1.300 6 3.500C13.700 5.300 15.500 4 18 4c4 0 5.600 4.200 4 7.700C19.500 16.300 12 21 12 21z" stroke="#d9c69c" stroke-width=1 /></svg>like</div>
+<div class=i id=i2 style="left:555px"><svg viewBox="0 0 24 24" id=sp><g fill=none stroke="#d9c69c" stroke-width=1 stroke-linejoin=round><path d="M22 3 2.500 9.500 10.500 13 14.500 21.500z"/><path d="M22 3 10.500 13"/></g></svg>share</div>
+<script>const $=i=>document.getElementById(i),cl=x=>Math.min(1,Math.max(0,x)),io=x=>{x=cl(x);return x*x*(3-2*x)},eo=x=>1-(1-cl(x))**3;
+$('h').textContent=decodeURIComponent(location.hash.slice(1));
+window.F=t=>{const w=io((t-.15)/1.5)*92+4;$('n').style.webkitMaskImage=`linear-gradient(100deg,#000 ${w-7}%,transparent ${w+3}%)`;$('n').style.transform=`scale(${1+.006*t})`;
+$('l').style.width=eo((t-1.2)/.9)*420+'px';const s=eo((t-1.4)/.9);$('s').style.opacity=s;$('s').style.letterSpacing=(.72-.2*s)+'em';
+[['p',1.9],['h',2.1],['i1',2.3],['i2',2.4]].forEach(([k,a])=>{const u=eo((t-a)/.6);$(k).style.opacity=u;$(k).style.transform=`translateY(${(1-u)*18}px)`});
+const f=io((t-3)/.45);$('pf').style.transform=`scaleX(${f})`;$('pt').style.color=f>.5?'#15100a':'#eadfc9';
+const l=cl((t-3.5)/.2);$('hp').setAttribute('fill',`rgba(196,52,60,${l})`);$('hp').ownerSVGElement.style.transform=`scale(${1+.16*Math.sin(Math.PI*cl((t-3.45)/.4))})`;
+const g=Math.sin(Math.PI*cl((t-3.9)/.5));$('sp').style.transform=`translate(${g*10}px,${-g*10}px)`;
+$('bg').style.opacity=eo(t/1.5);document.body.style.filter=t>4.8?`brightness(${cl(1-(t-4.8)/.5)})`:'none'}</script>
