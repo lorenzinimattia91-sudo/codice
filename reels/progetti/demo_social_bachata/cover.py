@@ -1,9 +1,10 @@
 import cv2,numpy as np
 im=cv2.imread('cv8/08.png').astype(np.float32)/255;k=cv2.erode(cv2.imread('cv8/mask.png',0),np.ones((5,5)))
-R=np.zeros_like(k);cv2.fillPoly(R,[np.array([(395,390),(620,390),(660,560),(600,500),(560,474),(500,474),(496,487),(466,487),(460,506),(425,560),(395,560)])],1)
-L=cv2.GaussianBlur(im.max(2),(0,0),1.2);bad=cv2.dilate(((L>.30)&(R>0)).astype(np.uint8),np.ones((7,7)))&R
-k[bad>0]=0;_,lb,st,_=cv2.connectedComponentsWithStats((k>127).astype(np.uint8));k[(lb!=1+st[1:,4].argmax())]=0
-m=cv2.GaussianBlur(k,(0,0),2.2).astype(np.float32)[...,None]/255
+# attaccatura reale dei capelli: sopra la linea si toglie il logo dello sfondo, sotto non si tocca nulla
+A=[(404,548),(413,532),(421,513),(433,501),(451,491),(470,483),(488,478),(500,468),(512,461),(530,464),(548,467),(562,464),(575,472),(590,480),(605,497),(622,508)]
+k=cv2.imread('cv8/mask.png',0);R=np.zeros_like(k);cv2.fillPoly(R,[np.array(A+[(622,395),(380,395),(380,585),(396,585)])],1)
+B=np.zeros_like(k);cv2.fillPoly(B,[np.array(A[2:]+[(600,560),(440,560)])],255);k=np.maximum(cv2.erode(k,np.ones((5,5))),B);k[R>0]=0
+m=cv2.GaussianBlur(k,(0,0),1.8).astype(np.float32)[...,None]/255
 yy,xx=np.mgrid[0:1920,0:1080].astype(np.float32)
 lum=im.mean(2,keepdims=True)
 bg=np.clip((lum+(im-lum)*.75)*np.array([.86,.95,1.10],np.float32),0,1);w=(1-cv2.dilate(m[...,0],np.ones((13,13))))[...,None]+1e-3
