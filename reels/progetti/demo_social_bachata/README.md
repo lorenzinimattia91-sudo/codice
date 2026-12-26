@@ -5,3 +5,4 @@ Hook (pezzo REALE e continuo, 178,67-184,20 s, giri veloci) -> corpo continuo da
 - `up.py`: upscale AI su CPU (OpenVINO bf16 + realesr-animevideov3, pesi da github xinntao/Real-ESRGAN in `dl/`), ~5 fps.
 - `cta2.html`/`cta2.js`: finale fine, firma in corsivo Pinyon Script. L'utente ha bocciato la versione dorata enorme: "fine, luxury, non pacchiana".
 - `fin.sh`: monta tutto (serve `in.mp4`, non nel repo).
+- **IMPORTANTE, qualita':** i video allegati in chat arrivano ricompressi (122 MB -> 27 MB, 720p). Farsi mandare un link Google Drive. Dal file vero: `hq.sh` (nessun upscale, solo montaggio) e `ver2.sh` (controllo sync e SSIM). `up.py`/`fin.sh` erano per la versione compressa.
