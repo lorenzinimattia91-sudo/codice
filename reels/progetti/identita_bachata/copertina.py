@@ -22,17 +22,35 @@ for k in range(3):
     d.arc([-800 + k*30, 1560 + k*25, 400 + k*30, 2760], 270, 360, fill=GOLD + (110 - k*30,), width=4)
     d.arc([620 - k*30, -650 - k*25, 1800 - k*30, 520], 90, 180, fill=GOLD + (110 - k*30,), width=4)
 im.alpha_composite(L)
-# impronta digitale
-L = layer(); d = ImageDraw.Draw(L); cx, cy = 540, 560
-for k in range(10):
-    r = 36 + k*30
-    rot = k*37
-    for s, e in [(0, 250), (275, 340)]:
-        d.arc([cx - r*0.78, cy - r, cx + r*0.78, cy + r], s + rot, e + rot, fill=GOLD, width=13)
-glow(L, 26)
+# ballerini: copie grigie che sfumano + uno solo oro, grande, luminoso (identità)
+def dancer(d, x, gy, s, col, w):
+    top = gy - 330*s
+    d.ellipse([x-30*s, top, x+30*s, top+60*s], fill=col)
+    d.line([(x, top+70*s), (x, top+190*s)], fill=col, width=w)
+    d.line([(x, top+190*s), (x-55*s, top+330*s)], fill=col, width=w)
+    d.line([(x, top+190*s), (x+40*s, top+260*s), (x+20*s, top+330*s)], fill=col, width=w)
+    d.line([(x, top+95*s), (x-90*s, top+20*s)], fill=col, width=w)
+    d.line([(x, top+95*s), (x+95*s, top+150*s)], fill=col, width=w)
+L = layer(); d = ImageDraw.Draw(L)
+for k, (x, a) in enumerate([(130, 60), (290, 110), (790, 110), (950, 60)]):
+    dancer(d, x, 860, 1.0, (150, 150, 150, a), 18)
+im.alpha_composite(L)
+L = layer(); d = ImageDraw.Draw(L)
+x, gy, sc, col, w = 540, 900, 1.75, GOLD + (255,), 30
+top = gy - 330*sc
+d.ellipse([x-30*sc, top, x+30*sc, top+60*sc], fill=col)
+d.line([(x, top+70*sc), (x+10*sc, top+190*sc)], fill=col, width=w)
+d.line([(x+10*sc, top+190*sc), (x-70*sc, top+250*sc), (x-40*sc, top+330*sc)], fill=col, width=w, joint="curve")
+d.line([(x+10*sc, top+190*sc), (x+70*sc, top+330*sc)], fill=col, width=w)
+d.line([(x, top+95*sc), (x+70*sc, top+20*sc), (x+110*sc, top-60*sc)], fill=col, width=w, joint="curve")
+d.line([(x, top+95*sc), (x-80*sc, top+40*sc), (x-150*sc, top-20*sc)], fill=col, width=w, joint="curve")
+glow(L, 34)
+L2 = layer(); d2 = ImageDraw.Draw(L2)
+d2.ellipse([300, 860, 780, 940], fill=GOLD + (70,))
+im.alpha_composite(L2.filter(ImageFilter.GaussianBlur(20)))
 # connettore tratteggiato
 L = layer(); d = ImageDraw.Draw(L)
-pts = [(540 + 40*math.sin(t/9), 920 + t*1.6) for t in range(0, 70)]
+pts = [(540 + 40*math.sin(t/9), 950 + t*1.2) for t in range(0, 70)]
 for i in range(0, len(pts) - 2, 4):
     d.line([pts[i], pts[i+2]], fill=(255, 255, 255, 170), width=6)
 im.alpha_composite(L)
@@ -45,7 +63,7 @@ def ctext(y, t, f, fill, g=False):
     if g:
         gl = L.filter(ImageFilter.GaussianBlur(14)); im.alpha_composite(gl)
     im.alpha_composite(L)
-ctext(1060, "La domanda che conta:", pf(80), (255, 255, 255))
+ctext(1060, "Tu che balli bachata:", pf(84), (255, 255, 255))
 ctext(1170, "COSA RESTA", blk(116), GOLD, True)
 ctext(1300, "DEL TUO MODO", blk(116), GOLD, True)
 ctext(1430, "DI BALLARE?", blk(116), GOLD, True)
