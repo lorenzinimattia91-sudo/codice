@@ -197,3 +197,11 @@ SUOLO / MUSICA / PARTNER.
   in Inter Black oro, sottolineatura, pulsante "GUARDA IL REEL". Script: identita_bachata/copertina.py.
 - Clip da Google Drive: `pip install gdown; gdown --folder <url>` (cartella condivisa con link).
   Poi `prep.py` ritaglia solo i pezzi usati (velocità, zoom in/out/punch, flash agli stacchi in build.py).
+
+### Risultati Reel 3 ("Identità artistica", 1:27, collab bachata_loverssss_official + altri 4 — NON bachata_sensual_roma)
+- ~1 h (pubblicato ~21:35): 775 views (348 account), tempo medio 12 s (vs 17-19), 18 like, 12 commenti, 6 repost,
+  6 salvataggi, 0 follow. Salti 46,9% (migliore di sempre), condivisioni 2,4%, salvataggi 1,4%, repost 1,4%,
+  commenti 2,9% (altissimi, effetto domanda in caption), like 4,3% (unica "inferiore"). Badge "hook accattivante".
+  Curva sopra la media del profilo. Ansia dell'utente alla prima ora: confrontare sempre alla STESSA ora
+  (Reel 1 a 90 min: 847) e guardare le %, non i numeri assoluti.
+  Tema "critico" (non copiare) = meno like, molti più commenti.
