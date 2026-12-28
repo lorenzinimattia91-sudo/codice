@@ -35,6 +35,21 @@ SCENES = [
  ("gfx", 79.6, TOTAL, "logo", [(80.6, "La tua danza.", "i", GREY, ""), (81.4, "LA TUA IDENTITÀ", "b", GOLD, "")]),
 ]
 
+import json as _json
+_ANC = _json.load(open("timemap.json"))
+def M(t):
+    """tempo sulla voce vecchia -> tempo sulla voce nuova (interpolazione sugli ancoraggi parola per parola)"""
+    if t >= _ANC[-1][0]: return round(_ANC[-1][1] + (t - _ANC[-1][0]), 2)
+    for (a0, b0), (a1, b1) in zip(_ANC, _ANC[1:]):
+        if a0 <= t <= a1: return round(b0 + (t - a0) * (b1 - b0) / (a1 - a0 or 1), 2)
+    return t
+TOTAL = M(TOTAL)
+def _remap(sc):
+    if sc[0] == "clip":
+        k, a, b, cn, ms, r, z, L = sc; return (k, M(a), M(b), cn, ms, r, z, [(M(t),) + tuple(x) for (t, *x) in L])
+    k, a, b, kind, L = sc; return (k, M(a), M(b), kind, [(M(t),) + tuple(x) for (t, *x) in L])
+SCENES = [_remap(sc) for sc in SCENES]
+
 FX = {6: None}
 
 
@@ -257,7 +272,7 @@ def gfx(kind, c, o):
         js += f'tl.to("#{c} svg.g",{{filter:"drop-shadow(0 0 18px #FFC23B)",duration:.6}},{A(2.5)});'
         return svg(inner), js
     if kind == "cta":
-        items = [("↗", "CONDIVIDI", 74.0), ("💬", "COMMENTA", 75.2), ("＋", "SEGUIMI", 76.9)]
+        items = [("↗", "CONDIVIDI", M(74.0)), ("💬", "COMMENTA", M(75.2)), ("＋", "SEGUIMI", M(76.9))]
         inner, js = "", ""
         for k, (ic, tx, t) in enumerate(items):
             y = 90 + k * 180
@@ -296,7 +311,7 @@ def fx(kind, c, o, d):
     return "", ""
 
 
-FXMAP = {11.6: "spark", 61.3: "spark", 35.0: "bubble"}
+FXMAP = {M(11.6): "spark", M(61.3): "spark", M(35.0): "bubble"}
 
 
 def lines_html(c, lines, y0, js, seg_end):
