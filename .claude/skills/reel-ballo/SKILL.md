@@ -165,6 +165,8 @@ SUOLO / MUSICA / PARTNER.
   Plateau notturno dopo ~12-13 h, poi ripresa lenta al mattino (come Reel 1). Follow quasi raddoppiati di notte (28→48):
   i follow arrivano in ritardo, dopo che la gente rivede/visita il profilo. Reel 2 ≈ 2x il Reel 1 su tutte le metriche.
 
+- Reel 2 a ~10 giorni: >35k views, >1.300 like, ~400 condivisioni, ~150 follow; continua a ricevere like e condivisioni.
+
 ### Reel 1 di lungo periodo (~38 h, mentre girava il Reel 2)
 - 10.075 views (7.785 account), 17 s, 363 like, 14 commenti, 52 repost, 130 salvataggi, 41 follow.
   Da 6.952 a 25 h → 10.075: il Reel 2 ha trascinato il Reel 1 (chi visita il profilo guarda anche l'altro).
