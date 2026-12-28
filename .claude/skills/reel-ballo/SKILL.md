@@ -205,3 +205,5 @@ SUOLO / MUSICA / PARTNER.
   Curva sopra la media del profilo. Ansia dell'utente alla prima ora: confrontare sempre alla STESSA ora
   (Reel 1 a 90 min: 847) e guardare le %, non i numeri assoluti.
   Tema "critico" (non copiare) = meno like, molti più commenti.
+- ~1,5 h (23:08): 1.003 views (468 account), 27 like, 13 commenti, 11 repost, 8 salvataggi, 0 follow, 12 s.
+  TUTTE le % sopra media (like salito a 4,8% "superiore", condivisioni 3,2%, repost 2,0%). Curva ~2x la media profilo.
