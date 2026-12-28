@@ -180,3 +180,18 @@ SUOLO / MUSICA / PARTNER.
 - Reel 2 a ~48 h (19 dic 13:30): 21.190 views (17.267 account), tempo medio 19 s (salito), 817 like, 39 commenti,
   121 repost, 190 salvataggi, 78 follow. Non follower ~18 mila views. Curva in appiattimento dal 2° giorno sera.
   Bilancio: Reel 2 ≈ 2x Reel 1 a 48 h (Reel 1 ~10k). Benchmark per i prossimi: obiettivo >20k views e >75 follow in 48 h.
+
+## 8. Lezioni dal Reel 3 ("Identità artistica")
+- **Mai incollare pezzi di voce senza verificarne il volume**: l'inizio era MUTO (concat sbagliato) e il reel
+  "sembra muto, la gente scrolla". Dopo ogni montaggio voce: `ffmpeg -i voce.wav -t 3 -af volumedetect -f null -`.
+  Meglio: rigenerare TUTTO il testo in una sola chiamata e tagliare solo il prefisso di stile.
+- **Il tono di Charon varia tra una generazione e l'altra.** Riferimento approvato = Reel 2, F0 mediana ≈ 90 Hz.
+  Il Reel 3 v1 era a 104 Hz ("non profonda come le altre"). Misura con librosa.pyin (fmin 60, fmax 250) e
+  scegli/genera la take più vicina a 90 Hz (fai 2 take in parallelo). Il pitch-shift è l'ultima risorsa.
+- Per cambiare la voce senza rifare il montaggio: allinea parola per parola vecchia→nuova (difflib sulle parole
+  trascritte) → `hf/timemap.json`, e in build.py rimappa tutti i tempi con `M(t)` (vedi identita_bachata/hf/build.py).
+- **Copertina: SOLO GRAFICA, niente foto** (stile Reel 1-2): sfondo rosso scuro radiale, simbolo oro grande e
+  CHIARO a colpo d'occhio (l'impronta digitale non si capiva), riga in corsivo "Tu che balli bachata:" + domanda
+  in Inter Black oro, sottolineatura, pulsante "GUARDA IL REEL". Script: identita_bachata/copertina.py.
+- Clip da Google Drive: `pip install gdown; gdown --folder <url>` (cartella condivisa con link).
+  Poi `prep.py` ritaglia solo i pezzi usati (velocità, zoom in/out/punch, flash agli stacchi in build.py).
