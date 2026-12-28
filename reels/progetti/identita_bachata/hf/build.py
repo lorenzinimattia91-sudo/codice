@@ -1,36 +1,38 @@
 #!/usr/bin/env python3
-"""Reel 2 "Less is more · Intenzione · Presenza" — tutto in HyperFrames: clip dell'utente + grafiche animate + voce + musica.
+"""Reel 3 "Identità artistica" — tutto in HyperFrames: clip dell'utente + grafiche animate + voce + musica.
 Tempi = assets/voce.wav (voce_final). Rilancia: python3 build.py && npx --yes hyperframes@0.10.17 render -o reel.mp4
 """
 W, H = 1080, 1920
 GOLD, RED, WHITE, GREY = "#FFC23B", "#E3262F", "#FFFFFF", "#BDBDBD"
-TOTAL = 104.6
 
 # line: (t_assoluto, testo, stile b|i|s, colore, flag) flag: "new" = nuova pagina (le righe prima escono), "strike" = barrata dopo 0.6 s
+TOTAL = 82.6
+# clip: ("clip", a, b, sorgente cN, inizio sorgente, velocità, zoom, righe)  zoom: in|out|punch|none
 SCENES = [
- ("clip", 0.0, 2.0, 6, 0.3, 1.0, [(0.1, "Quando balli Bachata…", "i", WHITE, "")]),
- ("gfx", 2.0, 4.5, "eyes", [(2.0, "NON PENSARE A QUANTI TI GUARDANO", "b", WHITE, ""), (3.1, "PENSA A CHI HAI DAVANTI", "b", GOLD, "new")]),
- ("clip", 4.5, 9.1, 5, 0.0, 0.84, [(4.8, "Non ricorderà quanto sei stato bravo.", "i", WHITE, ""), (7.5, "Ricorderà", "i", WHITE, "new"), (7.9, "COME L'HAI FATTA SENTIRE", "b", GOLD, "")]),
- ("gfx", 9.1, 13.6, "less", [(9.2, "Un principio che spesso dimentichiamo:", "i", GREY, ""), (11.8, "LESS IS MORE", "b", GOLD, ""), (13.1, "meno è meglio", "i", WHITE, "")]),
- ("clip", 13.6, 18.2, 4, 0.0, 1.0, [(13.7, "Va ben oltre", "i", WHITE, ""), (16.8, "IL NUMERO DI FIGURE", "b", GOLD, "")]),
- ("gfx", 18.2, 22.0, "question", [(18.3, "La prima domanda:", "i", GREY, ""), (20.3, "PER CHI STO BALLANDO?", "b", GOLD, "")]),
- ("clip", 22.0, 29.2, 6, 4.0, 1.0, [(22.1, "Oggi balliamo per", "i", WHITE, ""), (23.6, "MOSTRARCI", "b", RED, ""),
-   (24.7, "per l'EGO", "s", WHITE, "new"), (25.7, "per chi ci guarda", "s", WHITE, ""), (26.7, "per il PUBBLICO", "s", WHITE, ""), (28.2, "per una TELECAMERA", "b", RED, "")]),
- ("gfx", 29.2, 35.8, "bubble", [(29.3, "La pista non è un", "i", WHITE, ""), (30.5, "PALCOSCENICO", "b", RED, "strike"), (31.5, "È uno spazio in cui esistiamo", "i", WHITE, "new"), (34.9, "SOLTANTO NOI DUE", "b", GOLD, "")]),
- ("clip", 35.8, 39.4, 2, 3.4, 1.0, [(35.9, "UNA BOLLA", "b", GOLD, ""), (36.6, "tutto il resto perde importanza", "i", WHITE, "")]),
- ("gfx", 39.4, 42.7, "intent", [(39.5, "Il secondo concetto:", "i", GREY, ""), (41.7, "L'INTENZIONE", "b", GOLD, "")]),
- ("clip", 42.7, 47.8, 4, 6.0, 1.0, [(42.8, "Non è…", "i", WHITE, ""), (43.1, "la figura più difficile", "s", WHITE, "strike"), (44.2, "la più spettacolare", "s", WHITE, "strike"), (45.6, "la più di moda", "s", WHITE, "strike")]),
- ("clip", 47.8, 56.0, 3, 0.0, 1.0, [(47.8, "È ciò che mettiamo", "i", WHITE, ""), (48.6, "DENTRO OGNI GESTO", "b", GOLD, ""),
-   (50.5, "una pausa", "i", WHITE, "new"), (51.2, "un cambio di peso", "i", WHITE, ""), (52.2, "una mano che accompagna", "i", WHITE, ""), (53.7, "un movimento semplicissimo", "i", GOLD, "")]),
- ("gfx", 56.0, 62.4, "special", [(56.1, "possono diventare", "i", WHITE, ""), (56.7, "STRAORDINARI", "b", GOLD, ""), (57.8, "se l'intenzione è far sentire l'altra persona…", "i", GREY, "")]),
- ("clip", 62.4, 67.5, 1, 0.0, 1.0, [(62.5, "Chi balla da tanti anni", "i", WHITE, ""), (63.5, "lo ha già vissuto", "i", WHITE, ""), (66.1, "senza grandi acrobazie…", "i", GREY, "new")]),
- ("clip", 67.5, 71.6, 2, 7.0, 1.0, [(68.8, "riescono a emozionarti", "i", WHITE, ""), (71.0, "fino ai BRIVIDI", "b", GOLD, "")]),
- ("clip", 71.6, 79.2, 4, 10.5, 0.8, [(71.7, "E altre…", "i", WHITE, ""), (72.4, "tecnicamente impeccabili", "s", WHITE, ""), (75.3, "«WOW, CHE BELLO!»", "b", WHITE, "new"), (77.7, "…e dentro non rimane molto", "i", GREY, "")]),
- ("gfx", 79.2, 83.4, "versus", []),
- ("clip", 83.4, 90.5, 3, 5.8, 0.9, [(83.5, "Smetti di ballare per essere", "i", WHITE, ""), (85.1, "AMMIRATO", "b", RED, "strike"), (86.2, "Balla per", "i", WHITE, "new"), (87.7, "FAR SENTIRE QUALCOSA", "b", GOLD, ""), (89.5, "…e accade una magia", "i", GOLD, "")]),
- ("gfx", 90.5, 96.4, "audience", [(90.6, "Il pubblico, se c'è, se ne accorge.", "i", WHITE, ""), (92.6, "Ma non è più il motivo per cui balli.", "i", GREY, ""), (94.0, "NON BALLARE PER GLI OCCHI", "b", RED, "new"), (95.3, "DI QUALCUNO", "b", RED, "")]),
- ("clip", 96.4, 99.1, 1, 3.3, 1.0, [(96.5, "BALLA PER LASCIARE QUALCOSA", "b", GOLD, ""), (97.6, "dentro la persona che hai tra le braccia", "i", WHITE, "")]),
- ("gfx", 99.1, TOTAL, "logo", [(101.3, "Non imparare soltanto a ballare.", "i", GREY, ""), (102.8, "IMPARA A SENTIRE", "b", GOLD, "")]),
+ ("clip", 0.0, 2.3, 4, 37.5, 0.6, "in", [(0.05, "COSA RESTA", "b", WHITE, ""), (0.6, "DEL TUO MODO", "b", WHITE, ""), (1.1, "DI BALLARE?", "b", GOLD, "")]),
+ ("gfx", 2.3, 4.7, "refs", [(2.5, "Tutti abbiamo", "i", WHITE, ""), (3.2, "DEI RIFERIMENTI", "b", GOLD, "")]),
+ ("clip", 4.7, 8.0, 5, 17.0, 1.0, "out", [(5.1, "Ammirare è naturale", "i", WHITE, ""), (7.0, "lasciarsi ISPIRARE", "b", GOLD, "")]),
+ ("gfx", 8.0, 11.6, "copies", [(8.0, "Ma quando l'ammirazione diventa", "i", WHITE, ""), (9.3, "EMULAZIONE", "b", RED, ""), (10.5, "perdiamo l'UNICITÀ", "b", GOLD, "new")]),
+ ("clip", 11.6, 14.4, 6, 6.0, 0.6, "in", [(11.9, "L'UNICITÀ", "b", GOLD, ""), (12.9, "racconta l'artista", "i", WHITE, "")]),
+ ("gfx", 14.4, 19.0, "transform", [(14.5, "Prendi ciò che ti", "i", WHITE, ""), (14.9, "EMOZIONA", "b", GOLD, ""), (17.4, "trasformalo in qualcosa di NUOVO", "b", WHITE, "new")]),
+ ("clip", 19.0, 25.0, 2, 88.0, 1.0, "punch", [(19.2, "Creare non è", "i", WHITE, ""), (20.7, "RIPRODURRE", "b", RED, ""),
+   (21.5, "un movimento", "s", WHITE, "newstrike"), (22.4, "una figura", "s", WHITE, "strike"), (23.0, "uno stile", "s", WHITE, "strike"), (23.6, "visto fare a qualcun altro", "i", GREY, "")]),
+ ("clip", 25.0, 27.7, 9, 35.0, 1.25, "punch", [(25.1, "SPERIMENTARE", "b", GOLD, ""), (26.3, "CERCARE", "b", WHITE, ""), (27.0, "SBAGLIARE", "b", RED, "")]),
+ ("clip", 27.7, 30.4, 14, 20.0, 0.75, "in", [(27.8, "SCOPRIRE", "b", GOLD, ""), (28.7, "un modo di muoverti", "i", WHITE, ""), (29.9, "DAVVERO TUO", "b", GOLD, "")]),
+ ("gfx", 30.4, 35.0, "art", [(30.5, "Un quadro rivela il pittore", "i", WHITE, ""), (33.0, "un romanzo lo scrittore", "i", WHITE, "")]),
+ ("clip", 35.0, 37.6, 9, 50.5, 0.6, "in", [(35.0, "il tuo modo di ballare", "i", WHITE, ""), (36.4, "RACCONTA TE", "b", GOLD, "")]),
+ ("clip", 37.6, 42.4, 1, 56.0, 1.0, "out", [(37.6, "ATTENZIONE", "b", RED, ""), (38.4, "puoi diventare così legato", "i", WHITE, "new"), (39.5, "al tuo riferimento…", "i", WHITE, ""),
+   (41.0, "da DIPENDERE dalla sua identità", "b", RED, "")]),
+ ("gfx", 42.4, 46.8, "fall", [(42.5, "E quando cambia, cade,", "i", WHITE, ""), (43.8, "passa di moda…", "i", WHITE, ""), (45.0, "COSA RESTA?", "b", GOLD, "new")]),
+ ("gfx", 46.8, 50.5, "trend", [(46.8, "Seguire ogni", "i", WHITE, ""), (47.3, "TENDENZA", "b", RED, "")]),
+ ("clip", 50.5, 54.0, 10, 34.0, 1.5, "punch", [(50.5, "cambiare per assomigliare", "i", WHITE, ""), (51.6, "significa NON COSTRUIRE", "b", RED, ""), (52.8, "MAI QUALCOSA DI TUO", "b", RED, "")]),
+ ("clip", 54.0, 56.6, 8, 40.0, 0.8, "in", [(54.1, "Un'identità artistica", "i", WHITE, ""), (55.4, "può piacere… oppure no", "i", GREY, "")]),
+ ("gfx", 56.6, 61.3, "fans", [(57.0, "MILIONI DI FAN", "b", WHITE, ""), (58.3, "o poche decine che", "i", GREY, "new"), (59.8, "SI RICONOSCONO", "b", GOLD, "")]),
+ ("clip", 61.3, 64.6, 14, 38.0, 0.7, "punch", [(61.3, "una differenza enorme", "i", WHITE, ""), (62.6, "È TUA.", "b", GOLD, "new"), (63.3, "È VERA.", "b", GOLD, ""), (63.9, "È REALE.", "b", GOLD, "")]),
+ ("clip", 64.6, 68.4, 3, 44.0, 0.8, "out", [(64.6, "Chi si innamora della tua danza", "i", WHITE, ""), (66.4, "non lo fa perché sai", "i", WHITE, ""), (67.4, "COPIARE", "b", RED, "strike")]),
+ ("gfx", 68.4, 73.3, "finger", [(68.5, "ma perché riconosce", "i", WHITE, ""), (70.8, "qualcosa che appartiene", "i", WHITE, ""), (71.9, "SOLTANTO A TE", "b", GOLD, "")]),
+ ("gfx", 73.3, 79.6, "cta", [(73.3, "Se sei d'accordo…", "i", WHITE, "")]),
+ ("gfx", 79.6, TOTAL, "logo", [(80.6, "La tua danza.", "i", GREY, ""), (81.4, "LA TUA IDENTITÀ", "b", GOLD, "")]),
 ]
 
 FX = {6: None}
@@ -150,6 +152,121 @@ def gfx(kind, c, o):
             js += f'tl.fromTo("#{c}e{k}",{{opacity:0,y:30}},{{opacity:.9,y:0,duration:.3}},{A(0.2 + k * .08)});'
             js += f'tl.to("#{c}e{k}",{{opacity:.1,duration:.5}},{A(2.0)});'
         return svg(inner), js
+
+    if kind == "refs":
+        inner = (f'{fig(c+"a", 360, 560, .9)}<g id="{c}id">{fig(c+"b", 720, 520, 1.1, col=GOLD, face=-1)}</g>'
+                 f'<rect id="{c}pd" x="610" y="520" width="220" height="40" rx="8" fill="#3a2a10" stroke="{GOLD}" stroke-width="4"/>'
+                 + "".join(f'<path id="{c}st{k}" d="M{x} {y-26} L{x+8} {y-8} L{x+27} {y-8} L{x+12} {y+4} L{x+18} {y+24} L{x} {y+12} L{x-18} {y+24} L{x-12} {y+4} L{x-27} {y-8} L{x-8} {y-8} Z" fill="{GOLD}"/>'
+                           for k, (x, y) in enumerate([(640, 150), (720, 90), (800, 150)])))
+        js = (f'tl.fromTo("#{c}a",{{opacity:0,x:-80}},{{opacity:1,x:0,duration:.4}},{A(0.05)});'
+              f'tl.fromTo("#{c}id,#{c}pd",{{opacity:0,y:60}},{{opacity:1,y:0,duration:.45,ease:"back.out(1.8)"}},{A(0.2)});')
+        for k in range(3):
+            js += f'tl.fromTo("#{c}st{k}",{{scale:0,transformOrigin:"center"}},{{scale:1,duration:.3,ease:"back.out(3)"}},{A(0.7 + k * .15)});'
+        return svg(inner), js
+    if kind == "copies":
+        inner = "".join(f'<g id="{c}k{k}" opacity="0">{fig(c+"f"+str(k), 240 + k * 150, 560, .75, col="#8a8a8a")}</g>' for k in range(5))
+        inner += f'<g id="{c}u" opacity="0">{fig(c+"g", 540, 560, 1.15, col=GOLD)}</g>'
+        js = ""
+        for k in range(5):
+            js += f'tl.fromTo("#{c}k{k}",{{opacity:0,x:{540-(240+k*150)}}},{{opacity:1,x:0,duration:.45,ease:"power3.out"}},{A(0.9 + k * .06)});'
+            js += f'tl.to("#{c}k{k}",{{opacity:.15,duration:.4}},{A(2.4)});'
+        js += f'tl.fromTo("#{c}u",{{opacity:0,scale:.6,transformOrigin:"540px 560px"}},{{opacity:1,scale:1,duration:.5,ease:"back.out(2)"}},{A(2.5)});'
+        return svg(inner), js
+    if kind == "transform":
+        inner = (heart(f"{c}h", 270, 300, 1.3)
+                 + f'<path id="{c}p" d="M540 150 L650 430 L430 430 Z" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="6"/>'
+                 + f'<path id="{c}a1" d="M350 300 L420 300" stroke="{GOLD}" stroke-width="8" stroke-dasharray="80" stroke-dashoffset="80"/>'
+                 + f'<path id="{c}a2" d="M660 300 L730 300" stroke="{GOLD}" stroke-width="8" stroke-dasharray="80" stroke-dashoffset="80"/>'
+                 + "".join(f'<line id="{c}r{k}" x1="810" y1="300" x2="{810 + 55*__import__("math").cos(k*0.785):.0f}" y2="{300 + 55*__import__("math").sin(k*0.785):.0f}" stroke="{GOLD}" stroke-width="10" stroke-linecap="round"/>' for k in range(8))
+                 + f'<circle id="{c}n" cx="810" cy="300" r="34" fill="{GOLD}"/>'
+                 + f'<text x="270" y="520" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="{GREY}">EMOZIONE</text>'
+                 + f'<text x="540" y="520" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" fill="{GREY}">SENSIBILITÀ</text>'
+                 + f'<text id="{c}tn" x="810" y="520" text-anchor="middle" font-family="Inter" font-weight="810" font-size="30" fill="{GOLD}">NUOVO</text>')
+        js = (f'tl.fromTo("#{c}h",{{scale:0,transformOrigin:"270px 300px"}},{{scale:1,duration:.4,ease:"back.out(2.5)"}},{A(0.4)});'
+              f'tl.to("#{c}a1",{{strokeDashoffset:0,duration:.4}},{A(1.3)});'
+              f'tl.fromTo("#{c}p",{{opacity:0,rotation:-20,transformOrigin:"540px 330px"}},{{opacity:1,rotation:0,duration:.5}},{A(1.5)});'
+              f'tl.to("#{c}p",{{fill:"rgba(255,194,59,.3)",duration:.4}},{A(2.0)});'
+              f'tl.to("#{c}a2",{{strokeDashoffset:0,duration:.4}},{A(2.4)});'
+              f'tl.fromTo("#{c}n,#{c}tn",{{scale:0,transformOrigin:"810px 300px"}},{{scale:1,duration:.4,ease:"back.out(3)"}},{A(2.8)});')
+        for k in range(8):
+            js += f'tl.fromTo("#{c}r{k}",{{opacity:0,scale:.2,transformOrigin:"810px 300px"}},{{opacity:1,scale:1,duration:.35}},{A(3.0 + k*.03)});'
+        return svg(inner), js
+    if kind == "art":
+        inner = (f'<g id="{c}q"><rect x="170" y="110" width="320" height="320" rx="6" fill="#1b1208" stroke="{GOLD}" stroke-width="12"/>'
+                 f'<path id="{c}b1" d="M210 340 C 280 180, 340 380, 450 170" stroke="{RED}" stroke-width="22" fill="none" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600"/>'
+                 f'<path id="{c}b2" d="M210 220 C 300 270, 360 140, 450 320" stroke="{GOLD}" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600"/></g>'
+                 f'<g id="{c}bk"><path d="M600 130 L750 155 L750 410 L600 385 Z" fill="#2b2b2b" stroke="#fff" stroke-width="5"/>'
+                 f'<path d="M750 155 L900 130 L900 385 L750 410 Z" fill="#333" stroke="#fff" stroke-width="5"/>'
+                 + "".join(f'<line id="{c}w{k}" x1="{620 if k<4 else 770}" y1="{200 + (k%4)*50}" x2="{735 if k<4 else 885}" y2="{205 + (k%4)*50}" stroke="{GOLD}" stroke-width="7" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>' for k in range(8))
+                 + '</g>' + f'<text x="330" y="500" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#fff">PITTORE</text>'
+                 f'<text x="750" y="500" text-anchor="middle" font-family="Inter" font-weight="900" font-size="40" fill="#fff">SCRITTORE</text>')
+        js = (f'tl.fromTo("#{c}q",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.4}},{A(0.05)});'
+              f'tl.to("#{c}b1",{{strokeDashoffset:0,duration:.9,ease:"power2.inOut"}},{A(0.6)});'
+              f'tl.to("#{c}b2",{{strokeDashoffset:0,duration:.8,ease:"power2.inOut"}},{A(1.3)});'
+              f'tl.fromTo("#{c}bk",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.4}},{A(2.3)});')
+        for k in range(8):
+            js += f'tl.to("#{c}w{k}",{{strokeDashoffset:0,duration:.22}},{A(2.7 + k*.17)});'
+        return svg(inner), js
+    if kind == "fall":
+        inner = (f'<g id="{c}id">{fig(c+"b", 700, 420, 1.0, col=GOLD, face=-1)}<rect x="590" y="420" width="220" height="40" rx="8" fill="#3a2a10" stroke="{GOLD}" stroke-width="4"/></g>'
+                 f'<g id="{c}fo">{fig(c+"a", 330, 560, .9)}</g>'
+                 f'<text id="{c}q" x="330" y="190" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="200" fill="{GOLD}" opacity="0">?</text>')
+        js = (f'tl.fromTo("#{c}id,#{c}fo",{{opacity:0}},{{opacity:1,duration:.3}},{A(0.05)});'
+              f'tl.to("#{c}id",{{x:-25,duration:.08,yoyo:true,repeat:5}},{A(0.9)});'
+              f'tl.to("#{c}id",{{rotation:75,y:180,opacity:0,transformOrigin:"700px 460px",duration:.8,ease:"power3.in"}},{A(1.5)});'
+              f'tl.to("#{c}fo",{{opacity:.35,duration:.6}},{A(2.0)});'
+              f'tl.fromTo("#{c}q",{{scale:0,opacity:0,transformOrigin:"330px 140px"}},{{scale:1,opacity:1,duration:.5,ease:"back.out(2.5)"}},{A(2.6)});')
+        return svg(inner), js
+    if kind == "trend":
+        tags = ["#TREND", "#VIRALE", "#DIMODA", "#NUOVOSTILE", "#COPIA"]
+        cols = ["#E3262F", "#2FA8E3", "#9B4BE3", "#3BE36A", "#E39B2F"]
+        inner = "".join(f'<g id="{c}t{k}" opacity="0"><rect x="290" y="80" width="500" height="120" rx="60" fill="{cols[k]}"/>'
+                        f'<text x="540" y="160" text-anchor="middle" font-family="Inter" font-weight="900" font-size="60" fill="#fff">{t}</text></g>' for k, t in enumerate(tags))
+        inner += f'<g id="{c}f">{fig(c+"a", 540, 590, 1.0)}</g>'
+        js = ""
+        for k in range(5):
+            js += f'tl.set("#{c}t{k}",{{opacity:1}},{A(0.6 + k*.55)});'
+            if k < 4: js += f'tl.set("#{c}t{k}",{{opacity:0}},{A(1.15 + k*.55)});'
+            js += f'tl.set("#{c}f g",{{stroke:"{cols[k]}"}},{A(0.6 + k*.55)});'
+            js += f'tl.fromTo("#{c}f",{{x:{(-1)**k*30}}},{{x:0,duration:.25}},{A(0.6 + k*.55)});'
+        return svg(inner), js
+    if kind == "fans":
+        import random
+        random.seed(3)
+        inner, js = "", ""
+        for k in range(60):
+            x, y = 170 + (k % 12) * 67, 70 + (k // 12) * 75
+            inner += f'<circle id="{c}m{k}" cx="{x}" cy="{y}" r="22" fill="#fff"/>'
+            js += f'tl.fromTo("#{c}m{k}",{{scale:0,transformOrigin:"{x}px {y}px"}},{{scale:1,duration:.2}},{A(0.3 + k*.012)});'
+            js += f'tl.to("#{c}m{k}",{{opacity:.06,duration:.4}},{A(1.7)});'
+        for k, x in enumerate([380, 460, 540, 620, 700]):
+            inner += f'<circle id="{c}g{k}" cx="{x}" cy="520" r="30" fill="{GOLD}" style="filter:drop-shadow(0 0 14px {GOLD})"/>'
+            js += f'tl.fromTo("#{c}g{k}",{{scale:0,transformOrigin:"{x}px 520px"}},{{scale:1,duration:.3,ease:"back.out(3)"}},{A(2.0 + k*.12)});'
+        inner += heart(f"{c}h", 540, 420, .8)
+        js += f'tl.fromTo("#{c}h",{{scale:0,transformOrigin:"540px 420px"}},{{scale:1,duration:.4,ease:"back.out(3)"}},{A(3.2)});'
+        return svg(inner), js
+    if kind == "finger":
+        inner = ""
+        js = ""
+        for k in range(9):
+            r = 40 + k * 26
+            L = 2 * 3.1416 * r
+            inner += (f'<ellipse id="{c}r{k}" cx="540" cy="320" rx="{r*0.78:.0f}" ry="{r:.0f}" fill="none" stroke="{GOLD}" stroke-width="9" stroke-linecap="round" '
+                      f'stroke-dasharray="{L*0.8:.0f} {L*0.2:.0f}" stroke-dashoffset="{L:.0f}" transform="rotate({k*23} 540 320)" opacity=".9"/>')
+            js += f'tl.to("#{c}r{k}",{{strokeDashoffset:0,duration:1.0,ease:"power2.out"}},{A(0.2 + k*.12)});'
+        js += f'tl.to("#{c} svg.g",{{filter:"drop-shadow(0 0 18px #FFC23B)",duration:.6}},{A(2.5)});'
+        return svg(inner), js
+    if kind == "cta":
+        items = [("↗", "CONDIVIDI", 74.0), ("💬", "COMMENTA", 75.2), ("＋", "SEGUIMI", 76.9)]
+        inner, js = "", ""
+        for k, (ic, tx, t) in enumerate(items):
+            y = 90 + k * 180
+            inner += (f'<g id="{c}i{k}" opacity="0"><rect x="190" y="{y}" width="700" height="140" rx="70" fill="{GOLD if k == 2 else "#1C1C1C"}" stroke="{GOLD}" stroke-width="5"/>'
+                      f'<text x="300" y="{y+95}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="70" fill="{"#000" if k == 2 else GOLD}">{ic}</text>'
+                      f'<text x="580" y="{y+92}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="62" fill="{"#000" if k == 2 else "#fff"}">{tx}</text></g>')
+            js += f'tl.fromTo("#{c}i{k}",{{opacity:0,x:200}},{{opacity:1,x:0,duration:.4,ease:"back.out(1.8)"}},{t:.2f});'
+        js += f'tl.to("#{c}i2",{{scale:1.06,duration:.35,yoyo:true,repeat:5,transformOrigin:"540px 520px"}},{A(4.0)});'
+        return svg(inner), js
     if kind == "logo":
         inner = (f'<circle id="{c}c" cx="540" cy="300" r="200" fill="none" stroke="{GOLD}" stroke-width="6" stroke-dasharray="1260" stroke-dashoffset="1260"/>'
                  f'<text id="{c}t1" x="540" y="290" text-anchor="middle" font-family="Inter" font-weight="900" font-size="74" fill="#fff">SABOR LATINO</text>'
@@ -179,14 +296,14 @@ def fx(kind, c, o, d):
     return "", ""
 
 
-FXMAP = {(22.0): "rec", (35.8): "bubble", (83.4): "spark", (96.4): "spark"}
+FXMAP = {11.6: "spark", 61.3: "spark", 35.0: "bubble"}
 
 
 def lines_html(c, lines, y0, js, seg_end):
     out, y, page = "", y0, []
     for k, (t, tx, st, col, flag) in enumerate(lines):
         fs = int(min({"b": 96, "i": 66, "s": 60}[st], 980 / (len(tx) * {"b": .64, "i": .44, "s": .52}[st])))
-        if flag == "new" and page:
+        if flag.startswith("new") and page:
             for pid in page:
                 js.append(f'tl.to("#{pid}",{{opacity:0,y:-50,filter:"blur(12px)",duration:.2}},{t - 0.2:.2f});')
             page, y = [], y0
@@ -195,7 +312,7 @@ def lines_html(c, lines, y0, js, seg_end):
         out += (f'<div id="{lid}" class="ln" style="top:{y}px;font-family:{fam};font-size:{fs}px;font-weight:{900 if st == "b" else (600 if st == "i" else 800)};'
                 f'font-style:{"italic" if st == "i" else "normal"};color:{col}">{tx}<s id="{lid}x"></s></div>')
         js.append(f'tl.fromTo("#{lid}",{{opacity:0,y:40,filter:"blur(10px)"}},{{opacity:1,y:0,filter:"blur(0px)",duration:.3,ease:"power3.out"}},{t:.2f});')
-        if flag == "strike":
+        if flag.endswith("strike"):
             js.append(f'tl.fromTo("#{lid}x",{{scaleX:0}},{{scaleX:1,duration:.25,ease:"power2.out"}},{t + 0.7:.2f});')
         page.append(lid)
         y += int(fs * 1.3)
@@ -207,15 +324,24 @@ def main():
     for n, sc in enumerate(SCENES):
         c = f"s{n}"
         if sc[0] == "clip":
-            _, a, b, clipn, ms, rate, lines = sc
+            _, a, b, clipn, ms, rate, zoom, lines = sc
             d = round(b - a, 2)
-            body.append(f'<video id="{c}v" class="clip vid" src="assets/clips/clip{clipn}.mp4" muted playsinline data-start="{a}" data-duration="{d}" '
-                        f'data-media-start="{ms}" data-playback-rate="{rate}" data-track-index="1"></video>')
+            body.append(f'<video id="{c}v" class="clip vid" src="assets/clips/seg{n}.mp4" muted playsinline data-start="{a}" data-duration="{d}" '
+                        f'data-media-start="0" data-playback-rate="{rate}" data-track-index="1"></video>')
             fh, fjs = fx(FXMAP.get(a, ""), c, a, d)
             js.append(fjs)
-            body.append(f'<div id="{c}" class="clip ov" data-start="{a}" data-duration="{d}" data-track-index="2"><div class="shade"></div>{fh}'
+            body.append(f'<div id="{c}" class="clip ov" data-start="{a}" data-duration="{d}" data-track-index="2"><div class="shade"></div><div class="flash"></div>{fh}'
                         + lines_html(c, lines, 300, js, b) + '</div>')
-            js.append(f'tl.fromTo("#{c}v",{{scale:1.0}},{{scale:1.06,duration:{d},ease:"none"}},{a});')
+            if zoom == "in":
+                js.append(f'tl.fromTo("#{c}v",{{scale:1.0}},{{scale:1.16,duration:{d},ease:"power1.inOut"}},{a});')
+            elif zoom == "out":
+                js.append(f'tl.fromTo("#{c}v",{{scale:1.18}},{{scale:1.0,duration:{d},ease:"power2.out"}},{a});')
+            elif zoom == "punch":
+                js.append(f'tl.set("#{c}v",{{scale:1.04}},{a});')
+                for (t, *_r) in lines:
+                    js.append(f'tl.fromTo("#{c}v",{{scale:1.16}},{{scale:1.04,duration:.35,ease:"power3.out"}},{t:.2f});')
+            # flash di stacco all'ingresso
+            js.append(f'tl.fromTo("#{c} .flash",{{opacity:.55}},{{opacity:0,duration:.25}},{a});')
         else:
             _, a, b, kind, lines = sc
             d = round(b - a, 2)
@@ -234,6 +360,7 @@ def main():
 #root{{position:relative;width:{W}px;height:{H}px}}
 .sc,.ov{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;overflow:hidden}}
 .vid{{position:absolute;left:0;top:0;width:{W}px;height:{H}px;object-fit:cover}}
+.flash{{position:absolute;inset:0;background:#fff;opacity:0}}
 .shade{{position:absolute;inset:0;background:linear-gradient(#000d 0%,#0007 30%,#0000 50%)}}
 .gwrap{{position:absolute;left:0;top:300px;width:{W}px;height:620px;transform-origin:50% 60%}}
 .conn{{position:absolute;left:0;top:925px}}
