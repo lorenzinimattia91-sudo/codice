@@ -1,4 +1,4 @@
-// MOTORE reel-motion: easing, motion blur, overlap, squash&stretch, un suono per ogni movimento.
+// MOTORE reel-virale: easing, motion blur, overlap, squash&stretch, un suono per ogni movimento.
 // Prima di questo file la pagina definisce: CAPS (iniettato da prepara.py), TOTAL, KEY, SENZA_SUB.
 document.getElementById("root").insertAdjacentHTML("beforeend",'<canvas id="pt" width="1080" height="1920"></canvas>'+(window.WM||"")+'<div id="caps"></div><div id="fr"></div><div id="fl"></div><div id="bar"></div>');
 const tl=gsap.timeline({paused:true}),CUES=[],FAST=[],fast=(t,d)=>FAST.push([t,t+d]);

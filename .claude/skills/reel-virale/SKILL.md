@@ -1,9 +1,11 @@
 ---
-name: reel-motion
-description: Format "motion" per Reel verticali senza faccia (approvato dall'utente, dicembre 2026) - titoli enormi, scene che si spingono via, motion blur, oggetti che cadono e si schiacciano, un suono per ogni movimento, sottotitoli parola per parola. Contiene motore di animazione, modello pronto, temi colore Risparmia Facile e Imprenditoria Fatta Semplice. Usala per i Reel faceless di Risparmia Facile, di Imprenditoria Fatta Semplice, o quando l'utente dice "stesso format", "come il Reel del fatturato", "massima vitalità".
+name: reel-virale
+description: Format "motion" per Reel verticali senza faccia (approvato dall'utente, dicembre 2026) - titoli enormi, scene che si spingono via, motion blur, oggetti che cadono e si schiacciano, un suono per ogni movimento, sottotitoli parola per parola. Contiene motore di animazione, modello pronto, temi colore Risparmia Facile e Imprenditoria Fatta Semplice. Usala per i Reel faceless di Risparmia Facile, di Imprenditoria Fatta Semplice, o quando l'utente dice "reel virale", "stesso format", "come il Reel del fatturato", "massima vitalità".
 ---
 
-# Reel Motion
+# Reel Virale
+
+Da non confondere con `reel-virali` (regole per scrivere il copione): questa è il **format di montaggio**. Usale insieme.
 
 Questa skill decide **come si muove e come suona** il video. Contenuto, voce, offerte e dati del negozio restano a
 `reel-studio` (Risparmia Facile): se le regole sono in contrasto, vince `reel-studio`. Esempio completo e approvato:
@@ -33,7 +35,7 @@ Per una pagina nuova: aggiungi un tema in `motore.css` e fai scegliere la voce c
 10. **Immagini AI** scure, senza testo, numeri, marchi né volti; 5-8 per Reel, tutte nello stesso stile.
 
 ## Procedura
-`S` = percorso assoluto di `.claude/skills/reel-motion/scripts`. Servono ffmpeg, node con playwright, python con
+`S` = percorso assoluto di `.claude/skills/reel-virale/scripts`. Servono ffmpeg, node con playwright, python con
 faster-whisper, numpy, requests. Chiave Gemini: solo dal network secret (vedi `CLAUDE.md`), mai nei file.
 ```
 bash $S/nuovo.sh reels/progetti/NOME && cd reels/progetti/NOME
