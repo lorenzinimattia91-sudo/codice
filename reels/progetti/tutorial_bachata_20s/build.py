@@ -7,7 +7,7 @@ W=sys.argv[1]; R=os.path.dirname(os.path.abspath(__file__))+"/../../"
 BEB=R+"assets/fonts/BebasNeue-Regular.ttf"; PLA=R+"progetti/ads_feste/assets/fonts/PlayfairDisplay-Italic.ttf"
 FPS=30; GOLD=(255,194,59); RED=(227,38,47); WH=(255,255,255)
 # numeri agganciati al MOVIMENTO (indicazioni di Mattia), non alla voce
-BEATS=[(.1,3),(.83,4),(1.54,5),(2.24,6),(2.98,7),(3.6,8),
+BEATS=[(0,4),(.85,5),(1.6,6),(2.75,7),(3.75,8), # sospensione 4, bacino andata 5-6, ritorno 7-8 (8 = mano dietro al collo)
  (4.25,1),(4.9,2),(5.6,3),(6.25,4),(6.95,5),(7.55,6),(8.1,7),(8.6,8),   # braccio al collo, cambre, head roll
  (9.1,1),(9.5,2),(9.95,3),(10.3,4),(10.6,5),(11.25,6),(11.9,7),(12.45,8), # giro 1-4, side wave 5-8
  (13.0,1),(13.8,2),(14.65,3),(15.2,4),(15.95,5),(16.5,6),(17.05,7),(17.6,8),(18.3,1)] # caricamento 1-4, doppio giro 5-8, base
