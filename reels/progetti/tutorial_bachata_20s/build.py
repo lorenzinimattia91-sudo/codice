@@ -6,11 +6,14 @@ cv2.setNumThreads(1)
 W=sys.argv[1]; R=os.path.dirname(os.path.abspath(__file__))+"/../../"
 BEB=R+"assets/fonts/BebasNeue-Regular.ttf"; PLA=R+"progetti/ads_feste/assets/fonts/PlayfairDisplay-Italic.ttf"
 FPS=30; GOLD=(255,194,59); RED=(227,38,47); WH=(255,255,255)
-BEATS=[(.1,3),(.83,4),(1.54,5),(2.24,6),(2.98,7),(3.6,8),(4.32,1),(5.09,2),(5.89,3),(6.59,4),(7.25,5),(7.77,6),(8.3,7),(9.02,8),
- (9.7,1),(10.37,2),(11.04,3),(11.44,4),(11.84,5),(12.54,6),(13.22,7),(13.86,8),(14.3,1),(14.72,2),(15.15,3),(15.57,4),(15.97,5),(16.6,6),(17.1,7),(17.7,8)]
-LAB=[(1.8,3.55,"DOWN & BOUNCING HIPS","bend the knees, release the hips"),(3.75,5.45,"ARM BEHIND THE NECK","lead the turn, don't pull"),(5.75,7.3,"CAMBRÉ","keep the chest connected"),
- (8.0,9.35,"HEAD ROLL","chest leads, head follows"),(10.5,12.4,"SIDE WAVE","lead it with your body"),
- (14.2,15.85,"CARICAMENTO","1 · 2 · 3 · 4"),(15.95,18.6,"DOUBLE TURN & BASIC","5 · 6 · 7 · 8")]
+# numeri agganciati al MOVIMENTO (indicazioni di Mattia), non alla voce
+BEATS=[(.1,3),(.83,4),(1.54,5),(2.24,6),(2.98,7),(3.6,8),
+ (4.25,1),(4.9,2),(5.6,3),(6.25,4),(6.95,5),(7.55,6),(8.1,7),(8.6,8),   # braccio al collo, cambre, head roll
+ (9.1,1),(9.5,2),(9.95,3),(10.3,4),(10.6,5),(11.25,6),(11.9,7),(12.45,8), # giro 1-4, side wave 5-8
+ (13.0,1),(13.8,2),(14.65,3),(15.2,4),(15.95,5),(16.5,6),(17.05,7),(17.6,8),(18.3,1)] # caricamento 1-4, doppio giro 5-8, base
+LAB=[(1.8,3.55,"DOWN & BOUNCING HIPS","bend the knees, release the hips"),(3.75,5.45,"ARM BEHIND THE NECK","lead the turn, don't pull"),(5.55,6.9,"CAMBRÉ","keep the chest connected"),
+ (6.95,9.05,"HEAD ROLL","chest leads, head follows"),(10.6,12.9,"SIDE WAVE","lead it with your body"),
+ (13.0,15.85,"CARICAMENTO","1 · 2 · 3 · 4"),(15.95,18.6,"DOUBLE TURN & BASIC","5 · 6 · 7 · 8")]
 SLOW=[(2.75,3.35),(3.85,5.4),(8.1,9.1),(15.95,17.4)]
 CX=np.array([160,160,160,160,157,165,165,175,170,170,170,170,185,180,175,165,165,160,175,195,175,155,155,170,180,165,165,160,155,160,155,165,150,140,135,117,125,140])*480/270
 HAND=[(3.8,368,185),(4.2,378,183),(4.6,363,187),(5.0,333,193),(5.25,325,197)]
