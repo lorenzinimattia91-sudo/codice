@@ -1,0 +1,5 @@
+vo_raw.*
+assets/*.png
+!assets/logo_r.png
+assets/*.wav
+assets/cut.wav.json
