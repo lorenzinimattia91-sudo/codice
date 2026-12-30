@@ -1,7 +1,7 @@
 """Mixa effetti sonori + musica in assets/sfx.wav seguendo sfx.json (scritto da build.py)."""
 import json, subprocess, numpy as np
 SR = 48000
-SFX_GAIN = 0.12   # effetti appena percettibili: non devono mai coprire la voce
+SFX_GAIN = 0.17   # effetti appena percettibili: non devono mai coprire la voce
 MUSIC = 0.14     # musica di sottofondo quasi impercettibile
 LIB = "/home/user/codice/.claude/skills/media-use/audio/assets/sfx/"
 cfg = json.load(open("sfx.json")); N = int((cfg["total"] + .5) * SR)
