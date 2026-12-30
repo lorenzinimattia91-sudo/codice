@@ -12,6 +12,8 @@ Questa skill decide **come si muove e come suona** il video. Contenuto, voce, of
 `reels/progetti/imprenditoria_fatturato/` (se il repo lo contiene).
 Parla in italiano, risposte brevi: l'utente è da telefono.
 
+**Reference da guardare prima di ogni Reel**: `references/reference-fatturato/` (video 60 s, provino, struttura secondo per secondo).
+
 ## Pagine
 | | Risparmia Facile | Imprenditoria Fatta Semplice |
 |---|---|---|

@@ -23,6 +23,7 @@ pacchetti Python, ffmpeg, Chromium, HyperFrames. Verifica veloce:
 | **Video senza faccia (grafiche + voce)**: format approvato, usa questo | `reel-virale` (tema `risparmia`) |
 | Video senza faccia, stile precedente | `reels/presets/faceless-ai/STILE.md` + `hyperframes` |
 | Clone/avatar | `ai-avatar` (a pagamento) o `avatar-local` (gratis, SadTalker) |
+| **Format di montaggio predefinito** (motion, motion blur, un suono per movimento) | **`reel-virale`** + reference `reel-virale/references/reference-fatturato/` |
 | Render HTML→video | `hyperframes`, `hyperframes-cli` |
 | Ritocchi audio/video veloci | `ffmpeg-skill` |
 | **Reel scuola di ballo Sabor Latino** (bachata, concetti tecnici) | `reel-ballo` (regole e pipeline sue, non quelle del negozio) |
@@ -30,6 +31,9 @@ Progetti modello: `reels/progetti/bollette_reali/` (faceless con bollette vere, 
 `reels/progetti/ads_feste/` (faccia, ADS), `reels/progetti/faccia_simone/`, `reels/progetti/storia_comparatore/`.
 
 ## 2. Flusso obbligatorio
+0. **Format**: dal 30/12/2026 TUTTI i nuovi Reel usano il format `reel-virale` (guarda prima il suo reference
+   `references/reference-fatturato/`), in aggiunta a tutte le regole qui sotto. Con la faccia: grafiche e motion
+   attorno al volto, mai sopra. Se le regole sono in contrasto vincono quelle di questa skill.
 1. **Copione scritto in chat** → approvazione. (Se l'utente manda un testo da ChatGPT, sistemalo nella
    struttura: Gancio → Scoperta 1 → open loop → Scoperta 2 → open loop → Scoperta 3 → svolta → offerte → CTA con urgenza.)
 2. **Voce**: campioni brevi → approvazione. Se l'utente dice "stessa voce di prima" salta l'approvazione.
