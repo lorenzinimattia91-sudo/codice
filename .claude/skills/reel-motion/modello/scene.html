@@ -1,0 +1,26 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><script src="assets/gsap.min.js"></script><link rel="stylesheet" href="motore.css"></head>
+<body class="risparmia"><div id="root">
+<!-- ESEMPIO da sostituire. Una .sc per idea (2-5 s). Zona utile grafiche: y 230-1290. Sottotitoli: y 1345-1500. -->
+<div class="sc" id="A"><div class="grid"></div><div class="glow r"></div><div class="cam">
+ <div class="c a" id="a1" style="top:330px;font-size:200px">LA BOLLETTA</div>
+ <div class="c a" id="a2" style="top:580px;font-size:150px">PUÒ <span class="r">INGANNARTI</span></div></div></div>
+<div class="sc" id="B"><div class="grid"></div><div class="glow"></div><div class="cam">
+ <div class="chip" id="b1" style="left:90px;top:330px;font-size:60px">⚡ Materia prima</div><div class="tag" id="b2" style="left:300px;top:480px;font-size:170px">0,15 €</div>
+ <div class="chip red" id="b3" style="left:90px;top:830px;font-size:60px">🔒 Quota fissa</div><div class="tag red" id="b4" style="left:300px;top:980px;font-size:170px">144 €</div></div></div>
+<div class="sc chiara" id="C"><div class="cam"><div class="c p" id="c1" style="top:400px;font-size:130px">la leggiamo</div><div class="c a" id="c2" style="top:560px;font-size:300px"><span class="g">GRATIS</span></div></div></div>
+<div class="sc" id="D"><div class="cam"><img class="bg" src="assets/negozio.jpg" style="left:-130px;width:1440px;top:0;filter:brightness(.55)"><div class="shade"></div></div>
+ <div id="d1" style="left:90px;top:330px;width:900px;padding:34px;background:#fff;border-radius:34px"><img src="assets/logo.png" style="display:block;width:100%"></div>
+ <div class="c" id="d2" style="top:720px"><span class="tag" style="display:inline-block;font-size:84px">VIA GARIBALDI 86, LIVORNO</span></div>
+ <div class="c" id="d3" style="top:930px"><span class="chip" style="display:inline-block;font-size:64px">💬 329 418 8563</span></div></div>
+</div><script>
+const CAPS=/*CAPS*/,TOTAL=/*TOTAL*/,SENZA_SUB=1.2,KEY=/\d|€|%|bolletta|gratis|facile|garibaldi|livorno/i;
+window.WM='<div class="wmr" id="marchio"><img src="assets/logo.png"></div>';
+</script><script src="motore.js"></script><script>
+const B=w("guarda"),C=w("portaci"),D=w("risparmia");
+scene([["A",0],["B",B],["C",C],["D",D]]);
+F("#a1",0,{scale:1.05},{scale:1,duration:.25,ease:"power4.out"});slam("#a2",w("ingannarti")-.2);red(w("ingannarti"));
+L("#b1",w("materia")-.1);drop("#b2",w("0,15")-.2);Rr("#b3",w("quota")-.1);slam("#b4",w("144")-.2);red(w("144"));pulse("#b4",w("144")+.6,2,.2);
+up("#c1",w("leggiamo")-.1);slam("#c2",w("gratis")-.2,"ding");
+pop("#d1",D+.1,"impact");pop("#d2",w("garibaldi")-.1);pop("#d3",w("livorno"),"notif");tl.set("#marchio",{opacity:0},D);
+fine();
+</script></body></html>

@@ -8,6 +8,9 @@ Per i Reel della **scuola di ballo Sabor Latino Dance Experience** (bachata sens
 `reel-ballo` (`.claude/skills/reel-ballo/SKILL.md`): setup, tono da maestro, voce Gemini Charon, montaggio
 spezzoni di ballo + grafiche animate HyperFrames, consegna entro ~15 minuti, dati di performance.
 
+Per i Reel **senza faccia** (Risparmia Facile e pagina Imprenditoria Fatta Semplice): usa anche la skill `reel-motion`
+(`.claude/skills/reel-motion/SKILL.md`): format approvato con animazioni, motion blur e un suono per ogni movimento.
+
 ## Voce Gemini da qualsiasi ambiente o repo
 La chiave API NON è nel repo (repo pubblico) e non va mai messa in file, chat o zip.
 - Ambiente consigliato: `codice` (la chiave è già salvata come network secret).

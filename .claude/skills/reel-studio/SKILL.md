@@ -20,7 +20,8 @@ pacchetti Python, ffmpeg, Chromium, HyperFrames. Verifica veloce:
 | Stile e preferenze di Mattia (cosa ha approvato/bocciato) | `storytelling-negozio/references/stile-mattia.md` |
 | Regia storytelling, regole apprese | `reels/presets/STORYTELLING.md` |
 | Montaggio video con la faccia (grezzi) | `reel-editor` + `reels/presets/grezzi-parlati/STILE.md` |
-| Video senza faccia (grafiche + voce) | `reels/presets/faceless-ai/STILE.md` + `hyperframes` |
+| **Video senza faccia (grafiche + voce)**: format approvato, usa questo | `reel-motion` (tema `risparmia`) |
+| Video senza faccia, stile precedente | `reels/presets/faceless-ai/STILE.md` + `hyperframes` |
 | Clone/avatar | `ai-avatar` (a pagamento) o `avatar-local` (gratis, SadTalker) |
 | Render HTML→video | `hyperframes`, `hyperframes-cli` |
 | Ritocchi audio/video veloci | `ffmpeg-skill` |
