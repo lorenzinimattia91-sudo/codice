@@ -8,6 +8,9 @@ Per i Reel della **scuola di ballo Sabor Latino Dance Experience** (bachata sens
 `reel-ballo` (`.claude/skills/reel-ballo/SKILL.md`): setup, tono da maestro, voce Gemini Charon, montaggio
 spezzoni di ballo + grafiche animate HyperFrames, consegna entro ~15 minuti, dati di performance.
 
+Per i **video tutorial di ballo** (video grezzo + conteggio 1-8 a schermo, senza voce): usa PRIMA la skill
+`reel-tutorial-ballo` (`.claude/skills/reel-tutorial-ballo/SKILL.md`), non `reel-ballo`. I numeri seguono il movimento, non la voce.
+
 Per **TUTTI i prossimi Reel** (Risparmia Facile e Imprenditoria Fatta Semplice, con o senza faccia): usa anche la skill
 `reel-virale` (`.claude/skills/reel-virale/SKILL.md`): format approvato con animazioni, motion blur e un suono per ogni
 movimento. Guarda prima il reference `.claude/skills/reel-virale/references/reference-fatturato/` (video + provino).
