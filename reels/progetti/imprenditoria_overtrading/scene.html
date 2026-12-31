@@ -1,0 +1,95 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><script src="assets/gsap.min.js"></script><link rel="stylesheet" href="motore.css">
+<style>
+.btn{position:absolute;left:290px;width:500px;padding:26px 0;text-align:center;border-radius:40px;background:linear-gradient(#FFE27A,#E0A526);color:#120c02;font:900 96px/1 Anton,sans-serif;box-shadow:0 0 60px rgba(246,196,69,.6)}
+.tl{position:absolute;left:90px;width:900px;height:16px;border-radius:8px;background:rgba(255,255,255,.18)}
+.mk{position:absolute;font:900 54px Anton,sans-serif;color:#fff;text-align:center;width:200px;margin-left:-100px}
+.pc{position:absolute;width:300px;height:330px;border-radius:30px;text-align:center;padding-top:40px;box-sizing:border-box;font:900 110px/1 Anton,sans-serif;color:#120c02}
+.pc small{display:block;font:800 36px/1.15 Montserrat,sans-serif;margin-top:22px}
+.wmr{left:480px;top:70px;width:120px;padding:0;background:none;border-radius:0}
+</style></head>
+<body class="imprenditoria"><div id="root">
+<div class="sc" id="A"><div class="cam"><img class="bg" src="assets/hook.jpg" style="left:-54px;width:1188px;top:0;filter:brightness(.8)"><div class="shade"></div>
+ <div class="c a" id="a1" style="top:280px;font-size:190px">PUOI FALLIRE</div>
+ <div class="c p" id="a2" style="top:500px;font-size:96px">proprio quando stai</div>
+ <div class="c a" id="a3" style="top:620px;font-size:200px"><span class="g">CRESCENDO</span></div></div></div>
+<div class="sc" id="B"><div class="grid"></div><div class="glow r"></div><div class="cam">
+ <div class="c p" id="b1" style="top:330px;font-size:96px">la cosa più pericolosa?</div>
+ <div class="c a" id="b2" style="top:500px;font-size:190px">CRESCERE</div>
+ <div class="c a" id="b3" style="top:720px;font-size:150px"><span class="r">TROPPO VELOCE</span></div>
+ <div class="chip" id="b4" style="left:200px;top:1000px;font-size:58px">🙅 non è una provocazione</div></div></div>
+<div class="sc" id="C"><div class="cam"><img class="bg" src="assets/vuoto.jpg" style="left:-54px;width:1188px;top:0;filter:brightness(.6)"><div class="shade"></div>
+ <div class="chip" id="c1" style="left:90px;top:300px;font-size:64px">👥 + clienti</div>
+ <div class="chip" id="c2" style="left:240px;top:440px;font-size:64px">📦 + ordini</div>
+ <div class="chip" id="c3" style="left:390px;top:580px;font-size:64px">📈 + fatturato</div>
+ <div class="c p" id="c4" style="top:800px;font-size:90px">e il conto corrente…</div>
+ <div class="c a" id="c5" style="top:930px;font-size:200px"><span class="r">VUOTO</span></div></div></div>
+<div class="sc" id="D"><div class="grid"></div><div class="glow"></div><div class="cam">
+ <div class="c p" id="d1" style="top:320px;font-size:100px">alla fine…</div>
+ <div class="c a" id="d2" style="top:460px;font-size:180px"><span class="g">LA STRATEGIA</span></div>
+ <div class="card" id="d3" style="left:140px;top:760px;width:800px;padding:40px;text-align:center;font:800 62px/1.2 Montserrat,sans-serif;color:#fff">💰 finanzia gli ordini con i soldi<br><span class="g" style="font-weight:900">dei tuoi clienti</span></div></div></div>
+<div class="sc" id="E"><div class="cam"><img class="bg" src="assets/ordine.jpg" style="left:-54px;width:1188px;top:0;filter:brightness(.65)"><div class="shade"></div>
+ <div class="c p" id="e1" style="top:300px;font-size:96px">nuovo ordine</div>
+ <div class="c" id="e2" style="top:440px"><span class="tag" style="display:inline-block;font-size:170px">100.000 €</span></div>
+ <div class="chip" id="e3" style="left:250px;top:760px;font-size:62px">✅ ottima notizia?</div></div></div>
+<div class="sc" id="F"><div class="grid"></div><div class="glow r"></div><div class="cam">
+ <div class="c a" id="f0" style="top:250px;font-size:96px;line-height:1.05">QUANDO PAGHI<br><span class="g">QUANDO INCASSI</span></div>
+ <div class="tl" id="f1" style="top:700px"></div>
+ <div class="mk" id="m0" style="left:160px;top:740px">OGGI</div>
+ <div class="chip red" id="f2" style="left:150px;top:520px;font-size:58px">🏗️ acciaio: paghi a 30 gg</div>
+ <div class="mk" id="m1" style="left:390px;top:740px;color:#ff5a4e">30</div>
+ <div class="chip" id="f3" style="left:300px;top:880px;font-size:58px">👤 cliente: paga a 90 gg</div>
+ <div class="mk" id="m2" style="left:960px;top:740px;color:#7dff9a">90</div>
+ <div class="tl" id="f4" style="top:700px;left:390px;width:600px;background:linear-gradient(90deg,#ff3b30,#ff8a3b);transform-origin:0 50%"></div></div></div>
+<div class="sc" id="G"><div class="cam"><img class="bg" src="assets/clessidra.jpg" style="left:-54px;width:1188px;top:0;filter:brightness(.6)"><div class="shade"></div>
+ <div class="c a" id="g1" style="top:290px;font-size:180px">ANTICIPI</div>
+ <div class="chip" id="g2" style="left:120px;top:540px;font-size:58px">🏭 la produzione</div>
+ <div class="chip red" id="g3" style="left:200px;top:700px;font-size:58px">⏳ 2 mesi senza incassi</div></div></div>
+<div class="sc" id="H"><div class="cam"><img class="bg" src="assets/buco.jpg" style="left:-54px;width:1188px;top:0;filter:brightness(.6)"><div class="shade"></div>
+ <div class="c p" id="h1" style="top:290px;font-size:90px">si chiama</div>
+ <div class="c a" id="h2" style="top:400px;font-size:190px"><span class="r">OVERTRADING</span></div>
+ <div class="card" id="h3" style="left:120px;top:700px;width:840px;padding:36px;text-align:center;font:800 58px/1.25 Montserrat,sans-serif;color:#fff">la crescita <span class="r">brucia liquidità</span><br>più in fretta di quanta ne crei</div></div></div>
+<div class="sc chiara" id="I"><div class="cam"><div class="c p" id="i1" style="top:420px;font-size:130px">ecco la</div><div class="c a" id="i2" style="top:580px;font-size:230px">STRATEGIA</div></div></div>
+<div class="sc" id="J"><div class="cam"><img class="bg" src="assets/accordo.jpg" style="left:-54px;width:1188px;top:0;filter:brightness(.6)"><div class="shade"></div>
+ <div class="c" id="j1" style="top:300px"><span class="chip red" style="position:relative;display:inline-block;font-size:70px">solo il prezzo<span class="x" id="jx"></span></span></div>
+ <div class="c p" id="j2" style="top:520px;font-size:100px">negozia anche</div>
+ <div class="c a" id="j3" style="top:650px;font-size:190px"><span class="g">I PAGAMENTI</span></div></div></div>
+<div class="sc" id="K"><div class="grid"></div><div class="glow"></div><div class="cam">
+ <div class="c a" id="k0" style="top:260px;font-size:130px">PER ESEMPIO</div>
+ <div class="pc" id="k1" style="left:60px;top:520px;background:#FFE27A">30%<small>acconto</small></div>
+ <div class="pc" id="k2" style="left:390px;top:520px;background:#F6C445">40%<small>a metà<br>lavorazione</small></div>
+ <div class="pc" id="k3" style="left:720px;top:520px;background:#B87A17">30%<small>saldo alla<br>consegna</small></div></div></div>
+<div class="sc" id="L"><div class="cam"><img class="bg" src="assets/cassa.jpg" style="left:-54px;width:1188px;top:0;filter:brightness(.6)"><div class="shade"></div>
+ <div class="c p" id="l1" style="top:300px;font-size:96px">i costi li finanziano</div>
+ <div class="c a" id="l2" style="top:430px;font-size:170px"><span class="g">GLI INCASSI</span></div>
+ <div class="chip" id="l3" style="left:220px;top:700px;font-size:62px">🏦 la tua cassa respira</div></div></div>
+<div class="sc" id="M"><div class="grid"></div><div class="glow"></div><div class="cam">
+ <div class="c" id="m1x" style="top:300px"><span class="chip" style="position:relative;display:inline-block;font-size:66px">vendere di più<span class="x" id="mx"></span></span></div>
+ <div class="c p" id="m2x" style="top:500px;font-size:96px">la crescita deve</div>
+ <div class="c a" id="m3x" style="top:630px;font-size:170px"><span class="g">PAGARSI DA SOLA</span></div></div></div>
+<div class="sc" id="N"><div class="cam"><img class="bg" src="assets/finale.jpg" style="left:-54px;width:1188px;top:0;filter:brightness(.7)"><div class="shade"></div>
+ <img id="n1" src="assets/logo_r.png" style="position:absolute;left:240px;top:280px;width:600px">
+ <div class="btn" id="n2" style="top:930px">SEGUIMI</div>
+ <div id="n3" style="position:absolute;left:720px;top:1010px;font-size:130px">👆</div></div></div>
+</div><script>
+const CAPS=/*CAPS*/,TOTAL=/*TOTAL*/,SENZA_SUB=1.2,KEY=/\d|€|%|cresc|vuoto|strategia|overtrading|pagamenti|cassa|clienti|seguimi/i;
+window.WM='<div class="wmr" id="marchio"><img src="assets/logo_r.png"></div>';
+</script><script src="motore.js"></script><script>
+scene([["A",0],["B",w("cosa")-.15],["C",w("avere")-.2],["D",w("alla",2)-.1],["E",w("immagina")-.1],["F",w("ma")-.1],["G",w("quindi")-.1],
+ ["H",w("questo")-.1],["I",w("qui",1)-.1],["J",w("quando",2)-.1],["K",w("per",3)-.1],["L",w("così")-.1],["M",w("ricorda")-.1],["N",w("seguimi")-.1]]);
+F("#a1",0,{scale:1.05},{scale:1,duration:.25,ease:"power4.out"});up("#a2",w("proprio")-.1);slam("#a3",w("crescendo")-.2);red(w("crescendo")+.1);
+up("#b1",w("pericolosa")-.2);slam("#b2",w("crescere")-.2);slam("#b3",w("velocemente")-.2);red(w("velocemente"));pop("#b4",w("provocazione")-.2);
+pop("#c1",w("clienti")-.15);pop("#c2",w("ordini")-.15);pop("#c3",w("fatturato")-.15);up("#c4",w("ritrovarti")-.1);slam("#c5",w("vuoto")-.2);red(w("vuoto"));
+up("#d1",w("fine")-.1);slam("#d2",w("strategia")-.2,"ding");pop("#d3",w("soldi")-.15);
+up("#e1",w("immagina"));drop("#e2",w("ordine")-.2);pop("#e3",w("sembra"),"ding");
+up("#f0",w("ma"));L("#f1",w("cliente")-.1);pop("#m0",w("cliente"));Rr("#f3",w("cliente")+.15);pop("#m2",w("cliente")+.5);
+L("#f2",w("mentre"));pop("#m1",w("pagato")-.1);line("#f4",w("pagato")+.2);red(w("pagato")+.3);
+slam("#g1",w("anticipare")-.2);L("#g2",w("produzione")-.1);Rr("#g3",w("mesi")-.2);pulse("#g3",w("mesi")+.4,2,.2);
+up("#h1",w("chiama")-.1);slam("#h2",w("overtrading")-.2);red(w("overtrading"));pop("#h3",w("assorbe")-.1);
+up("#i1",w("arriva")-.1);slam("#i2",w("strategia",2)-.2,"ding");
+pop("#j1",w("discutere")-.1);line("#jx",w("prezzo")+.2);up("#j2",w("negozia")-.1);slam("#j3",w("pagamenti")-.2);
+up("#k0",w("esempio")-.1);drop("#k1",w("acconto")-.3);drop("#k2",w("metà")-.3);drop("#k3",w("saldo")-.2);
+up("#l1",w("finanziata")-.2);slam("#l2",w("incassi")-.2);pop("#l3",w("cassa")-.15,"ding");
+pop("#m1x",w("vendere")-.2);line("#mx",w("vendere")+.3);up("#m2x",w("crescita",2)-.1);slam("#m3x",w("paghi")-.2,"ding");
+pop("#n1",w("seguimi"),"impact");pop("#n2",w("impariamo")-.1);up("#n3",w("numeri")-.1);pulse("#n2",w("numeri"),3,.2);tl.set("#marchio",{opacity:0},w("seguimi"));
+fine();
+</script></body></html>
