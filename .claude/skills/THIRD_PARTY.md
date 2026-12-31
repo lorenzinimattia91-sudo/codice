@@ -9,6 +9,7 @@
 | promo-video | https://github.com/AKCodez/promo-video-skill | e0f8d78 |
 | ffmpeg-skill | https://github.com/kajisho5/ffmpeg-skill | 7d7c17b |
 | tts | skill-tts (zip caricato dall'utente, autore captjt) | 0.1.0 |
+| find-skills | https://github.com/vercel-labs/skills (MIT) | d39719a |
 | reel-editor, voice-clone, ai-avatar | skill personali (scritte per questo repo) | - |
 
 Per aggiornarle chiedi a Claude: "aggiorna le skill video".
