@@ -55,16 +55,9 @@ Vale per quella coreografia: in un altro video le figure possono cadere su numer
   Proponi 2-3 fotogrammi e confronta sempre i volti con l'originale.
 - **Caption**: cortissima, NON descrive la sequenza. Deve incuriosire e invitare a guardare, con parole chiave naturali
   (stile, tutorial, corsi, città), CTA finale, nessun hashtag.
-  Modello scelto dall'utente (tutorial 02), da imitare per tono e lunghezza, cambiando l'idea ogni volta:
-  > Tutti guardano i capelli. Pochi vedono la guida. 👀
-  > E tu, a che secondo la vedi?
-  >
-  > 📌 Salva questo tutorial di bachazouk e provalo in coppia
-  > ➡️ Seguimi per il prossimo
-  >
-  > Corsi di bachata a Livorno e in Toscana
-
-  Schema: contrasto in una riga + domanda che fa riguardare il video + salva + segui + corsi e città.
+  La scrive **Gemini**, non Claude: `gemini_caption.py <video piccolo>` (guarda il video e propone versioni per professionisti
+  e per tutti). Consegna il testo di Gemini, non una riscrittura. Tono per ballerini professionisti, da collega a colleghi.
+  Bocciata: "Tutti guardano i capelli. Pochi vedono la guida", giudicata non adatta a dei professionisti.
 
 ## Errori già fatti
 - Numeri agganciati alla voce: bocciati.
