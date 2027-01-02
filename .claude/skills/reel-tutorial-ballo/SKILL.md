@@ -55,9 +55,14 @@ Vale per quella coreografia: in un altro video le figure possono cadere su numer
   Proponi 2-3 fotogrammi e confronta sempre i volti con l'originale.
 - **Caption**: cortissima, NON descrive la sequenza. Deve incuriosire e invitare a guardare, con parole chiave naturali
   (stile, tutorial, corsi, città), CTA finale, nessun hashtag.
-  La scrive **Gemini**, non Claude: `gemini_caption.py <video piccolo>` (guarda il video e propone versioni per professionisti
-  e per tutti). Consegna il testo di Gemini, non una riscrittura. Tono per ballerini professionisti, da collega a colleghi.
-  Bocciata: "Tutti guardano i capelli. Pochi vedono la guida", giudicata non adatta a dei professionisti.
+  La scrive **Gemini**, non Claude: `gemini_caption.py <video piccolo>` (guarda il video). Usa la versione "TUTTI":
+  parole semplici ed emotive, niente tecnicismi né tono da esperti. Consegna il testo di Gemini, non una riscrittura.
+  Modello scelto dall'utente (tutorial 02), per tono e lunghezza:
+  > C'è un istante preciso in cui smetti di pensare.
+  > È lì che inizia il bachazouk: fiducia, ascolto e abbandono totale tra le braccia del partner. Un flusso continuo.
+  > Salva questo video per ritrovare questa sensazione alla tua prossima serata. 🫂
+
+  Bocciata: "Tutti guardano i capelli. Pochi vedono la guida" (sembra rivolta ai professionisti).
 
 ## Errori già fatti
 - Numeri agganciati alla voce: bocciati.
