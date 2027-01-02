@@ -47,6 +47,18 @@ Vale per quella coreografia: in un altro video le figure possono cadere su numer
    `controllo.jpg` e consegna con `SendUserFile`.
 5. Correzioni: cambia solo le righe interessate e rilancia. Nella risposta metti la tabella movimento → conteggio.
 
+## Apertura, upscale, copertina e caption (dal tutorial 02, `reels/progetti/tutorial_bachazouk_25s/`)
+- **Apertura**: 2 s del momento più forte (giri, capelli che volano) con il titolo grande, poi parte il conteggio.
+- **Upscale AI**: `upscale.py` (Real-ESRGAN, ~15 min per 24 s di video): lancialo subito, mentre prepari il montaggio.
+- **Copertina della serie**: `gemini_copertina.py` (luce calda, sfondo scuro, persone invariate) + `copertina.py` (scritte).
+  Scegli un fotogramma con ENERGIA: capelli che volano, pieghe, giri, visi visibili. Mai una posa ferma: bocciata.
+  Proponi 2-3 fotogrammi e confronta sempre i volti con l'originale.
+- **Caption**: cortissima, NON descrive la sequenza. Deve incuriosire e invitare a guardare, con parole chiave naturali
+  (stile, tutorial, corsi, città), CTA finale, nessun hashtag.
+  La scrive **Gemini**, non Claude: `gemini_caption.py <video piccolo>` (guarda il video e propone versioni per professionisti
+  e per tutti). Consegna il testo di Gemini, non una riscrittura. Tono per ballerini professionisti, da collega a colleghi.
+  Bocciata: "Tutti guardano i capelli. Pochi vedono la guida", giudicata non adatta a dei professionisti.
+
 ## Errori già fatti
 - Numeri agganciati alla voce: bocciati.
 - Video caricato in ogni processo: memoria esaurita e render bloccato. Si carica una volta sola prima di `Pool`.
