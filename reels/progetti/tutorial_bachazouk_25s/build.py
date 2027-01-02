@@ -15,7 +15,7 @@ BEATS=[(0,2),(.9,3),(1.6,4),(2.3,5),(2.95,6),(3.65,7),(4.45,8),
  (17.3,1),(18.05,2),(18.8,3),(19.5,4),(20.2,5),(21.0,6),(21.7,7),(22.45,8),(23.2,1)]
 LAB=[(1.95,5.15,"HEAD ROLL","chest leads, head follows"),(5.25,7.95,"ARM OVER","lift the arm, keep the frame"),
  (8.1,9.9,"WALKING TURN","open the way with your hand"),(10.0,11.9,"LUNGE","share the weight, stay long"),
- (12.05,13.35,"TURN IN","bring her back to you"),(13.4,14.2,"CAMBRÉ","support, never push"),
+ (12.05,13.35,"TURN IN","bring her back to you"),
  (14.25,17.0,"HEAD ROLL","bend the knees, go down together"),(18.0,20.15,"MULTIPLE TURNS","2 · 3 · 4"),
  (20.2,21.55,"CATCH","hand on the back, stop the spin"),(21.62,22.4,"BODY DROP","let the head fall"),(22.44,23.6,"HAIR WHIP","head first, then the body")]
 SLOW=[(5.75,6.9),(14.8,15.8),(21.65,22.75)]
